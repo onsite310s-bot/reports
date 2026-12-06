@@ -467,6 +467,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <button id="openJobBtn" type="button">Open job</button>
     <input type="file" id="openJob" accept=".json,application/json" hidden>
     <button id="newJob" type="button">New</button>
+    <button id="freshBtn" type="button" title="Loads the newest app and clears the current job. Keeps your settings, PIN and sent reports.">Fresh start</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v35</span>
   </div>
   <div class="panels">
 
@@ -2024,6 +2025,17 @@ if(!restored){$('date').value=new Date().toLocaleDateString('en-CA');drawDocs()}
 if(!v('date'))$('date').value=new Date().toLocaleDateString('en-CA');
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* Fresh start: newest app + empty job. Keeps settings (KEEP fields), PIN and sent-report history. */
+let freshArmed=false;
+$('freshBtn').onclick=async()=>{const b=$('freshBtn');
+  if(!freshArmed){freshArmed=true;b.textContent='Tap again: clears this job';setTimeout(()=>{freshArmed=false;if(b.textContent!=='Loading newest app…')b.textContent='Fresh start'},3000);return}
+  freshArmed=false;b.textContent='Loading newest app…';b.disabled=true;
+  try{armed=true;$('newJob').onclick();saveLocal()}catch(e){}
+  try{localStorage.setItem('onsite310s-fresh','1')}catch(e){}
+  try{if(navigator.serviceWorker){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}}catch(e){}
+  try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
+  location.replace(location.pathname+'?fresh='+Date.now())};
+try{if(localStorage.getItem('onsite310s-fresh')){localStorage.removeItem('onsite310s-fresh');const n=$('appVer');n.textContent='v35 · Fresh start ✓';n.style.color='#2e8b57';setTimeout(()=>{n.textContent='v35';n.style.color=''},6000);if(location.search)history.replaceState(null,'',location.pathname)}}catch(e){}
 window.__test={ingest,buildWebHTML};
 </script>
 </body>
