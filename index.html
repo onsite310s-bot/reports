@@ -117,6 +117,9 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .verdict p{margin:0}
 h2.rs{font:800 18pt/1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .sec{margin-top:24px;break-inside:avoid-page}
+.hgrp{font:700 12pt/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 4px;color:var(--r-accent)}.hgrp.mong{color:#7fc4e8}
+.fc.money .fs{background:#7fc4e8!important;color:#111!important}
+.hmuch{margin:16px 0 0;padding:12px 14px;border:1px dashed var(--r-line);border-radius:8px;font-size:9.5pt;color:var(--r-muted)}.hmuch b{color:var(--r-ink)}
 .dash{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--r-line);border:1px solid var(--r-line);border-radius:4px;overflow:hidden}
 .dash>div{background:var(--r-panel);padding:10px 12px;display:grid;gap:5px;align-content:start;border-top:3px solid var(--r-line)}
 .dash>div.g{border-top-color:var(--good)}.dash>div.y{border-top-color:var(--monitor)}.dash>div.o{border-top-color:var(--soon)}.dash>div.r{border-top-color:var(--safety)}
@@ -504,7 +507,7 @@ SUMMARY:
 MAJOR FINDINGS:
 - None
 NOT NORMAL:
-- Battery: Failed, 41% health
+- Battery: Failed, 41% health [FIX]
 GOOD TO KNOW:
 - Tires: 7 years old
 THE GOOD:
@@ -1078,10 +1081,11 @@ function negotiation(summary){
       if(sec==='summary'||sec===null){notes.push({text:expandShorthand(l),bullet:/^[-*•·–>]/.test(l)});return}
       if(sec==='check'){checks.push(body);return}
       if(sec==='rec')return;
-      const full=expandShorthand(body);const lab=full.match(/^([^:]{2,45}):\s+(.+)$/);const label=lab?lab[1].trim():null;const sentence=lab?lab[2].trim():full;
+      let how=null;const tg=/\s*[\[(]\s*(fix|ask to fix|money off|price|discount)\s*[\])]\s*\.?\s*$/i;const tm=body.match(tg);if(tm)how=/fix/i.test(tm[1])?'fix':'money';
+      const full=expandShorthand(body.replace(tg,'').trim());const lab=full.match(/^([^:]{2,45}):\s+(.+)$/);const label=lab?lab[1].trim():null;const sentence=lab?lab[2].trim():full;
       if(sec==='good'){positives.push({title:label,text:sentence});return}
       const r=(label&&NEG_RULES.find(r=>r.re.test(label)))||NEG_RULES.find(r=>r.re.test(full)&&(!r.test||r.test(full)))||NEG_RULES.find(r=>r.key==='engine');
-      items.push({key:r.key+(label?':'+label:':'+items.length),grp:sec,title:label||r.title,why:sentence,ask:r.ask,say:SAY[r.key]||'',src:'you'})});
+      items.push({key:r.key+(label?':'+label:':'+items.length),grp:sec,title:label||r.title,why:sentence,ask:r.ask,say:SAY[r.key]||'',src:'you',how})});
     return {notes,items,positives,checks,bulleted:true,structured:true};
   }
   const lines=raw;
@@ -1182,7 +1186,10 @@ Major findings (the only reason to walk away from a sale: accident or body repai
 - Structural or frame repair that isn't explained by the records.
 - Anything I call major in my notes.
 - Mechanical problems are NEVER major findings, however serious. They go under NOT NORMAL.
-Not normal (anything that isn't normal with the car at the time of inspection; the buyer brings these up with the seller):
+Not normal (anything that isn't normal with the car at the time of inspection; the buyer brings these up with the seller). End every NOT NORMAL bullet with one tag:
+- [FIX] if the seller can reasonably repair it before the sale: mechanical, electrical, leaks, brakes, tires, battery, fault codes, maintenance that's due.
+- [MONEY OFF] if it most likely can't be fixed or undone: things like cosmetic damage the seller won't repair, rust, missing service records, missing keys or manuals, worn interior. When unsure, use [FIX] and add a CHECK line.
+- Never suggest an amount.
 - Battery that failed on state of health (SOH). A healthy battery with a low charge is NOT a fail; it only needs charging.
 - Charging system outside about 13.5 to 14.8 V.
 - Active or permanent fault codes. Stored, history, pending and intermittent codes are low priority; leave them out unless my notes mention them.
@@ -1214,7 +1221,7 @@ SUMMARY:
 MAJOR FINDINGS:
 - Area: finding
 NOT NORMAL:
-- Area: finding
+- Area: finding [FIX] or [MONEY OFF]
 GOOD TO KNOW:
 - Area: finding
 THE GOOD:
@@ -1537,8 +1544,10 @@ function render(){
   </div></div>
   <div class="sec"><h2 class="rs">Inspector's summary</h2>${neg.notes.length?`<div class="summary">${notesHTML(neg.notes)}</div>`:'<p class="empty">Write your summary in step 4.</p>'}</div>
   ${neg.walk.length?`<div class="sec" id="s-major"><h2 class="rs">Major findings</h2><p class="legend" style="margin:-4px 0 10px">Accident or body repair that isn't explained by the Carfax or repair records. Read these before you decide.</p><div class="fcards">${neg.walk.map((i,n)=>negCard(i,n,'walk')).join('')}</div></div>`:''}
-  ${neg.fix.length?`<div class="sec" id="s-neg"><h2 class="rs">Not normal at the time of inspection</h2><p class="legend" style="margin:-4px 0 10px">These were found on the day of the inspection. Bring them up with the ${who}. Mechanical issues can usually be fixed: give the ${who} the chance to repair them properly, and ask for itemized invoices for any work done before you buy.</p>
-    <div class="fcards">${neg.fix.map((i,n)=>negCard(i,n,'fix')).join('')}</div></div>`:''}
+  ${neg.fix.length?(()=>{const fx=neg.fix.filter(i=>i.how!=='money'),mo=neg.fix.filter(i=>i.how==='money');return `<div class="sec" id="s-neg"><h2 class="rs">Not normal at the time of inspection</h2><p class="legend" style="margin:-4px 0 10px">These were found on the day of the inspection. Each one is marked with the fair way to handle it with the ${who}.</p>
+    ${fx.length?`<h3 class="hgrp fixg">Ask the ${who} to fix</h3><p class="legend" style="margin:0 0 10px">These can be repaired. Ask for them to be fixed properly before you buy, with itemized invoices.</p><div class="fcards">${fx.map((i,n)=>negCard(i,n,'fix')).join('')}</div>`:''}
+    ${mo.length?`<h3 class="hgrp mong">Ask for money off</h3><p class="legend" style="margin:0 0 10px">These most likely can't be fixed or undone, so a lower price is the fair way to account for them.</p><div class="fcards">${mo.map((i,n)=>negCard(i,n,'fix')).join('')}</div>`:''}
+    <p class="hmuch"><b>How much off?</b> We don't quote amounts. Repair and market prices vary by shop and by car, and a guess could mislead you. For a number, get a written repair quote from a shop you trust.</p></div>`})():''}
   ${neg.aware.length?`<div class="sec" id="s-aware"><h2 class="rs">Know before you buy</h2>
     <div class="fcards">${neg.aware.map((i,n)=>negCard(i,n,'aware')).join('')}</div></div>`:''}
   ${v('seller')==='private'?`<div class="sec" id="s-rights"><h2 class="rs">Buying privately in Ontario</h2><div class="rights">
@@ -1555,7 +1564,7 @@ function render(){
       <div><b>No cooling-off period</b>Once you sign, the deal is done. Read the bill of sale and check the disclosures before you sign.</div>
       <div><b>Check registration</b>Every dealer and salesperson must be registered with OMVIC. You can look them up at omvic.ca.</div></div></div>`}
   </section>`;
-  function negCard(i,n,g){return `<div class="fc ${g}"><div class="fi">${ICON(i.key)}</div><div class="fb"><div class="fh"><b>${esc(i.title)}</b><span class="fs">${g==='walk'?'Major':g==='fix'?'Not normal':'Know'}</span></div><p>${esc(i.why)}</p>${i.chips&&i.chips.length?`<div class="chips">${i.chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}</div></div>`}
+  function negCard(i,n,g){return `<div class="fc ${g}${i.how==='money'?' money':''}"><div class="fi">${ICON(i.key)}</div><div class="fb"><div class="fh"><b>${esc(i.title)}</b><span class="fs">${g==='walk'?'Major':g==='fix'?(i.how==='money'?'Money off':'Ask to fix'):'Know'}</span></div><p>${esc(i.why)}</p>${i.chips&&i.chips.length?`<div class="chips">${i.chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}</div></div>`}
 
   /* paint vs carfax */
   const story=paintStory(x,noCF);
