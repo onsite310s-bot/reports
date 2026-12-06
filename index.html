@@ -463,12 +463,13 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <button id="openJobBtn" type="button">Open job</button>
     <input type="file" id="openJob" accept=".json,application/json" hidden>
     <button id="newJob" type="button">New</button>
-    <button id="freshBtn" type="button" title="Loads the newest app and clears the current job. Keeps your settings, PIN and sent reports.">Fresh start</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v36</span>
+    <button id="freshBtn" type="button" title="Loads the newest app and clears the current job. Keeps your settings, PIN and sent reports.">Fresh start</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v37</span>
   </div>
   <div class="panels">
 
     <details class="p" open><summary>1 · Customer &amp; price</summary><div class="pb">
       <div class="g2"><input id="client" placeholder="Customer name" aria-label="Customer name" autocomplete="off"><input id="clientPhone" type="tel" inputmode="tel" placeholder="Customer WhatsApp number" aria-label="Customer WhatsApp number" autocomplete="off"></div>
+      <select id="payState" aria-label="Payment"><option value="due">Not paid yet (add payment options to message)</option><option value="paid">Already paid</option></select>
       <div class="g2"><input id="asking" class="big" inputmode="numeric" placeholder="$ Asking price" aria-label="Asking price"><select id="seller" class="big" aria-label="Seller"><option value="dealer">Dealer sale</option><option value="private">Private sale</option></select></div>
     </div></details>
 
@@ -586,6 +587,8 @@ RECOMMENDATION: Recommended if fixed. ..."></textarea>
       <label>Google review link<input id="reviewUrl" value="https://g.page/r/CfTTNYLTnHRIEAE/review" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://g.page/r/…/review"></label>
       <p class="hint">Every report shows the code as a thank-you, whether or not the customer leaves a review. Google doesn't allow rewards for reviews, so the two are kept separate. Leave the code blank to hide it.</p>
       <div class="g2"><label>WhatsApp / phone<input id="bizPhone" value="(647) 500-3107"></label><label>Website<input id="bizWeb" value="onsite310s.ca"></label></div>
+      <span class="grp">Payment (added to the WhatsApp message when not paid yet)</span>
+      <div class="g2"><label>e-Transfer email<input id="payEmail" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@example.com"></label><label>Card payment link<input id="payUrl" value="https://book.stripe.com/00waEZ5E0dkM7aIfOW9oc00" autocapitalize="none" autocorrect="off" spellcheck="false"></label></div>
     </div></details>
   </div>
 </aside>
@@ -1157,8 +1160,8 @@ if(typeof module!=='undefined')module.exports={scanInfo,MILS,statusFromByte,ocrC
 </script>
 <script>
 const MTO=[['pt','Powertrain',1,'code'],['susp','Suspension',2,'repair'],['brk','Brakes',3,'brakes'],['str','Steering',4,'repair'],['inst','Instruments & auxiliary',5,'code'],['lamp','Lamps',6,'charging'],['elec','Electrical',7,'battery'],['body','Body, glass & restraints',8,'body'],['tire','Tires & wheels',9,'tires']];
-const FIELDS=['clientPhone','nextCode','nextOff','reviewUrl','asking','seller','dFL','dFR','dRL','dRR','summary','year','make','model','vin','km','kmNow','tFL','tFR','tRL','tRR','cfTitle','bV','bCCA','bRated','bSOH','bChg','bRes','date','client','tRepaint','tFiller','failSoh','verdict','inspector','licence','bizPhone','bizWeb','ghUser','ghRepo','ghDomain','srvUrl','nCarfax','nPaint','nScan','nBatt','nOverall'];
-const KEEP=['nextCode','nextOff','reviewUrl','inspector','licence','bizPhone','bizWeb','tRepaint','tFiller','failSoh','ghUser','ghRepo','ghDomain','srvUrl'];
+const FIELDS=['clientPhone','nextCode','nextOff','reviewUrl','asking','seller','dFL','dFR','dRL','dRR','summary','year','make','model','vin','km','kmNow','tFL','tFR','tRL','tRR','cfTitle','bV','bCCA','bRated','bSOH','bChg','bRes','date','client','tRepaint','tFiller','failSoh','verdict','inspector','licence','bizPhone','bizWeb','ghUser','ghRepo','ghDomain','srvUrl','nCarfax','nPaint','nScan','nBatt','nOverall','payState','payEmail','payUrl'];
+const KEEP=['nextCode','nextOff','reviewUrl','inspector','licence','bizPhone','bizWeb','tRepaint','tFiller','failSoh','ghUser','ghRepo','ghDomain','srvUrl','payEmail','payUrl'];
 let pub={};
 const DOCS={carfax:'Carfax vehicle history report',paint:'Paint thickness and tire report',scan:'System scan',battery:'Battery and charging test'};
 let rawDocs={},photos={},under=[],extras=[],docs={},msgs={},paint=[],codes=[],accidents=[],services=[],costs={},cf={odo:[],provinces:[],lastOdo:null,stolen:''},batx={},scx={};
@@ -1812,7 +1815,8 @@ function ghToken(){try{return localStorage.getItem('onsite310s-gh-token')||''}ca
 function baseUrl(){const user=v('ghUser').trim(),repo=(v('ghRepo').trim()||'reports');const dom=v('ghDomain').trim().replace(/^https?:\/\//,'').replace(/\/$/,'');return dom?'https://'+dom:repo.toLowerCase()===(user+'.github.io').toLowerCase()?`https://${user}.github.io`:`https://${user}.github.io/${repo}`}
 const vehName=()=>[v('year'),v('make'),v('model')].filter(Boolean).join(' ');
 function waNum(p){let d=String(p||'').replace(/\D/g,'');if(d.length===10)d='1'+d;return d.length>=11?d:''}
-function sendText(url,veh,client){const first=String(client||'').trim().split(/\s+/)[0];return `${first?'Hi '+first+', h':'H'}ere is your pre-purchase inspection report${veh?' for the '+veh:''}:\n${url}\n\nIt opens on your phone. To keep a copy, tap "Download PDF" at the bottom of the report.${v('nextCode').trim()?` As a thank-you, there's ${v('nextOff').trim()||'a discount'} your next inspection inside (code ${v('nextCode').trim().toUpperCase()}).`:''} Any questions, just reply here.\n\nNigel, OnSite 310S`}
+function sendText(url,veh,client){const first=String(client||'').trim().split(/\s+/)[0];return `${first?'Hi '+first+', h':'H'}ere is your pre-purchase inspection report${veh?' for the '+veh:''}:\n${url}\n\nIt opens on your phone. To keep a copy, tap "Download PDF" at the bottom of the report.${v('nextCode').trim()?` As a thank-you, there's ${v('nextOff').trim()||'a discount'} your next inspection inside (code ${v('nextCode').trim().toUpperCase()}).`:''} Any questions, just reply here.${payText()}\n\nNigel, OnSite 310S`}
+function payText(){if(v('payState')==='paid')return '';const e=v('payEmail').trim(),u=v('payUrl').trim();if(!e&&!u)return '';return '\n\nPayment:'+(e?`\n- e-Transfer to ${e}${u?' (preferred)':''}`:'')+(u?`\n- Or pay by card here: ${u}`:'')+'\nThank you!'}
 function waHref(url,veh,client,phone){const n=waNum(phone);return 'https://wa.me/'+(n||'')+'?text='+encodeURIComponent(sendText(url,veh,client))}
 const pdfHref=url=>url.replace(/\/?$/,'/')+'?print=1';
 /* history of sent reports, kept on this device */
@@ -2024,7 +2028,7 @@ $('freshBtn').onclick=async()=>{const b=$('freshBtn');
   try{if(navigator.serviceWorker){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}}catch(e){}
   try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   location.replace(location.pathname+'?fresh='+Date.now())};
-try{if(localStorage.getItem('onsite310s-fresh')){localStorage.removeItem('onsite310s-fresh');const n=$('appVer');n.textContent='v36 · Fresh start ✓';n.style.color='#2e8b57';setTimeout(()=>{n.textContent='v36';n.style.color=''},6000);if(location.search)history.replaceState(null,'',location.pathname)}}catch(e){}
+try{if(localStorage.getItem('onsite310s-fresh')){localStorage.removeItem('onsite310s-fresh');const n=$('appVer');n.textContent='v37 · Fresh start ✓';n.style.color='#2e8b57';setTimeout(()=>{n.textContent='v37';n.style.color=''},6000);if(location.search)history.replaceState(null,'',location.pathname)}}catch(e){}
 window.__test={ingest,buildWebHTML};
 </script>
 </body>
