@@ -249,14 +249,10 @@ ol.neg.aware li::before{color:#e48a3c}
   .wtrack figcaption{font-size:6.5pt;text-align:left}
   .wbtn,.wthumbs,.wnote{display:none!important}
 }
-.gem{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
-.gem button{font:600 14px/1 var(--body);padding:11px 14px;border-radius:6px;border:1px solid #151a1e;background:#151a1e;color:#fff;cursor:pointer}
-.gem span{font-size:12.5px;color:#5a666e;flex:1;min-width:200px}
 .ai{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .ai button{font:700 15px/1 var(--body);padding:13px 16px;border-radius:6px;border:0;background:#c96442;color:#fff;cursor:pointer}
 .ai button:disabled{opacity:.6;cursor:wait}
 .ai span{font-size:12.5px;color:#5a666e;flex:1;min-width:200px}
-.gem button.alt{background:#fff;color:#151a1e}
 .mto{display:grid;gap:6px}
 .mrow{display:grid;grid-template-columns:1fr 2fr;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid #e3e8eb}
 .mrow input.flag{border-color:#d9453b;background:#fdeceb}
@@ -467,7 +463,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <button id="openJobBtn" type="button">Open job</button>
     <input type="file" id="openJob" accept=".json,application/json" hidden>
     <button id="newJob" type="button">New</button>
-    <button id="freshBtn" type="button" title="Loads the newest app and clears the current job. Keeps your settings, PIN and sent reports.">Fresh start</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v35</span>
+    <button id="freshBtn" type="button" title="Loads the newest app and clears the current job. Keeps your settings, PIN and sent reports.">Fresh start</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v36</span>
   </div>
   <div class="panels">
 
@@ -513,7 +509,8 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
 
     <details class="p" open><summary>4 · Inspector's summary</summary><div class="pb">
       <textarea id="nOverall" class="dnote" rows="3" placeholder="Overall and negotiation points: what should be fixed, what is money off, test drive, anything else. Tap the mic and talk."></textarea>
-      <textarea id="summary" style="min-height:260px" placeholder="Paste Gemini's answer here. It comes back in this layout:
+      <div class="ai"><button type="button" id="aiBtn">Write summary with Claude</button><span id="aiMsg">Claude reads your PDFs and your notes, follows your rules, and fills in the box below. Takes about 1 to 2 minutes.</span></div>
+      <textarea id="summary" style="min-height:260px" placeholder="Claude's summary appears here. You can edit it before sending. Layout:
 SUMMARY:
 - Overall picture of the car
 MAJOR FINDINGS:
@@ -527,8 +524,6 @@ THE GOOD:
 CHECK:
 - None
 RECOMMENDATION: Recommended if fixed. ..."></textarea>
-      <div class="ai"><button type="button" id="aiBtn">Write summary with Claude</button><span id="aiMsg">Claude reads your PDFs and your notes, follows your rules, and fills in the box above. Takes about 1 to 2 minutes.</span></div>
-      <div class="gem"><button type="button" id="gemBtn" class="alt">1 · Copy prompt &amp; open Gemini</button><button type="button" id="gemPaste" class="alt">2 · Paste Gemini's answer</button><span>Backup if Claude is not set up or not working. Your notes go in with the prompt. In Gemini: paste, attach your 4 PDFs, send. Copy Gemini's answer, come back and tap 2.</span></div>
       <p class="hint">Each heading goes to its own place in the report: Major findings, Not normal at the time of inspection, Good to know, and The good. CHECK lines are only for you and never reach the customer. You can still type your own bullets the old way.</p>
       <div id="negPreview"></div>
       <label style="margin-top:10px">Recommendation<select id="verdict"><option value="auto">Auto (from the findings)</option><option value="yes">Recommended</option><option value="fix">Recommended if fixed</option><option value="no">Not recommended</option></select></label>
@@ -1080,7 +1075,7 @@ const SAY={
  engine:'There is a drivetrain concern. Please diagnose it and tell me in writing what you\'ll repair before delivery.',
  body:'The paint readings show repair work that isn\'t on the Carfax. What was damaged, what was replaced, and who did the work?',
  rust:'There is rust underneath. What has been done about it, and will you treat it before delivery?'};
-/* Section headers Gemini is told to use. Bullets under a header go straight to that group, no guessing. */
+/* Section headers Claude is told to use. Bullets under a header go straight to that group, no guessing. */
 const SUM_HEAD=[[/^summary$/i,'summary'],[/^(major( findings| issues| problems)?|walk[- ]?away( flags| reasons| check)?|deal[- ]?breakers?|why buyers walk away)$/i,'walk'],[/^(not normal( at (the )?time of (the )?inspection)?|what isn'?t normal|negotiate|negotiation( topics)?|topics to bring up( in negotiation)?|bring up)$/i,'fix'],[/^(good to know|know before you buy)$/i,'aware'],[/^(the good|good news|positives?|what'?s good)$/i,'good'],[/^(check|check with me|to confirm|confirm)$/i,'check'],[/^(inspector'?s |final |my )?recommendation$/i,'rec']];
 function sumHeader(l){const t=String(l).replace(/\*\*/g,'').replace(/^#+\s*/,'').replace(/^[-*•]\s*/,'').trim().replace(/\s*:\s*$/,'');if(!/:\s*$/.test(String(l).replace(/\*\*/g,'').trim())&&!/^#/.test(String(l).trim()))return null;const h=SUM_HEAD.find(([re])=>re.test(t));return h?h[1]:null}
 const isNone=t=>/^(none|n\/a|nothing( found| to report)?|no (issues|concerns|major (findings|issues)|walk-?away (flags|reasons)|deal-?breakers)( found)?)\.?$/i.test(String(t).trim());
@@ -1183,13 +1178,13 @@ function sumParts(){const out=[],rec=[];let inRec=false;
     inRec=false;out.push(l)});
   return {body:out.join('\n'),rec:rec.join(' ')}}
 const sumBody=()=>sumParts().body;
-const GEMINI_PROMPT=`You write the customer summary for my pre-purchase vehicle inspection reports. I'm a Red Seal 310S licensed automotive technician in Ontario. Your job is to turn my findings into the exact format below, the same way every time, following my rules. You are not the inspector: my notes are my professional findings and you never overrule them.
+const SUMMARY_PROMPT=`You write the customer summary for my pre-purchase vehicle inspection reports. I'm a Red Seal 310S licensed automotive technician in Ontario. Your job is to turn my findings into the exact format below, the same way every time, following my rules. You are not the inspector: my notes are my professional findings and you never overrule them.
 
 I've attached up to 4 PDFs: a full system scan, a battery and charging test, a paint thickness report with tire tread depths, and the Carfax Canada report. After "My notes:" is my own take on each document, then my overall and negotiation points, often voice-to-text. My take on a document is my professional reading of it: use it to interpret that PDF, and use the PDF for the exact numbers.
 
 HOW TO READ MY NOTES
-- They're dictated, so fix obvious voice-to-text mistakes (for example "bond oh" = Bondo, "see a fax" = Carfax, "tie rod in" = tie rod end). If you can't tell what I meant, don't guess: put it under CHECK.
-- Use my wording for my findings. Don't make a problem sound bigger or smaller than I said.
+- They're dictated on my phone and are not spell-checked. Read them as a mechanic would: use the car, the PDFs and automotive context to work out what I meant, and fix spelling, grammar and misheard words (parts, codes, makes and models, numbers). Check any number or code I say against the PDFs. Typical mistakes: "bond oh" = Bondo, "see a fax" = Carfax, "tie rod in" = tie rod end. If you can't tell what I meant, don't guess: put it under CHECK.
+- Keep my meaning and my findings, but write them cleanly in plain English. Don't make a problem sound bigger or smaller than I said.
 - If my notes and a PDF disagree, don't pick one: put it under CHECK.
 - Use only what's in the PDFs and my notes. Never add problems, causes or repairs I didn't find.
 
@@ -1535,7 +1530,7 @@ function render(){
   const said=(sumParts().rec.match(/^(not recommended|recommended if fixed|recommended)/i)||[])[1];const saidK=said?{'not recommended':'no','recommended if fixed':'fix','recommended':'yes'}[said.toLowerCase()]:null;
   $('verdictWhy').textContent=`Auto verdict: ${{yes:'Recommended',fix:'Recommended if fixed',no:'Not recommended'}[rec.auto]}.`+(v('verdict')!=='auto'&&v('verdict')!==rec.auto?' You have overridden it.':'')+(saidK&&saidK!==rec.k?` Your summary says "${said}". Change the setting above if that's the one you want.`:'');
   const lowCodes=codes.filter(c=>c.code&&!c.include);
-  $('negPreview').innerHTML=(neg.checks.length?`<p class="res warn"><b>Gemini wants you to confirm:</b><br>${neg.checks.map(c=>'• '+esc(c)).join('<br>')}<br><small>These don't go in the report. Fix the summary, then delete the CHECK lines.</small></p>`:'')+((neg.walk.length||neg.fix.length||neg.aware.length||neg.good.length)?`<p class="hint" style="margin-top:4px"><b>Major findings:</b> ${neg.walk.map(i=>esc(i.title)).join(' · ')||'none'}<br><b>Bring up:</b> ${neg.fix.map(i=>esc(i.title)).join(' · ')||'none'}<br><b>Know before you buy:</b> ${neg.aware.map(i=>esc(i.title)).join(' · ')||'none'}<br><b>The good:</b> ${neg.good.map(g=>esc(g.title||g.text)).join(' · ')||'none'}</p>`:'');
+  $('negPreview').innerHTML=(neg.checks.length?`<p class="res warn"><b>Claude wants you to confirm:</b><br>${neg.checks.map(c=>'• '+esc(c)).join('<br>')}<br><small>These don't go in the report. Fix the summary, then delete the CHECK lines.</small></p>`:'')+((neg.walk.length||neg.fix.length||neg.aware.length||neg.good.length)?`<p class="hint" style="margin-top:4px"><b>Major findings:</b> ${neg.walk.map(i=>esc(i.title)).join(' · ')||'none'}<br><b>Bring up:</b> ${neg.fix.map(i=>esc(i.title)).join(' · ')||'none'}<br><b>Know before you buy:</b> ${neg.aware.map(i=>esc(i.title)).join(' · ')||'none'}<br><b>The good:</b> ${neg.good.map(g=>esc(g.title||g.text)).join(' · ')||'none'}</p>`:'');
   $('vehline').innerHTML=veh||v('vin')?`<p class="vehline">${esc(veh||'Vehicle')}<small>${v('vin')?'VIN '+esc(v('vin').toUpperCase()):''}${km?' · '+km.toLocaleString()+' km':''}</small></p>`:'<p class="hint">The year, make, model, VIN and km fill in from the Carfax.</p>';
   if(noCF&&!v('vin'))$('vehline').innerHTML+='<p class="res warn">No Carfax loaded. Add the VIN and km under "Check what the PDFs gave me".</p>';
 
@@ -1911,8 +1906,6 @@ $('histGh').onclick=async()=>{if(srvBase()){let pin=srvPin();if(!pin){pin=(promp
     $('histMsg').textContent=n?`Added ${n} older report${n>1?'s':''} from GitHub.`:'Everything on GitHub is already in your list.';histRender()}
   catch(e){$('histMsg').textContent=e.message||String(e)}};
 $('pubBtn').onclick=publishWeb;
-$('gemPaste').onclick=async()=>{const b=$('gemPaste');const t0=b.textContent;try{const t=(await navigator.clipboard.readText()||'').trim();if(!t){b.textContent='Clipboard is empty';}else{const ta=$('summary');ta.value=t;ta.dispatchEvent(new Event('input',{bubbles:true}));b.textContent='Pasted ✓'}}catch(e){$('summary').focus();b.textContent='Tap the box and paste'}setTimeout(()=>b.textContent=t0,2500)};
-function gemText(){const parts=[['Carfax','nCarfax'],['Paint thickness and tires','nPaint'],['System scan','nScan'],['Battery and charging','nBatt'],['Overall and negotiation points','nOverall']].map(([l,id])=>{const t=v(id).trim();return t?`${l.toUpperCase()}, my take: ${t}`:''}).filter(Boolean);return GEMINI_PROMPT+(parts.length?'\n\n'+parts.join('\n\n'):'')}
 /* ---------- Claude (through the report server) ---------- */
 const AI_MODEL='claude-opus-5-5',AI_BETA='server-side-fallback-2026-07-01';
 const fileB64=f=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=rej;fr.readAsDataURL(f)});
@@ -1936,7 +1929,7 @@ async function aiRun(pin,body,fb){const ctl=new AbortController(),to=setTimeout(
         else if(d.type==='content_block_delta'&&d.delta.type==='thinking_delta'){if(!(think++%40))$('aiMsg').textContent='Claude is reading your PDFs and notes'+'.'.repeat(1+(think/40|0)%3)}
         else if(d.type==='message_delta'&&d.delta&&d.delta.stop_reason)stop=d.delta.stop_reason;
         else if(d.type==='error')throw new Error((d.error&&d.error.message)||'Claude stopped with an error.')}}
-    if(stop==='refusal')throw new Error('Claude declined to write this one. Use the Gemini buttons below.');
+    if(stop==='refusal')throw new Error('Claude declined to write this one. Write the summary by hand this time and send me a screenshot.');
     if(stop==='max_tokens')throw new Error('The answer was cut off. Tap the button again.');
     return text.trim()}finally{clearTimeout(to)}}
 let aiBusy=false,aiArmed=0;
@@ -1945,17 +1938,13 @@ $('aiBtn').onclick=async()=>{if(aiBusy)return;const b=$('aiBtn'),m=$('aiMsg');
   if(v('summary').trim()&&Date.now()-aiArmed>6000){aiArmed=Date.now();b.textContent='Replace your summary? Tap again';setTimeout(()=>{if(!aiBusy)b.textContent='Write summary with Claude'},6000);return}
   let pin=srvPin();if(!pin){pin=(prompt('Enter your report PIN (asked once on this phone)')||'').trim();if(!pin)return;srvPinSet(pin)}
   aiBusy=true;b.disabled=true;b.textContent='Working…';m.textContent='Sending your PDFs and notes…';
-  try{const body={model:AI_MODEL,max_tokens:16000,stream:true,output_config:{effort:'high'},system:GEMINI_PROMPT.replace(/\s*My notes:\s*$/,'').replace("I've attached up to 4 PDFs","Below are up to 4 inspection documents (as PDFs, or page images when the PDF isn't available)").replace('After "My notes:" is','At the end, after "My notes:", is'),messages:[{role:'user',content:await aiContent()}]};
+  try{const body={model:AI_MODEL,max_tokens:16000,stream:true,output_config:{effort:'high'},system:SUMMARY_PROMPT.replace(/\s*My notes:\s*$/,'').replace("I've attached up to 4 PDFs","Below are up to 4 inspection documents (as PDFs, or page images when the PDF isn't available)").replace('After "My notes:" is','At the end, after "My notes:", is'),messages:[{role:'user',content:await aiContent()}]};
     let t;try{t=await aiRun(pin,body,true)}catch(e){if(e.status===400&&/fallback|beta/i.test(e.message))t=await aiRun(pin,body,false);else throw e}
     if(!/MAJOR FINDINGS:/i.test(t)||!/RECOMMENDATION:/i.test(t))throw new Error('The answer came back in the wrong format. Tap the button again.');
     const prev=v('summary');const ta=$('summary');ta.value=t;ta.dispatchEvent(new Event('input',{bubbles:true}));
     m.textContent='Done ✓ Read it over, check the CHECK lines, and edit anything before sending.';if(prev.trim())window._aiPrev=prev;
-  }catch(e){if(e.status===401){srvPinSet('');m.textContent='Wrong PIN. Tap the button and enter it again.'}else m.textContent=(e.name==='AbortError'?'Claude took too long. Tap the button again.':(e.message||String(e)))+(e.status===401?'':' Your notes are still here. You can also use the Gemini buttons below.')}
+  }catch(e){if(e.status===401){srvPinSet('');m.textContent='Wrong PIN. Tap the button and enter it again.'}else m.textContent=(e.name==='AbortError'?'Claude took too long. Tap the button again.':(e.message||String(e)))+(e.status===401?'':' Your notes are still here. Tap the button to try again.')}
   finally{aiBusy=false;b.disabled=false;b.textContent='Write summary with Claude'}};
-$('gemBtn').onclick=()=>{const b=$('gemBtn');const done=ok=>{b.textContent=ok?'Copied: paste it in Gemini':'Select and copy the text below';setTimeout(()=>b.textContent='1 · Copy prompt & open Gemini',2500)};
-  try{navigator.clipboard.writeText(gemText()).then(()=>done(true),()=>{fallbackCopy();done(true)})}catch(e){fallbackCopy();done(true)}
-  try{window.open('https://gemini.google.com/app','_blank','noopener')}catch(e){}
-  function fallbackCopy(){const t=document.createElement('textarea');t.value=gemText();document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove()}};
 $('pubClose').onclick=()=>$('pubm').hidden=true;
 $('pubCopy').onclick=()=>{const u=$('pubUrl').value;try{navigator.clipboard.writeText(u).then(()=>$('pubCopy').textContent='Copied',()=>{$('pubUrl').select()})}catch(e){$('pubUrl').select()}setTimeout(()=>$('pubCopy').textContent='Copy link',1600)};
 
@@ -2035,7 +2024,7 @@ $('freshBtn').onclick=async()=>{const b=$('freshBtn');
   try{if(navigator.serviceWorker){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}}catch(e){}
   try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   location.replace(location.pathname+'?fresh='+Date.now())};
-try{if(localStorage.getItem('onsite310s-fresh')){localStorage.removeItem('onsite310s-fresh');const n=$('appVer');n.textContent='v35 · Fresh start ✓';n.style.color='#2e8b57';setTimeout(()=>{n.textContent='v35';n.style.color=''},6000);if(location.search)history.replaceState(null,'',location.pathname)}}catch(e){}
+try{if(localStorage.getItem('onsite310s-fresh')){localStorage.removeItem('onsite310s-fresh');const n=$('appVer');n.textContent='v36 · Fresh start ✓';n.style.color='#2e8b57';setTimeout(()=>{n.textContent='v36';n.style.color=''},6000);if(location.search)history.replaceState(null,'',location.pathname)}}catch(e){}
 window.__test={ingest,buildWebHTML};
 </script>
 </body>
