@@ -463,14 +463,13 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <button id="openJobBtn" type="button">Open job</button>
     <input type="file" id="openJob" accept=".json,application/json" hidden>
     <button id="newJob" type="button">New</button>
-    <button id="freshBtn" type="button" title="Loads the newest app and clears the current job. Keeps your settings, PIN and sent reports.">Fresh start</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v38</span>
+    <button id="freshBtn" type="button" title="Loads the newest app and clears the current job. Keeps your settings, PIN and sent reports.">Fresh start</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v39</span>
   </div>
   <div class="panels">
 
     <details class="p" open><summary>1 · Customer &amp; price</summary><div class="pb">
       <div class="g2"><input id="client" placeholder="Customer name" aria-label="Customer name" autocomplete="off"><input id="clientPhone" type="tel" inputmode="tel" placeholder="Customer WhatsApp number" aria-label="Customer WhatsApp number" autocomplete="off"></div>
-      <select id="payState" aria-label="Payment"><option value="due">Not paid yet (add payment options to message)</option><option value="paid">Already paid</option></select>
-      <div class="ai" style="margin-top:6px"><a id="payReq" class="btn-s" target="_blank" rel="noopener" style="text-decoration:none;background:#25d366;border-color:#25d366;color:#fff;padding:11px 14px;font-size:14px">Request payment on WhatsApp</a><span>Pay first: sends a sample report and your payment options. Once they pay, set "Already paid" and send the report.</span></div>
+      <select id="payState" aria-label="Payment"><option value="due">Not paid yet: lock the report until they pay</option><option value="paid">Already paid: report opens right away</option></select>
       <div class="g2"><input id="asking" class="big" inputmode="numeric" placeholder="$ Asking price" aria-label="Asking price"><select id="seller" class="big" aria-label="Seller"><option value="dealer">Dealer sale</option><option value="private">Private sale</option></select></div>
     </div></details>
 
@@ -589,13 +588,13 @@ RECOMMENDATION: Recommended if fixed. ..."></textarea>
       <p class="hint">Every report shows the code as a thank-you, whether or not the customer leaves a review. Google doesn't allow rewards for reviews, so the two are kept separate. Leave the code blank to hide it.</p>
       <div class="g2"><label>WhatsApp / phone<input id="bizPhone" value="(647) 500-3107"></label><label>Website<input id="bizWeb" value="onsite310s.ca"></label></div>
       <span class="grp">Payment (added to the WhatsApp message when not paid yet)</span>
-      <div class="g2"><label>e-Transfer email<input id="payEmail" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@example.com" value="onsite310s@gmail.com"></label><label>Card payment link<input id="payUrl" value="https://book.stripe.com/00waEZ5E0dkM7aIfOW9oc00" autocapitalize="none" autocorrect="off" spellcheck="false"></label></div>
-      <div class="g2"><label>Price (shown in the payment request)<input id="payAmt" value="$150 + HST"></label><label>Sample report link<input id="sampleUrl" value="https://onsite310s.ca/#report" autocapitalize="none" autocorrect="off" spellcheck="false"></label></div>
+      <div class="g2"><label>e-Transfer email<input id="payEmail" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@example.com" value="onsite310s@gmail.com"></label><label>Card payment link<input id="payUrl" value="https://book.stripe.com/aFa4gB9Ug0y02Us1Y69oc02" autocapitalize="none" autocorrect="off" spellcheck="false"></label></div>
+      <div class="g2"><label>Price (shown in the message)<input id="payAmt" value="$150 + HST ($169.50)"></label><label>Sample report link<input id="sampleUrl" value="https://onsite310s.ca/#report" autocapitalize="none" autocorrect="off" spellcheck="false"></label></div>
     </div></details>
   </div>
 </aside>
 <main class="preview"><div class="report" id="report"></div></main>
-<div class="pubm" id="pubm" hidden><div class="pubc"><b id="pubT">Publishing…</b><p id="pubP"></p><div class="pbar" id="pubBar" hidden><i></i></div><input id="pubUrl" readonly><div class="pubb"><a id="pubWa" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" id="pubShare" hidden>Share…</button><button type="button" id="pubCopy">Copy link</button><a id="pubPdf" target="_blank" rel="noopener">PDF</a><a id="pubOpen" target="_blank" rel="noopener">Open</a><button type="button" id="pubFile" style="display:none">Send as a file instead</button><button type="button" id="pubClose">Close</button></div></div></div>
+<div class="pubm" id="pubm" hidden><div class="pubc"><b id="pubT">Publishing…</b><p id="pubP"></p><div class="pbar" id="pubBar" hidden><i></i></div><input id="pubUrl" readonly><div class="pubb"><a id="pubWa" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" id="pubShare" hidden>Share…</button><button type="button" id="pubCopy">Copy link</button><a id="pubPdf" target="_blank" rel="noopener">PDF</a><a id="pubOpen" target="_blank" rel="noopener">Open</a><button type="button" id="pubUnlock" style="display:none">Unlock (e-Transfer received)</button><button type="button" id="pubFile" style="display:none">Send as a file instead</button><button type="button" id="pubClose">Close</button></div></div></div>
 <div class="pubm" id="histm" hidden><div class="pubc hist"><div class="hhead"><b>My reports</b><button type="button" id="histClose">Close</button></div><input id="histQ" placeholder="Search car, customer or date" autocomplete="off"><div id="histList"></div><button type="button" id="histGh" class="hgh">Find all my sent reports</button><p class="hint" id="histMsg"></p></div></div>
 </div>
 
@@ -1817,11 +1816,9 @@ function ghToken(){try{return localStorage.getItem('onsite310s-gh-token')||''}ca
 function baseUrl(){const user=v('ghUser').trim(),repo=(v('ghRepo').trim()||'reports');const dom=v('ghDomain').trim().replace(/^https?:\/\//,'').replace(/\/$/,'');return dom?'https://'+dom:repo.toLowerCase()===(user+'.github.io').toLowerCase()?`https://${user}.github.io`:`https://${user}.github.io/${repo}`}
 const vehName=()=>[v('year'),v('make'),v('model')].filter(Boolean).join(' ');
 function waNum(p){let d=String(p||'').replace(/\D/g,'');if(d.length===10)d='1'+d;return d.length>=11?d:''}
-function sendText(url,veh,client){const first=String(client||'').trim().split(/\s+/)[0];return `${first?'Hi '+first+', h':'H'}ere is your pre-purchase inspection report${veh?' for the '+veh:''}:\n${url}\n\nIt opens on your phone. To keep a copy, tap "Download PDF" at the bottom of the report.${v('nextCode').trim()?` As a thank-you, there's ${v('nextOff').trim()||'a discount'} your next inspection inside (code ${v('nextCode').trim().toUpperCase()}).`:''} Any questions, just reply here.${payText()}\n\nNigel, OnSite 310S`}
-function payReqText(){const first=String(v('client')||'').trim().split(/\s+/)[0],veh=vehName(),e=v('payEmail').trim(),u=v('payUrl').trim(),amt=v('payAmt').trim(),smp=v('sampleUrl').trim();
-  return `${first?'Hi '+first+', y':'Y'}our inspection${veh?' of the '+veh:''} is done and your full report is ready.`+(smp?`\n\nHere's a sample of what you'll get: ${smp}\nPaint on every panel, a full computer scan, battery and charging, tires, the Carfax check, photos, and what to bring up with the seller, all in plain English.`:'')+`\n\nPayment${amt?' ('+amt+')':''}:`+(e?`\n- e-Transfer to ${e}${u?' (preferred)':''}`:'')+(u?`\n- Or pay by card here: ${u}`:'')+`\n\nAs soon as payment comes in, I'll send your full report right here.\n\nNigel, OnSite 310S`}
-$('payReq').addEventListener('click',()=>{$('payReq').href='https://wa.me/'+(waNum(v('clientPhone'))||'')+'?text='+encodeURIComponent(payReqText())});
-function payText(){if(v('payState')==='paid')return '';const e=v('payEmail').trim(),u=v('payUrl').trim();if(!e&&!u)return '';return '\n\nPayment:'+(e?`\n- e-Transfer to ${e}${u?' (preferred)':''}`:'')+(u?`\n- Or pay by card here: ${u}`:'')+'\nThank you!'}
+function sendText(url,veh,client){const first=String(client||'').trim().split(/\s+/)[0];return `${first?'Hi '+first+', h':'H'}ere is your pre-purchase inspection report${veh?' for the '+veh:''}:\n${url}${lockText()}\n\nIt opens on your phone. To keep a copy, tap "Download PDF" at the bottom of the report.${v('nextCode').trim()?` As a thank-you, there's ${v('nextOff').trim()||'a discount'} your next inspection inside (code ${v('nextCode').trim().toUpperCase()}).`:''} Any questions, just reply here.${payText()}\n\nNigel, OnSite 310S`}
+function lockText(){if(v('payState')==='paid'||!srvBase())return '';const e=v('payEmail').trim(),amt=v('payAmt').trim();return `\n\n🔒 It unlocks as soon as payment is in${amt?'. Total: '+amt:''}. Pay by card right on the page${e?`, or e-Transfer to ${e}`:''}, and the full report opens on this same link.`}
+function payText(){if(v('payState')==='paid')return '';if(srvBase())return '';const e=v('payEmail').trim(),u=v('payUrl').trim();if(!e&&!u)return '';return '\n\nPayment:'+(e?`\n- e-Transfer to ${e}${u?' (preferred)':''}`:'')+(u?`\n- Or pay by card here: ${u}`:'')+'\nThank you!'}
 function waHref(url,veh,client,phone){const n=waNum(phone);return 'https://wa.me/'+(n||'')+'?text='+encodeURIComponent(sendText(url,veh,client))}
 const pdfHref=url=>url.replace(/\/?$/,'/')+'?print=1';
 /* history of sent reports, kept on this device */
@@ -1831,13 +1828,16 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function ghFetch(url,opt,tries=3){let last;for(let i=0;i<tries;i++){try{const r=await fetch(url,opt);if(r.status>=500&&i<tries-1){await sleep(1500*(i+1));continue}return r}catch(e){last=e;await sleep(2000*(i+1))}}throw new Error('No connection to GitHub. Check your signal and tap Send report again. ('+((last&&last.message)||'network')+')')}
 function pubShow(t,p,url,live){$('pubm').hidden=false;pubFallback(false);$('pubT').textContent=t;$('pubP').textContent=p||'';$('pubUrl').hidden=!url;$('pubUrl').value=url||'';
   const show=!!url&&live!==false;document.querySelector('.pubb').style.display='flex';['pubWa','pubCopy','pubPdf','pubOpen','pubShare'].forEach(id=>{const el=$(id);if(el)el.style.display=show?'':'none'});
-  if(show){const veh=vehName();$('pubWa').href=waHref(url,veh,v('client'),v('clientPhone'));$('pubWa').textContent=waNum(v('clientPhone'))?'Send to '+(String(v('client')).trim().split(/\s+/)[0]||'customer')+' on WhatsApp':'Send on WhatsApp';$('pubOpen').href=url;$('pubPdf').href=pdfHref(url);$('pubShare').hidden=!navigator.share;$('pubShare').onclick=()=>navigator.share({title:'Inspection report'+(veh?': '+veh:''),text:sendText(url,veh,v('client')).replace(url,'').trim(),url}).catch(()=>{})}}
+  if(show){const veh=vehName();$('pubWa').href=waHref(url,veh,v('client'),v('clientPhone'));$('pubWa').textContent=waNum(v('clientPhone'))?'Send to '+(String(v('client')).trim().split(/\s+/)[0]||'customer')+' on WhatsApp':'Send on WhatsApp';$('pubOpen').href=url;$('pubPdf').href=pdfHref(url);$('pubShare').hidden=!navigator.share;$('pubUnlock').style.display=pub.locked&&!pub.paid&&pub.url===url?'':'none';$('pubUnlock').textContent='Unlock (e-Transfer received)';$('pubUnlock').onclick=async()=>{const b=$('pubUnlock');b.textContent='Unlocking…';try{await srvUnlock(pub.slug);pub.paid=true;saveLocal();b.textContent='Unlocked ✓';$('pubP').textContent='Unlocked ✓ The customer can open the full report on the same link now.'}catch(e){b.textContent='Unlock (e-Transfer received)';$('pubP').textContent=e.message}};$('pubShare').onclick=()=>navigator.share({title:'Inspection report'+(veh?': '+veh:''),text:sendText(url,veh,v('client')).replace(url,'').trim(),url}).catch(()=>{})}}
 function pubBar(f){const b=$('pubBar');if(f==null){b.hidden=true;return}b.hidden=false;b.firstElementChild.style.width=Math.round(f*100)+'%'}
 let publishing=false;
 function srvPin(){try{return localStorage.getItem('onsite310s-srv-pin')||''}catch(e){return ''}}
 function srvPinSet(p){try{if(p)localStorage.setItem('onsite310s-srv-pin',p);else localStorage.removeItem('onsite310s-srv-pin')}catch(e){}const el=$('srvPin');if(el)el.value=p}
 const srvBase=()=>v('srvUrl').trim().replace(/\/+$/,'');
 async function srvFetch(url,opt,tries=3){let last;for(let i=0;i<tries;i++){try{const r=await fetch(url,opt);if(r.status>=500&&i<tries-1){await sleep(1500*(i+1));continue}return r}catch(e){last=e;await sleep(2000*(i+1))}}throw new Error('No connection to the report server. Check your signal and tap Send report again, or tap Send as a file.')}
+async function srvUnlock(slug){let pin=srvPin();if(!pin){pin=(prompt('Enter your report PIN')||'').trim();if(!pin)throw new Error('PIN needed to unlock.');srvPinSet(pin)}
+  const r=await srvFetch(srvBase()+'/api/unlock/'+slug,{method:'POST',headers:{'X-PIN':pin}});if(r.status===401){srvPinSet('');throw new Error('Wrong PIN. Try again.')}if(!r.ok)throw new Error('Could not unlock (server error '+r.status+'). Try again.');
+  const h=histGet().map(e=>e.slug===slug?{...e,paid:true}:e);try{localStorage.setItem('onsite310s-reports',JSON.stringify(h))}catch(e){}return true}
 async function publishSrv(){
   const base=srvBase();let pin=srvPin();
   if(!pin){pin=(prompt('Enter your report PIN (asked once on this phone)')||'').trim();if(!pin){pubShow('PIN needed','Tap Send report and enter your PIN, or tap Send as a file.');pubBar(null);pubFallback(true);return}srvPinSet(pin)}
@@ -1849,13 +1849,13 @@ async function publishSrv(){
     if(!pub.slug||!/^[a-z0-9][a-z0-9-]{0,119}$/.test(pub.slug))pub.slug=[slugify(veh||'report'),Math.random().toString(36).slice(2,8)].filter(Boolean).join('-');
     const wasUpdate=!!(pub.url&&pub.url.indexOf(base)===0);
     pubShow('Uploading…',`Sending the report (${(html.length/1e6).toFixed(1)} MB). Keep the app open.`);pubBar(.45);
-    const r=await srvFetch(base+'/api/report/'+pub.slug,{method:'PUT',headers:{'Content-Type':'text/html; charset=utf-8','X-PIN':pin,'X-Veh':encodeURIComponent(veh||''),'X-Client':encodeURIComponent(v('client')||''),'X-Date':encodeURIComponent(v('date')||'')},body:html});
+    const r=await srvFetch(base+'/api/report/'+pub.slug,{method:'PUT',headers:{'Content-Type':'text/html; charset=utf-8','X-PIN':pin,'X-Veh':encodeURIComponent(veh||''),'X-Client':encodeURIComponent(v('client')||''),'X-Date':encodeURIComponent(v('date')||''),'X-Lock':v('payState')==='due'?'1':'0'},body:html});
     const d=await r.json().catch(()=>({}));
     if(r.status===401){srvPinSet('');throw new Error('Wrong PIN. Tap Send report and enter it again.')}
     if(!r.ok||!d.url)throw new Error((d.error||('Server error '+r.status+'.'))+' Tap Send report to try again.');
-    pub.url=d.url;pub.sent=new Date().toISOString();saveLocal();
-    histPut({slug:pub.slug,url:pub.url,veh,client:v('client'),phone:v('clientPhone'),date:v('date'),ts:Date.now()});
-    pubBar(1);pubShow(wasUpdate?'Updated and live ✓':'Live ✓ Ready to send',(wasUpdate?'Same link as before, now with your changes. ':'')+'The link works now. Send it on WhatsApp, or copy it.',pub.url);
+    pub.url=d.url;pub.sent=new Date().toISOString();pub.locked=!!d.locked;pub.paid=!!d.paid;saveLocal();
+    histPut({slug:pub.slug,url:pub.url,veh,client:v('client'),phone:v('clientPhone'),date:v('date'),ts:Date.now(),locked:pub.locked,paid:pub.paid});
+    pubBar(1);pubShow(wasUpdate?'Updated and live ✓':'Live ✓ Ready to send',(wasUpdate?'Same link as before, now with your changes. ':'')+(pub.locked&&!pub.paid?'Locked until paid: card payments unlock it by themselves. When an e-Transfer comes in, tap Unlock. ':'')+'Send it on WhatsApp, or copy it.',pub.url);
   }catch(e){pubBar(null);setTimeout(()=>pubFallback(true),0);pubShow('Could not send yet',(e.message||String(e))+' Your report is still saved here.')}
   finally{publishing=false;$('pubBtn').disabled=false}
 }
@@ -1893,7 +1893,8 @@ async function publishWeb(){
 }
 /* My reports */
 function histRender(){const q=v('histQ').toLowerCase().trim();const h=histGet().filter(e=>!q||[e.veh,e.client,e.date,e.slug].join(' ').toLowerCase().includes(q));
-  $('histList').innerHTML=h.length?h.map((e,i)=>`<div class="hrow"><div><div class="ht">${esc(e.veh||e.slug)}</div><div class="hs">${[e.client,e.date||(e.ts?new Date(e.ts).toLocaleDateString('en-CA'):''),e.gh?'found on GitHub':''].filter(Boolean).map(esc).join(' · ')}</div></div><div class="hb"><a class="wa" target="_blank" rel="noopener" href="${esc(waHref(e.url,e.veh,e.client,e.phone))}">WhatsApp</a><button type="button" data-copy-url="${esc(e.url)}">Copy link</button><a target="_blank" rel="noopener" href="${esc(pdfHref(e.url))}">PDF</a><a target="_blank" rel="noopener" href="${esc(e.url)}">Open</a></div></div>`).join(''):'<p class="hint">No reports sent from this phone yet. Tap "Find all my sent reports" to list everything you have published.</p>';
+  $('histList').innerHTML=h.length?h.map((e,i)=>`<div class="hrow"><div><div class="ht">${esc(e.veh||e.slug)}</div><div class="hs">${[e.client,e.date||(e.ts?new Date(e.ts).toLocaleDateString('en-CA'):''),e.gh?'found on GitHub':'',e.locked?(e.paid?'Paid ✓':'🔒 Locked, not paid'):''].filter(Boolean).map(esc).join(' · ')}</div></div><div class="hb">${e.locked&&!e.paid?`<button type="button" data-unlock="${esc(e.slug)}">Unlock</button>`:''}<a class="wa" target="_blank" rel="noopener" href="${esc(waHref(e.url,e.veh,e.client,e.phone))}">WhatsApp</a><button type="button" data-copy-url="${esc(e.url)}">Copy link</button><a target="_blank" rel="noopener" href="${esc(pdfHref(e.url))}">PDF</a><a target="_blank" rel="noopener" href="${esc(e.url)}">Open</a></div></div>`).join(''):'<p class="hint">No reports sent from this phone yet. Tap "Find all my sent reports" to list everything you have published.</p>';
+  $('histList').querySelectorAll('[data-unlock]').forEach(b=>b.onclick=async()=>{b.textContent='Unlocking…';try{await srvUnlock(b.dataset.unlock);histRender()}catch(e){b.textContent='Unlock';$('histMsg').textContent=e.message}});
   $('histList').querySelectorAll('[data-copy-url]').forEach(b=>b.onclick=()=>{const u=b.dataset.copyUrl;const ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy link',1500)};try{navigator.clipboard.writeText(u).then(ok,()=>prompt('Copy this link',u))}catch(err){prompt('Copy this link',u)}})}
 $('histBtn').onclick=()=>{$('histm').hidden=false;$('histMsg').textContent='';histRender()};
 $('histClose').onclick=()=>$('histm').hidden=true;
@@ -1902,7 +1903,7 @@ $('histGh').onclick=async()=>{if(srvBase()){let pin=srvPin();if(!pin){pin=(promp
     $('histMsg').textContent='Checking the report server…';
     try{const r=await srvFetch(srvBase()+'/api/list',{headers:{'X-PIN':pin},cache:'no-store'});if(r.status===401){srvPinSet('');throw new Error('Wrong PIN. Tap again and re-enter it.')}if(!r.ok)throw new Error('Server error '+r.status);
       const list=(await r.json()).reports||[];const have=new Set(histGet().map(e=>e.slug+'|'+e.url));let n=0;const h=histGet();
-      list.reverse().forEach(x=>{if(have.has(x.slug+'|'+x.url))return;h.push({slug:x.slug,url:x.url,veh:x.veh||x.slug,client:x.client||'',date:x.date||'',ts:x.ts||0});n++});
+      list.reverse().forEach(x=>{if(have.has(x.slug+'|'+x.url)){const e=h.find(e=>e.slug===x.slug&&e.url===x.url);if(e){e.locked=!!x.locked;e.paid=!!x.paid}return}h.push({slug:x.slug,url:x.url,veh:x.veh||x.slug,client:x.client||'',date:x.date||'',ts:x.ts||0,locked:!!x.locked,paid:!!x.paid});n++});
       try{localStorage.setItem('onsite310s-reports',JSON.stringify(h.slice(0,500)))}catch(e){}
       $('histMsg').textContent=n?`Added ${n} report${n>1?'s':''} from the server.`:'Everything on the server is already in your list.';histRender()}
     catch(e){$('histMsg').textContent=e.message||String(e)}
@@ -2020,6 +2021,8 @@ document.querySelectorAll('.editor input:not([type=file]),.editor select,.editor
 buildSlots();paintSlots();
 let restored=false;try{const d=localStorage.getItem('onsite310s-draft-v4');if(d){load(JSON.parse(d));restored=true}}catch(e){}
 if(!v('payEmail').trim())$('payEmail').value='onsite310s@gmail.com';
+if(v('payUrl').trim()==='https://book.stripe.com/00waEZ5E0dkM7aIfOW9oc00')$('payUrl').value='https://book.stripe.com/aFa4gB9Ug0y02Us1Y69oc02';
+if(v('payAmt').trim()==='$150 + HST')$('payAmt').value='$150 + HST ($169.50)';
 if(!restored){$('date').value=new Date().toLocaleDateString('en-CA');drawDocs()}
 if(!v('date'))$('date').value=new Date().toLocaleDateString('en-CA');
 render();
@@ -2034,7 +2037,7 @@ $('freshBtn').onclick=async()=>{const b=$('freshBtn');
   try{if(navigator.serviceWorker){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}}catch(e){}
   try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   location.replace(location.pathname+'?fresh='+Date.now())};
-try{if(localStorage.getItem('onsite310s-fresh')){localStorage.removeItem('onsite310s-fresh');const n=$('appVer');n.textContent='v38 · Fresh start ✓';n.style.color='#2e8b57';setTimeout(()=>{n.textContent='v38';n.style.color=''},6000);if(location.search)history.replaceState(null,'',location.pathname)}}catch(e){}
+try{if(localStorage.getItem('onsite310s-fresh')){localStorage.removeItem('onsite310s-fresh');const n=$('appVer');n.textContent='v39 · Fresh start ✓';n.style.color='#2e8b57';setTimeout(()=>{n.textContent='v39';n.style.color=''},6000);if(location.search)history.replaceState(null,'',location.pathname)}}catch(e){}
 window.__test={ingest,buildWebHTML};
 </script>
 </body>
