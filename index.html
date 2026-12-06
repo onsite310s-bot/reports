@@ -1673,7 +1673,8 @@ function initWeb(root){
   root.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const t=b.previousElementSibling.textContent;const done=()=>{b.textContent='Copied';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1600)};try{navigator.clipboard.writeText(t).then(done,done)}catch(e){done()}});
   const tap=root.querySelector('#ptap');root.querySelectorAll('rect[data-p]').forEach(r=>{r.style.cursor='pointer';r.addEventListener('click',()=>{if(tap)tap.textContent=r.getAttribute('data-p');root.querySelectorAll('rect[data-p]').forEach(o=>o.style.opacity=o===r?1:.55)})});
   const nav=root.querySelector('.wnav');if(nav&&'IntersectionObserver' in window){const links=[...nav.querySelectorAll('a')];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const on=nav.querySelector('.on');if(on)nav.scrollTo({left:on.offsetLeft-20,behavior:'smooth'})}}),{rootMargin:'-45% 0px -50% 0px'});links.forEach(a=>{const t=root.querySelector(a.getAttribute('href'));if(t)io.observe(t)})}
-  if(root.classList&&root.classList.contains('web')&&'IntersectionObserver' in window){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});root.querySelectorAll('.sec,.verdict,.t2,ol.neg li,.diag,.bands').forEach(el=>{el.classList.add('rv');io2.observe(el)})}
+  if(root.classList&&root.classList.contains('web')&&'IntersectionObserver' in window){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});root.querySelectorAll('.sec,.verdict,.t2,ol.neg li,.diag,.bands,.fc,.wsteps li,.whow,details.tsec,.heroimg,.vtitle').forEach(el=>{el.classList.add('rv');io2.observe(el)});
+    const pb=doc.createElement('div');pb.className='wprog';doc.body.appendChild(pb);const upd=()=>{const h=doc.documentElement;const m=h.scrollHeight-h.clientHeight;pb.style.transform='scaleX('+(m>0?Math.min(1,h.scrollTop/m):0)+')'};doc.addEventListener('scroll',upd,{passive:true});upd()}
 }
 const WEB_CSS=`html,body{height:auto}body.web{background:#0f1417;margin:0}body.web .report{box-shadow:none;margin:0 auto}
 body.web .wonly{display:block}
@@ -1694,15 +1695,94 @@ body.web details.appd{margin-top:8px}body.web details.appd summary{cursor:pointe
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 .wcta button{font:600 13px/1 Inter,sans-serif;padding:11px 16px;border-radius:999px;border:1px solid #f0b232;background:transparent;color:#f0b232;cursor:pointer}
 @media print{.wnav,.wcta{display:none!important}.rv{opacity:1!important;transform:none!important}body.web{background:var(--r-bg)}}
-@media (max-width:640px){body.web .rhead{flex-direction:column;gap:8px}body.web .rhead .meta{text-align:left}body.web .rhead .bn{font-size:20pt}body.web .rp{padding:22px 16px}body.web .dash{grid-template-columns:1fr 1fr}body.web .vtitle{font-size:24pt}body.web .diag{grid-template-columns:1fr}body.web .batt{grid-template-columns:1fr 1fr!important}}`;
+@media (max-width:640px){body.web .rhead{flex-direction:column;gap:8px}body.web .rhead .meta{text-align:left}body.web .rhead .bn{font-size:20pt}body.web .rp{padding:22px 16px}body.web .dash{grid-template-columns:1fr 1fr}body.web .vtitle{font-size:24pt}body.web .diag{grid-template-columns:1fr}body.web .batt{grid-template-columns:1fr 1fr!important}}
+/* minimal web layout */
+body.web .report{font-size:11.5pt;line-height:1.6}
+body.web .rp{padding:34px 22px}
+body.web h2.rs{font-size:17pt;margin-bottom:6px}
+body.web .sec{margin-top:40px}
+body.web .vline{font-size:8.5pt;opacity:.8}
+body.web .heroimg{border-radius:14px}
+body.web .verdict{border-radius:14px;border-left-width:0;border-top:4px solid var(--r-accent);padding:20px}
+body.web .verdict ul{display:none}
+body.web .verdict .vdisc{opacity:.75}
+.wlead{color:var(--r-muted);margin:0 0 16px;font-size:10.5pt}
+body.web .legend{font-family:var(--body);font-size:9.5pt;letter-spacing:0}
+body.web .fcards{display:grid;gap:12px}
+body.web .fc{border-radius:14px;border-left-width:0!important;padding:16px;background:var(--r-panel)}
+body.web .fc .chips{display:none}
+body.web .fc .fh b{font-size:13pt}
+.wfound+.sec{margin-top:8px}
+.wsteps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:10px}
+.wsteps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:4px 12px;background:var(--r-panel);border-radius:14px;padding:14px 16px}
+.wsteps li::before{content:counter(s);grid-row:span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--r-accent);color:#111;font:800 13pt/1 var(--display)}
+.wsteps b{font-weight:600}.wsteps span{color:var(--r-muted);font-size:10.5pt}
+.whow{margin-top:14px;border:1px solid var(--r-accent);border-radius:14px;padding:16px;display:grid;gap:4px}
+.whow b{color:var(--r-accent)}.whow span{font-size:10.5pt}
+.wtech details.tsec{border-top:1px solid var(--r-line)}
+.wtech details.tsec:last-child{border-bottom:1px solid var(--r-line)}
+.wtech details.tsec>summary{list-style:none;cursor:pointer;padding:16px 34px 16px 0;position:relative;display:grid;gap:3px}
+.wtech details.tsec>summary::-webkit-details-marker{display:none}
+.wtech details.tsec>summary::after{content:"";position:absolute;right:6px;top:22px;width:9px;height:9px;border-right:2px solid var(--r-accent);border-bottom:2px solid var(--r-accent);transform:rotate(45deg);transition:transform .3s ease}
+.wtech details.tsec[open]>summary::after{transform:rotate(225deg)}
+.wtech .tt{font-weight:600;font-size:12pt}.wtech .ti{color:var(--r-muted);font-size:10pt}
+.wtech .tbody{padding:4px 0 22px}
+.wtech details[open]>.tbody{animation:tfade .45s ease}
+.wtech .tbody>.sec:first-child{margin-top:0}
+.wtech h2.tsub{font-size:13pt}
+@keyframes tfade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.wprog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--r-accent);transform-origin:0 50%;transform:scaleX(0);z-index:9;pointer-events:none}
+.fcards .fc.rv:nth-child(2),.wsteps li.rv:nth-child(2){transition-delay:.08s}.fcards .fc.rv:nth-child(3),.wsteps li.rv:nth-child(3){transition-delay:.16s}.fcards .fc.rv:nth-child(4),.wsteps li.rv:nth-child(4){transition-delay:.24s}.fcards .fc.rv:nth-child(n+5),.wsteps li.rv:nth-child(n+5){transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){.wtech details[open]>.tbody{animation:none}.wtech details.tsec>summary::after{transition:none}}
+@media print{.wprog{display:none}.wtech details.tsec>summary::after{display:none}}`;
+/* web report: minimal layout. Findings and education first, technical readings folded away. The app preview and the PDF keep everything open. */
+const TECH_INFO=[[/at a glance/i,'At a glance','A quick score for each thing we checked.'],[/inspector'?s summary/i,"Inspector's full notes",'Everything I noted on the day, in my own words.'],[/rights|privately/i,null,'What the law says the seller has to tell you.'],[/paint/i,'Paint and accident check','Factory paint is thin. Thicker paint means a panel was repainted, which can point to a repair that isn\'t on record.'],[/carfax/i,'Carfax history','Accidents, owners, odometer readings and service records on file.'],[/fault codes/i,'Computer fault codes',"Messages saved by the car's computers. Active codes mean something is wrong right now."],[/battery/i,'Battery and charging','How healthy the battery is, and whether the car charges it properly.'],[/^tires/i,'Tires','Tread left and age. Tires should be replaced at 10 years old, even with tread left.'],[/what this report covers/i,'What this report covers','What we checked, what we can\'t see, and the limits of an inspection. Please read.'],[/appendix/i,null,'The original report, page by page.']];
+function webSimplify(r,private_){
+  const D=r.ownerDocument;const mk=(t,c,html)=>{const e=D.createElement(t);if(c)e.className=c;if(html!=null)e.innerHTML=html;return e};
+  const who=private_?'seller':'dealer';
+  const first=r.querySelector('section.rp');if(!first)return;
+  const byHead=re=>[...r.querySelectorAll('.sec,section.rp')].find(e=>{const h=e.querySelector(':scope>h2.rs');return h&&re.test(h.textContent)});
+  /* what we found */
+  const found=['s-major','s-neg','s-aware'].map(id=>r.querySelector('#'+id)).filter(Boolean);
+  const verdict=r.querySelector('#s-verdict');
+  const fh=mk('div','sec wfound');fh.id='s-found';fh.innerHTML=`<h2 class="rs">What we found</h2><p class="wlead">${found.length?'In plain words. The readings behind each point are under Technical details.':'Nothing out of the ordinary turned up. The readings are under Technical details.'}</p>`;
+  (found[0]||null)?found[0].before(fh):verdict&&verdict.after(fh);
+  /* education */
+  const edu=mk('div','sec wedu');edu.id='s-deal';
+  edu.innerHTML=`<h2 class="rs">What makes a good deal</h2><p class="wlead">A good deal isn't only about the price. It's a car with no surprises after you sign.</p><ol class="wsteps">
+<li><b>Problems fixed before you sign</b><span>Everything under "Not normal" repaired properly, with itemized invoices you can keep.</span></li>
+<li><b>A Safety Standards Certificate</b><span>${private_?"You need one to plate the car in Ontario. Ask the seller to provide one, or budget to have it certified.":"The car met Ontario's minimum standard on the day it was certified. Don't buy a car sold as-is."}</span></li>
+<li><b>${private_?'Protection after the sale':'An extended warranty'}</b><span>${private_?"Private sales rarely include a warranty, so what you know before you buy matters even more.":"Covering at least the engine, transmission and electrical systems."}</span></li>
+<li><b>Everything in writing</b><span>Repairs, promises and disclosures go on the ${private_?'bill of sale':'bill of sale'}. Spoken promises don't count.</span></li>
+<li><b>A history that adds up</b><span>The Carfax, the service records and what we found should tell the same story.</span></li></ol>
+<div class="whow"><b>How to use this report</b><span>Share it with the ${who}. Go through the "Not normal" list together and agree how each item will be handled before you sign. If anything is listed under "Major findings", that is the reason to walk away.</span></div>`;
+  const lastFound=found[found.length-1]||fh;lastFound.after(edu);
+  /* technical details */
+  const tech=mk('section','rp wtech');tech.id='s-tech';tech.innerHTML='<h2 class="rs">Technical details</h2><p class="wlead">The readings behind this report. Tap a topic to open it.</p>';
+  const wrap=(node)=>{if(!node)return;const h=node.querySelector(':scope>h2.rs');const txt=h?h.textContent.replace(/\s+/g,' ').trim():'Details';const info=TECH_INFO.find(([re])=>re.test(txt));
+    const d=mk('details','tsec');if(node.id){d.id=node.id;node.removeAttribute('id')}
+    const title=(info&&info[1])||(h?h.childNodes[0].textContent.trim():txt);
+    d.appendChild(mk('summary','',`<span class="tt">${title.replace(/</g,'&lt;')}</span>${info&&info[2]?`<span class="ti">${info[2].replace(/</g,'&lt;')}</span>`:''}`));
+    if(h&&!/appendix/i.test(txt))h.remove();else if(h){h.classList.add('tsub')}
+    const body=mk('div','tbody');while(node.firstChild)body.appendChild(node.firstChild);d.appendChild(body);node.remove();tech.appendChild(d)};
+  const order=[byHead(/at a glance/i),byHead(/inspector'?s summary/i),r.querySelector('#s-rights'),r.querySelector('#s-paint')];
+  const hist=r.querySelector('#s-history');
+  order.forEach(wrap);
+  if(hist){const subs=[...hist.querySelectorAll(':scope>.sec[id]')];wrap(hist);subs.forEach(x=>{x.remove();wrap(x)})}
+  r.querySelectorAll('section.appx').forEach(wrap);
+  wrap(r.querySelector('#s-limits'));
+  const anchor=r.querySelector('#s-thanks')||r.querySelector('section.end');
+  anchor?anchor.before(tech):r.appendChild(tech);
+}
 async function buildWebHTML(){
   render();const veh=[v('year'),v('make'),v('model')].filter(Boolean).join(' ');const title=('OnSite 310S Inspection: '+veh).trim();
   const r=$('report').cloneNode(true);r.removeAttribute('id');r.classList.add('web');
   const meta=r.querySelector('.rhead .meta');if(meta)meta.innerHTML=meta.innerHTML.replace(/Prepared for <b>[^<]*<\/b><br>/,'');
   for(const im of r.querySelectorAll('img')){const src=im.getAttribute('src')||'';if(src.startsWith('data:image')){try{im.setAttribute('src',await shrink(src,im.closest('.appx')?1100:im.closest('.wthumbs')?240:1280,.72))}catch(e){}}}
+  webSimplify(r,v('seller')==='private');
   r.querySelectorAll('section.appx').forEach(sec=>{const pgs=[...sec.querySelectorAll('.pg')];if(!pgs.length)return;const d=document.createElement('details');d.className='appd';d.innerHTML=`<summary>Show the original (${pgs.length} page${pgs.length>1?'s':''})</summary>`;pgs.forEach(p=>d.appendChild(p));sec.appendChild(d)});
   const vk=(r.querySelector('.verdict')||{}).className||'';const vcls=/\bno\b/.test(vk)?'v-no':/\bfix\b/.test(vk)?'v-fix':'v-yes';
-  const links=[['s-verdict','Verdict',vcls],['s-major','Major findings'],['s-neg','Not normal'],['s-aware','Know before you buy'],['s-rights','Your rights'],['s-paint','Paint & accidents'],['s-history','History'],['s-codes','Codes'],['s-batt','Battery'],['s-tires','Tires'],['s-photos','Photos'],['s-thanks','Your discount'],['s-limits','What this covers']].filter(([id])=>r.querySelector('#'+id));
+  const links=[['s-verdict','Verdict',vcls],['s-found','What we found'],['s-deal','Good deal'],['s-photos','Photos'],['s-tech','Details'],['s-thanks','Your discount']].filter(([id])=>r.querySelector('#'+id));
   const nav=`<nav class="wnav">${links.map(([id,l,c])=>`<a href="#${id}"${c?` class="${c}"`:''}>${l}</a>`).join('')}</nav>`;
   const wa=String(v('bizPhone')).replace(/\D/g,'');const waN=wa.length===10?'1'+wa:wa;
   const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
