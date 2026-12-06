@@ -117,6 +117,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .verdict p{margin:0}
 h2.rs{font:800 18pt/1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .sec{margin-top:24px;break-inside:avoid-page}
+.dnote{width:100%;box-sizing:border-box;margin-top:6px;font:400 14px/1.4 var(--body,system-ui);padding:9px 10px;border:1px solid #cfd6da;border-radius:6px;resize:vertical;min-height:44px}
 .hgrp{font:700 12pt/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 4px;color:var(--r-accent)}.hgrp.mong{color:#7fc4e8}
 .fc.money .fs{background:#7fc4e8!important;color:#111!important}
 .hmuch{margin:16px 0 0;padding:12px 14px;border:1px dashed var(--r-line);border-radius:8px;font-size:9.5pt;color:var(--r-muted)}.hmuch b{color:var(--r-ink)}
@@ -473,18 +474,22 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
       <div class="doc">
         <div class="drop" data-doc="carfax"><b>Carfax</b><span class="st">Vehicle history PDF</span><input type="file" accept="application/pdf,image/*" hidden></div>
         <p class="res" id="carfaxMsg"></p>
+        <textarea id="nCarfax" class="dnote" rows="2" placeholder="Your take on the Carfax: tap the mic on your keyboard and explain what you see."></textarea>
       </div>
       <div class="doc">
         <div class="drop" data-doc="paint"><b>Paint + tires</b><span class="st">Paint thickness PDF with tread mm</span><input type="file" accept="application/pdf,image/*" hidden></div>
         <p class="res" id="paintMsg"></p>
+        <textarea id="nPaint" class="dnote" rows="2" placeholder="Your take on the paint and tires: tap the mic on your keyboard and explain what you see."></textarea>
       </div>
       <div class="doc">
         <div class="drop" data-doc="scan"><b>System scan</b><span class="st">Full system scan PDF</span><input type="file" accept="application/pdf,image/*" hidden></div>
         <p class="res" id="scanMsg"></p>
+        <textarea id="nScan" class="dnote" rows="2" placeholder="Your take on the system scan: tap the mic on your keyboard and explain what you see."></textarea>
       </div>
       <div class="doc">
         <div class="drop" data-doc="battery"><b>Battery test</b><span class="st">Battery and charging PDF</span><input type="file" accept="application/pdf,image/*" hidden></div>
         <p class="res" id="batteryMsg"></p>
+        <textarea id="nBatt" class="dnote" rows="2" placeholder="Your take on the battery and charging: tap the mic on your keyboard and explain what you see."></textarea>
       </div>
       <div id="vehline"></div>
     </div></details>
@@ -501,6 +506,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     </div></details>
 
     <details class="p" open><summary>4 · Inspector's summary</summary><div class="pb">
+      <textarea id="nOverall" class="dnote" rows="3" placeholder="Overall and negotiation points: what should be fixed, what is money off, test drive, anything else. Tap the mic and talk."></textarea>
       <textarea id="summary" style="min-height:260px" placeholder="Paste Gemini's answer here. It comes back in this layout:
 SUMMARY:
 - Overall picture of the car
@@ -515,7 +521,7 @@ THE GOOD:
 CHECK:
 - None
 RECOMMENDATION: Recommended if fixed. ..."></textarea>
-      <div class="gem"><button type="button" id="gemBtn">1 · Copy prompt &amp; open Gemini</button><button type="button" id="gemPaste">2 · Paste Gemini's answer</button><span>In Gemini: paste, attach your 4 PDFs, dictate your notes, send. Copy Gemini's answer, come back and tap 2.</span></div>
+      <div class="gem"><button type="button" id="gemBtn">1 · Copy prompt &amp; open Gemini</button><button type="button" id="gemPaste">2 · Paste Gemini's answer</button><span>Your notes under each PDF go in with the prompt. In Gemini: paste, attach your 4 PDFs, send. Copy Gemini's answer, come back and tap 2.</span></div>
       <p class="hint">Each heading goes to its own place in the report: Major findings, Not normal at the time of inspection, Good to know, and The good. CHECK lines are only for you and never reach the customer. You can still type your own bullets the old way.</p>
       <div id="negPreview"></div>
       <label style="margin-top:10px">Recommendation<select id="verdict"><option value="auto">Auto (from the findings)</option><option value="yes">Recommended</option><option value="fix">Recommended if fixed</option><option value="no">Not recommended</option></select></label>
@@ -1149,7 +1155,7 @@ if(typeof module!=='undefined')module.exports={scanInfo,MILS,statusFromByte,ocrC
 </script>
 <script>
 const MTO=[['pt','Powertrain',1,'code'],['susp','Suspension',2,'repair'],['brk','Brakes',3,'brakes'],['str','Steering',4,'repair'],['inst','Instruments & auxiliary',5,'code'],['lamp','Lamps',6,'charging'],['elec','Electrical',7,'battery'],['body','Body, glass & restraints',8,'body'],['tire','Tires & wheels',9,'tires']];
-const FIELDS=['clientPhone','nextCode','nextOff','reviewUrl','asking','seller','dFL','dFR','dRL','dRR','summary','year','make','model','vin','km','kmNow','tFL','tFR','tRL','tRR','cfTitle','bV','bCCA','bRated','bSOH','bChg','bRes','date','client','tRepaint','tFiller','failSoh','verdict','inspector','licence','bizPhone','bizWeb','ghUser','ghRepo','ghDomain','srvUrl'];
+const FIELDS=['clientPhone','nextCode','nextOff','reviewUrl','asking','seller','dFL','dFR','dRL','dRR','summary','year','make','model','vin','km','kmNow','tFL','tFR','tRL','tRR','cfTitle','bV','bCCA','bRated','bSOH','bChg','bRes','date','client','tRepaint','tFiller','failSoh','verdict','inspector','licence','bizPhone','bizWeb','ghUser','ghRepo','ghDomain','srvUrl','nCarfax','nPaint','nScan','nBatt','nOverall'];
 const KEEP=['nextCode','nextOff','reviewUrl','inspector','licence','bizPhone','bizWeb','tRepaint','tFiller','failSoh','ghUser','ghRepo','ghDomain','srvUrl'];
 let pub={};
 const DOCS={carfax:'Carfax vehicle history report',paint:'Paint thickness and tire report',scan:'System scan',battery:'Battery and charging test'};
@@ -1172,7 +1178,7 @@ function sumParts(){const out=[],rec=[];let inRec=false;
 const sumBody=()=>sumParts().body;
 const GEMINI_PROMPT=`You write the customer summary for my pre-purchase vehicle inspection reports. I'm a Red Seal 310S licensed automotive technician in Ontario. Your job is to turn my findings into the exact format below, the same way every time, following my rules. You are not the inspector: my notes are my professional findings and you never overrule them.
 
-I've attached up to 4 PDFs: a full system scan, a battery and charging test, a paint thickness report with tire tread depths, and the Carfax Canada report. After "My notes:" are my notes, often voice-to-text.
+I've attached up to 4 PDFs: a full system scan, a battery and charging test, a paint thickness report with tire tread depths, and the Carfax Canada report. After "My notes:" is my own take on each document, then my overall and negotiation points, often voice-to-text. My take on a document is my professional reading of it: use it to interpret that PDF, and use the PDF for the exact numbers.
 
 HOW TO READ MY NOTES
 - They're dictated, so fix obvious voice-to-text mistakes (for example "bond oh" = Bondo, "see a fax" = Carfax, "tie rod in" = tie rod end). If you can't tell what I meant, don't guess: put it under CHECK.
@@ -1899,10 +1905,11 @@ $('histGh').onclick=async()=>{if(srvBase()){let pin=srvPin();if(!pin){pin=(promp
   catch(e){$('histMsg').textContent=e.message||String(e)}};
 $('pubBtn').onclick=publishWeb;
 $('gemPaste').onclick=async()=>{const b=$('gemPaste');const t0=b.textContent;try{const t=(await navigator.clipboard.readText()||'').trim();if(!t){b.textContent='Clipboard is empty';}else{const ta=$('summary');ta.value=t;ta.dispatchEvent(new Event('input',{bubbles:true}));b.textContent='Pasted ✓'}}catch(e){$('summary').focus();b.textContent='Tap the box and paste'}setTimeout(()=>b.textContent=t0,2500)};
+function gemText(){const parts=[['Carfax','nCarfax'],['Paint thickness and tires','nPaint'],['System scan','nScan'],['Battery and charging','nBatt'],['Overall and negotiation points','nOverall']].map(([l,id])=>{const t=v(id).trim();return t?`${l.toUpperCase()}, my take: ${t}`:''}).filter(Boolean);return GEMINI_PROMPT+(parts.length?'\n\n'+parts.join('\n\n'):'')}
 $('gemBtn').onclick=()=>{const b=$('gemBtn');const done=ok=>{b.textContent=ok?'Copied: paste it in Gemini':'Select and copy the text below';setTimeout(()=>b.textContent='1 · Copy prompt & open Gemini',2500)};
-  try{navigator.clipboard.writeText(GEMINI_PROMPT).then(()=>done(true),()=>{fallbackCopy();done(true)})}catch(e){fallbackCopy();done(true)}
+  try{navigator.clipboard.writeText(gemText()).then(()=>done(true),()=>{fallbackCopy();done(true)})}catch(e){fallbackCopy();done(true)}
   try{window.open('https://gemini.google.com/app','_blank','noopener')}catch(e){}
-  function fallbackCopy(){const t=document.createElement('textarea');t.value=GEMINI_PROMPT;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove()}};
+  function fallbackCopy(){const t=document.createElement('textarea');t.value=gemText();document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove()}};
 $('pubClose').onclick=()=>$('pubm').hidden=true;
 $('pubCopy').onclick=()=>{const u=$('pubUrl').value;try{navigator.clipboard.writeText(u).then(()=>$('pubCopy').textContent='Copied',()=>{$('pubUrl').select()})}catch(e){$('pubUrl').select()}setTimeout(()=>$('pubCopy').textContent='Copy link',1600)};
 
