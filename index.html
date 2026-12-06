@@ -560,7 +560,11 @@ RECOMMENDATION: Recommended if fixed. ..."></textarea>
       <div class="g2"><label>Inspection date<input id="date" type="date"></label><span></span></div>
       <div class="g2"><label>Repainted from (µm)<input id="tRepaint" value="200" inputmode="numeric"></label><label>Body filler from (µm)<input id="tFiller" value="350" inputmode="numeric"></label></div>
       <div class="g2"><label>Battery fails below health (SOH %)<input id="failSoh" value="50" inputmode="numeric"></label><span></span></div>
-      <span class="grp">Web links (GitHub Pages)</span>
+      <span class="grp">Report server (sends web links)</span>
+      <label>Server address<input id="srvUrl" value="https://reports.onsite310s.workers.dev" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+      <label>PIN (stays on this device only)<input id="srvPin" type="password" inputmode="numeric" autocomplete="off" placeholder="Your 6-digit PIN"></label>
+      <p class="hint">Reports go to your own Cloudflare server. If this phone forgets the PIN, the app simply asks for it when you tap Send report. Clear the server address to go back to GitHub.</p>
+      <span class="grp">Web links (GitHub Pages, old method)</span>
       <div class="g2"><label>GitHub username<input id="ghUser" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="onsite310s"></label><label>Reports repo<input id="ghRepo" value="reports" autocapitalize="none" autocorrect="off" spellcheck="false"></label></div>
       <label>GitHub token (stays on this device only)<input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_…"></label>
       <label>Custom domain (optional)<input id="ghDomain" autocapitalize="none" placeholder="reports.onsite310s.ca"></label>
@@ -575,8 +579,8 @@ RECOMMENDATION: Recommended if fixed. ..."></textarea>
   </div>
 </aside>
 <main class="preview"><div class="report" id="report"></div></main>
-<div class="pubm" id="pubm" hidden><div class="pubc"><b id="pubT">Publishing…</b><p id="pubP"></p><div class="pbar" id="pubBar" hidden><i></i></div><input id="pubUrl" readonly><div class="pubb"><a id="pubWa" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" id="pubShare" hidden>Share…</button><button type="button" id="pubCopy">Copy link</button><a id="pubPdf" target="_blank" rel="noopener">PDF</a><a id="pubOpen" target="_blank" rel="noopener">Open</a><button type="button" id="pubClose">Close</button></div></div></div>
-<div class="pubm" id="histm" hidden><div class="pubc hist"><div class="hhead"><b>My reports</b><button type="button" id="histClose">Close</button></div><input id="histQ" placeholder="Search car, customer or date" autocomplete="off"><div id="histList"></div><button type="button" id="histGh" class="hgh">Find older reports on GitHub</button><p class="hint" id="histMsg"></p></div></div>
+<div class="pubm" id="pubm" hidden><div class="pubc"><b id="pubT">Publishing…</b><p id="pubP"></p><div class="pbar" id="pubBar" hidden><i></i></div><input id="pubUrl" readonly><div class="pubb"><a id="pubWa" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" id="pubShare" hidden>Share…</button><button type="button" id="pubCopy">Copy link</button><a id="pubPdf" target="_blank" rel="noopener">PDF</a><a id="pubOpen" target="_blank" rel="noopener">Open</a><button type="button" id="pubFile" style="display:none">Send as a file instead</button><button type="button" id="pubClose">Close</button></div></div></div>
+<div class="pubm" id="histm" hidden><div class="pubc hist"><div class="hhead"><b>My reports</b><button type="button" id="histClose">Close</button></div><input id="histQ" placeholder="Search car, customer or date" autocomplete="off"><div id="histList"></div><button type="button" id="histGh" class="hgh">Find all my sent reports</button><p class="hint" id="histMsg"></p></div></div>
 </div>
 
 <script>
@@ -1141,8 +1145,8 @@ if(typeof module!=='undefined')module.exports={scanInfo,MILS,statusFromByte,ocrC
 </script>
 <script>
 const MTO=[['pt','Powertrain',1,'code'],['susp','Suspension',2,'repair'],['brk','Brakes',3,'brakes'],['str','Steering',4,'repair'],['inst','Instruments & auxiliary',5,'code'],['lamp','Lamps',6,'charging'],['elec','Electrical',7,'battery'],['body','Body, glass & restraints',8,'body'],['tire','Tires & wheels',9,'tires']];
-const FIELDS=['clientPhone','nextCode','nextOff','reviewUrl','asking','seller','dFL','dFR','dRL','dRR','summary','year','make','model','vin','km','kmNow','tFL','tFR','tRL','tRR','cfTitle','bV','bCCA','bRated','bSOH','bChg','bRes','date','client','tRepaint','tFiller','failSoh','verdict','inspector','licence','bizPhone','bizWeb','ghUser','ghRepo','ghDomain'];
-const KEEP=['nextCode','nextOff','reviewUrl','inspector','licence','bizPhone','bizWeb','tRepaint','tFiller','failSoh','ghUser','ghRepo','ghDomain'];
+const FIELDS=['clientPhone','nextCode','nextOff','reviewUrl','asking','seller','dFL','dFR','dRL','dRR','summary','year','make','model','vin','km','kmNow','tFL','tFR','tRL','tRR','cfTitle','bV','bCCA','bRated','bSOH','bChg','bRes','date','client','tRepaint','tFiller','failSoh','verdict','inspector','licence','bizPhone','bizWeb','ghUser','ghRepo','ghDomain','srvUrl'];
+const KEEP=['nextCode','nextOff','reviewUrl','inspector','licence','bizPhone','bizWeb','tRepaint','tFiller','failSoh','ghUser','ghRepo','ghDomain','srvUrl'];
 let pub={};
 const DOCS={carfax:'Carfax vehicle history report',paint:'Paint thickness and tire report',scan:'System scan',battery:'Battery and charging test'};
 let photos={},under=[],extras=[],docs={},msgs={},paint=[],codes=[],accidents=[],services=[],costs={},cf={odo:[],provinces:[],lastOdo:null,stolen:''},batx={},scx={};
@@ -1719,15 +1723,41 @@ function histGet(){try{return JSON.parse(localStorage.getItem('onsite310s-report
 function histPut(e){const h=histGet().filter(x=>x.slug!==e.slug);h.unshift(e);try{localStorage.setItem('onsite310s-reports',JSON.stringify(h.slice(0,500)))}catch(err){}}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function ghFetch(url,opt,tries=3){let last;for(let i=0;i<tries;i++){try{const r=await fetch(url,opt);if(r.status>=500&&i<tries-1){await sleep(1500*(i+1));continue}return r}catch(e){last=e;await sleep(2000*(i+1))}}throw new Error('No connection to GitHub. Check your signal and tap Send report again. ('+((last&&last.message)||'network')+')')}
-function pubShow(t,p,url,live){$('pubm').hidden=false;$('pubT').textContent=t;$('pubP').textContent=p||'';$('pubUrl').hidden=!url;$('pubUrl').value=url||'';
+function pubShow(t,p,url,live){$('pubm').hidden=false;pubFallback(false);$('pubT').textContent=t;$('pubP').textContent=p||'';$('pubUrl').hidden=!url;$('pubUrl').value=url||'';
   const show=!!url&&live!==false;document.querySelector('.pubb').style.display='flex';['pubWa','pubCopy','pubPdf','pubOpen','pubShare'].forEach(id=>{const el=$(id);if(el)el.style.display=show?'':'none'});
   if(show){const veh=vehName();$('pubWa').href=waHref(url,veh,v('client'),v('clientPhone'));$('pubWa').textContent=waNum(v('clientPhone'))?'Send to '+(String(v('client')).trim().split(/\s+/)[0]||'customer')+' on WhatsApp':'Send on WhatsApp';$('pubOpen').href=url;$('pubPdf').href=pdfHref(url);$('pubShare').hidden=!navigator.share;$('pubShare').onclick=()=>navigator.share({title:'Inspection report'+(veh?': '+veh:''),text:sendText(url,veh,v('client')).replace(url,'').trim(),url}).catch(()=>{})}}
 function pubBar(f){const b=$('pubBar');if(f==null){b.hidden=true;return}b.hidden=false;b.firstElementChild.style.width=Math.round(f*100)+'%'}
 let publishing=false;
+function srvPin(){try{return localStorage.getItem('onsite310s-srv-pin')||''}catch(e){return ''}}
+function srvPinSet(p){try{if(p)localStorage.setItem('onsite310s-srv-pin',p);else localStorage.removeItem('onsite310s-srv-pin')}catch(e){}const el=$('srvPin');if(el)el.value=p}
+const srvBase=()=>v('srvUrl').trim().replace(/\/+$/,'');
+async function srvFetch(url,opt,tries=3){let last;for(let i=0;i<tries;i++){try{const r=await fetch(url,opt);if(r.status>=500&&i<tries-1){await sleep(1500*(i+1));continue}return r}catch(e){last=e;await sleep(2000*(i+1))}}throw new Error('No connection to the report server. Check your signal and tap Send report again, or tap Send as a file.')}
+async function publishSrv(){
+  const base=srvBase();let pin=srvPin();
+  if(!pin){pin=(prompt('Enter your report PIN (asked once on this phone)')||'').trim();if(!pin){pubShow('PIN needed','Tap Send report and enter your PIN, or tap Send as a file.');pubBar(null);pubFallback(true);return}srvPinSet(pin)}
+  publishing=true;$('pubBtn').disabled=true;
+  pubShow('Building the report…','Shrinking photos and putting the web report together.');pubBar(.1);
+  try{
+    const built=await buildWebHTML();const veh=built.veh;
+    const html=built.html.replace('<head>',`<head><meta name="onsite-build" content="${Date.now().toString(36)}">`);
+    if(!pub.slug||!/^[a-z0-9][a-z0-9-]{0,119}$/.test(pub.slug))pub.slug=[slugify(veh||'report'),Math.random().toString(36).slice(2,8)].filter(Boolean).join('-');
+    const wasUpdate=!!(pub.url&&pub.url.indexOf(base)===0);
+    pubShow('Uploading…',`Sending the report (${(html.length/1e6).toFixed(1)} MB). Keep the app open.`);pubBar(.45);
+    const r=await srvFetch(base+'/api/report/'+pub.slug,{method:'PUT',headers:{'Content-Type':'text/html; charset=utf-8','X-PIN':pin,'X-Veh':encodeURIComponent(veh||''),'X-Client':encodeURIComponent(v('client')||''),'X-Date':encodeURIComponent(v('date')||'')},body:html});
+    const d=await r.json().catch(()=>({}));
+    if(r.status===401){srvPinSet('');throw new Error('Wrong PIN. Tap Send report and enter it again.')}
+    if(!r.ok||!d.url)throw new Error((d.error||('Server error '+r.status+'.'))+' Tap Send report to try again.');
+    pub.url=d.url;pub.sent=new Date().toISOString();saveLocal();
+    histPut({slug:pub.slug,url:pub.url,veh,client:v('client'),phone:v('clientPhone'),date:v('date'),ts:Date.now()});
+    pubBar(1);pubShow(wasUpdate?'Updated and live ✓':'Live ✓ Ready to send',(wasUpdate?'Same link as before, now with your changes. ':'')+'The link works now. Send it on WhatsApp, or copy it.',pub.url);
+  }catch(e){pubBar(null);setTimeout(()=>pubFallback(true),0);pubShow('Could not send yet',(e.message||String(e))+' Your report is still saved here.')}
+  finally{publishing=false;$('pubBtn').disabled=false}
+}
 async function publishWeb(){
   if(publishing)return;
+  if(srvBase())return publishSrv();
   const user=v('ghUser').trim(),repo=(v('ghRepo').trim()||'reports'),tok=ghToken();
-  if(!user||!tok){document.querySelector('details.p:last-of-type').open=true;$('ghUser').scrollIntoView({behavior:'smooth',block:'center'});pubShow('Set up web links first','Add your GitHub username and token under Settings → Web links. It only takes a few minutes, once.');pubBar(null);return}
+  if(!user||!tok){document.querySelector('details.p:last-of-type').open=true;$(user?'ghToken':'ghUser').scrollIntoView({behavior:'smooth',block:'center'});pubShow('This browser has no GitHub token',"Settings are saved separately in each browser. If you set up web links in the home-screen app, open the report there. Or paste your token in Settings → Web links (once for this browser). To send this report right now, tap Send as a file.");pubBar(null);pubFallback(true);return}
   publishing=true;$('pubBtn').disabled=true;
   pubShow('Building the report…','Shrinking photos and putting the web report together.');pubBar(.08);
   try{
@@ -1752,17 +1782,26 @@ async function publishWeb(){
     pubBar(live?1:null);
     if(live)pubShow(wasUpdate?'Updated and live ✓':'Live ✓ Ready to send',(wasUpdate?'Same link as before, now with your changes. ':'')+'The link works now. Send it on WhatsApp, or copy it.',pub.url);
     else pubShow('Uploaded ✓',cors>=4?'Uploaded. Give it about a minute before sending.':'GitHub is slow right now. The link should work within a few minutes. Tap Open to check before you send it.',pub.url);
-  }catch(e){pubBar(null);pubShow('Could not send yet',(e.message||String(e))+' Your report is still saved here.')}
+  }catch(e){pubBar(null);setTimeout(()=>pubFallback(true),0);pubShow('Could not send yet',(e.message||String(e))+' Your report is still saved here.')}
   finally{publishing=false;$('pubBtn').disabled=false}
 }
 /* My reports */
 function histRender(){const q=v('histQ').toLowerCase().trim();const h=histGet().filter(e=>!q||[e.veh,e.client,e.date,e.slug].join(' ').toLowerCase().includes(q));
-  $('histList').innerHTML=h.length?h.map((e,i)=>`<div class="hrow"><div><div class="ht">${esc(e.veh||e.slug)}</div><div class="hs">${[e.client,e.date||(e.ts?new Date(e.ts).toLocaleDateString('en-CA'):''),e.gh?'found on GitHub':''].filter(Boolean).map(esc).join(' · ')}</div></div><div class="hb"><a class="wa" target="_blank" rel="noopener" href="${esc(waHref(e.url,e.veh,e.client,e.phone))}">WhatsApp</a><button type="button" data-copy-url="${esc(e.url)}">Copy link</button><a target="_blank" rel="noopener" href="${esc(pdfHref(e.url))}">PDF</a><a target="_blank" rel="noopener" href="${esc(e.url)}">Open</a></div></div>`).join(''):'<p class="hint">No reports sent from this phone yet. Tap "Find older reports on GitHub" to list everything you have published.</p>';
+  $('histList').innerHTML=h.length?h.map((e,i)=>`<div class="hrow"><div><div class="ht">${esc(e.veh||e.slug)}</div><div class="hs">${[e.client,e.date||(e.ts?new Date(e.ts).toLocaleDateString('en-CA'):''),e.gh?'found on GitHub':''].filter(Boolean).map(esc).join(' · ')}</div></div><div class="hb"><a class="wa" target="_blank" rel="noopener" href="${esc(waHref(e.url,e.veh,e.client,e.phone))}">WhatsApp</a><button type="button" data-copy-url="${esc(e.url)}">Copy link</button><a target="_blank" rel="noopener" href="${esc(pdfHref(e.url))}">PDF</a><a target="_blank" rel="noopener" href="${esc(e.url)}">Open</a></div></div>`).join(''):'<p class="hint">No reports sent from this phone yet. Tap "Find all my sent reports" to list everything you have published.</p>';
   $('histList').querySelectorAll('[data-copy-url]').forEach(b=>b.onclick=()=>{const u=b.dataset.copyUrl;const ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy link',1500)};try{navigator.clipboard.writeText(u).then(ok,()=>prompt('Copy this link',u))}catch(err){prompt('Copy this link',u)}})}
 $('histBtn').onclick=()=>{$('histm').hidden=false;$('histMsg').textContent='';histRender()};
 $('histClose').onclick=()=>$('histm').hidden=true;
 $('histQ').addEventListener('input',histRender);
-$('histGh').onclick=async()=>{const user=v('ghUser').trim(),repo=(v('ghRepo').trim()||'reports'),tok=ghToken();if(!user||!tok){$('histMsg').textContent='Add your GitHub username and token in Settings first.';return}
+$('histGh').onclick=async()=>{if(srvBase()){let pin=srvPin();if(!pin){pin=(prompt('Enter your report PIN')||'').trim();if(!pin)return;srvPinSet(pin)}
+    $('histMsg').textContent='Checking the report server…';
+    try{const r=await srvFetch(srvBase()+'/api/list',{headers:{'X-PIN':pin},cache:'no-store'});if(r.status===401){srvPinSet('');throw new Error('Wrong PIN. Tap again and re-enter it.')}if(!r.ok)throw new Error('Server error '+r.status);
+      const list=(await r.json()).reports||[];const have=new Set(histGet().map(e=>e.slug+'|'+e.url));let n=0;const h=histGet();
+      list.reverse().forEach(x=>{if(have.has(x.slug+'|'+x.url))return;h.push({slug:x.slug,url:x.url,veh:x.veh||x.slug,client:x.client||'',date:x.date||'',ts:x.ts||0});n++});
+      try{localStorage.setItem('onsite310s-reports',JSON.stringify(h.slice(0,500)))}catch(e){}
+      $('histMsg').textContent=n?`Added ${n} report${n>1?'s':''} from the server.`:'Everything on the server is already in your list.';histRender()}
+    catch(e){$('histMsg').textContent=e.message||String(e)}
+    if(!ghToken())return}
+  const user=v('ghUser').trim(),repo=(v('ghRepo').trim()||'reports'),tok=ghToken();if(!user||!tok){$('histMsg').textContent='Add your GitHub username and token in Settings first.';return}
   $('histMsg').textContent='Checking GitHub…';
   try{const r=await ghFetch(`https://api.github.com/repos/${encodeURIComponent(user)}/${encodeURIComponent(repo)}/contents/?cb=${Date.now()}`,{headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},cache:'no-store'});if(!r.ok)throw new Error('GitHub error '+r.status);
     const dirs=(await r.json()).filter(f=>f.type==='dir');const have=new Set(histGet().map(e=>e.slug));let n=0;const base=baseUrl();
@@ -1775,7 +1814,23 @@ $('gemBtn').onclick=()=>{const b=$('gemBtn');const done=ok=>{b.textContent=ok?'C
   function fallbackCopy(){const t=document.createElement('textarea');t.value=GEMINI_PROMPT;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove()}};
 $('pubClose').onclick=()=>$('pubm').hidden=true;
 $('pubCopy').onclick=()=>{const u=$('pubUrl').value;try{navigator.clipboard.writeText(u).then(()=>$('pubCopy').textContent='Copied',()=>{$('pubUrl').select()})}catch(e){$('pubUrl').select()}setTimeout(()=>$('pubCopy').textContent='Copy link',1600)};
+
+function pubFallback(on){const b=$('pubFile');if(b)b.style.display=on?'':'none'}
+async function sendAsFile(){const b=$('pubFile');const old=b.textContent;b.disabled=true;b.textContent='Building…';
+  try{const built=await buildWebHTML();const veh=built.veh||'';const name=(slugify(veh||'report')||'report')+'-inspection-report.html';
+    const file=new File([built.html],name,{type:'text/html'});const who=String(v('client')||'').trim().split(/\s+/)[0];
+    const text=(who?'Hi '+who+', ':'')+'here is your OnSite 310S inspection report'+(veh?' for the '+veh:'')+'. Open the attached file to view it.';
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Inspection report'+(veh?': '+veh:''),text})}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+      $('pubP').textContent='Saved '+name+' to your downloads. Attach it in WhatsApp.'}
+  }catch(e){if(e&&e.name!=='AbortError')$('pubP').textContent='Could not make the file: '+(e.message||e)}
+  finally{b.disabled=false;b.textContent=old}}
+$('pubFile').onclick=sendAsFile;
+window.addEventListener('load',()=>setTimeout(()=>{try{const u=$('ghUser');if(!u.value.trim()&&/\.github\.io$/i.test(location.hostname)){u.value=location.hostname.split('.')[0];u.dispatchEvent(new Event('input',{bubbles:true}));u.dispatchEvent(new Event('change',{bubbles:true}))}}catch(e){}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}},400));
 try{$('ghToken').value=ghToken()}catch(e){}
+try{$('srvPin').value=srvPin()}catch(e){}
+$('srvPin').addEventListener('input',()=>{try{const p=$('srvPin').value.trim();if(p)localStorage.setItem('onsite310s-srv-pin',p);else localStorage.removeItem('onsite310s-srv-pin')}catch(e){}});
 $('ghToken').addEventListener('input',()=>{try{localStorage.setItem('onsite310s-gh-token',$('ghToken').value.trim())}catch(e){}});
 const ICONS={
  tires:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>',
