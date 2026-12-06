@@ -252,6 +252,11 @@ ol.neg.aware li::before{color:#e48a3c}
 .gem{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .gem button{font:600 14px/1 var(--body);padding:11px 14px;border-radius:6px;border:1px solid #151a1e;background:#151a1e;color:#fff;cursor:pointer}
 .gem span{font-size:12.5px;color:#5a666e;flex:1;min-width:200px}
+.ai{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.ai button{font:700 15px/1 var(--body);padding:13px 16px;border-radius:6px;border:0;background:#c96442;color:#fff;cursor:pointer}
+.ai button:disabled{opacity:.6;cursor:wait}
+.ai span{font-size:12.5px;color:#5a666e;flex:1;min-width:200px}
+.gem button.alt{background:#fff;color:#151a1e}
 .mto{display:grid;gap:6px}
 .mrow{display:grid;grid-template-columns:1fr 2fr;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid #e3e8eb}
 .mrow input.flag{border-color:#d9453b;background:#fdeceb}
@@ -521,7 +526,8 @@ THE GOOD:
 CHECK:
 - None
 RECOMMENDATION: Recommended if fixed. ..."></textarea>
-      <div class="gem"><button type="button" id="gemBtn">1 · Copy prompt &amp; open Gemini</button><button type="button" id="gemPaste">2 · Paste Gemini's answer</button><span>Your notes under each PDF go in with the prompt. In Gemini: paste, attach your 4 PDFs, send. Copy Gemini's answer, come back and tap 2.</span></div>
+      <div class="ai"><button type="button" id="aiBtn">Write summary with Claude</button><span id="aiMsg">Claude reads your PDFs and your notes, follows your rules, and fills in the box above. Takes about 1 to 2 minutes.</span></div>
+      <div class="gem"><button type="button" id="gemBtn" class="alt">1 · Copy prompt &amp; open Gemini</button><button type="button" id="gemPaste" class="alt">2 · Paste Gemini's answer</button><span>Backup if Claude is not set up or not working. Your notes go in with the prompt. In Gemini: paste, attach your 4 PDFs, send. Copy Gemini's answer, come back and tap 2.</span></div>
       <p class="hint">Each heading goes to its own place in the report: Major findings, Not normal at the time of inspection, Good to know, and The good. CHECK lines are only for you and never reach the customer. You can still type your own bullets the old way.</p>
       <div id="negPreview"></div>
       <label style="margin-top:10px">Recommendation<select id="verdict"><option value="auto">Auto (from the findings)</option><option value="yes">Recommended</option><option value="fix">Recommended if fixed</option><option value="no">Not recommended</option></select></label>
@@ -1159,7 +1165,7 @@ const FIELDS=['clientPhone','nextCode','nextOff','reviewUrl','asking','seller','
 const KEEP=['nextCode','nextOff','reviewUrl','inspector','licence','bizPhone','bizWeb','tRepaint','tFiller','failSoh','ghUser','ghRepo','ghDomain','srvUrl'];
 let pub={};
 const DOCS={carfax:'Carfax vehicle history report',paint:'Paint thickness and tire report',scan:'System scan',battery:'Battery and charging test'};
-let photos={},under=[],extras=[],docs={},msgs={},paint=[],codes=[],accidents=[],services=[],costs={},cf={odo:[],provinces:[],lastOdo:null,stolen:''},batx={},scx={};
+let rawDocs={},photos={},under=[],extras=[],docs={},msgs={},paint=[],codes=[],accidents=[],services=[],costs={},cf={odo:[],provinces:[],lastOdo:null,stolen:''},batx={},scx={};
 const $=id=>document.getElementById(id);const v=id=>$(id).value;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num=s=>{const n=parseFloat(String(s??'').replace(/[^\d.]/g,''));return isNaN(n)?null:n};
@@ -1291,7 +1297,7 @@ function ingest(kind,res,name){
 }
 function dragify(el,cb){el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('drag')});el.addEventListener('dragleave',()=>el.classList.remove('drag'));el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('drag');if(e.dataTransfer.files.length)cb([...e.dataTransfer.files])})}
 document.querySelectorAll('.drop[data-doc]').forEach(z=>{const inp=z.querySelector('input'),st=z.querySelector('.st'),kind=z.dataset.doc;z._orig=st.textContent;
-  const handle=async f=>{if(!f)return;try{ingest(kind,await readDoc(f,t=>st.textContent=t),f.name)}catch(e){st.textContent=e.message||'Could not read this file';console.error(e)}};
+  const handle=async f=>{if(!f)return;rawDocs[kind]=f;try{ingest(kind,await readDoc(f,t=>st.textContent=t),f.name)}catch(e){st.textContent=e.message||'Could not read this file';console.error(e)}};
   z.addEventListener('click',e=>{if(!e.target.closest('button'))inp.click()});inp.addEventListener('change',()=>{handle(inp.files[0]);inp.value=''});dragify(z,fs=>handle(fs[0]))});
 
 /* ---------- check tables ---------- */
@@ -1317,7 +1323,7 @@ function drawDocs(){
   Object.keys(DOCS).forEach(k=>{const z=document.querySelector(`.drop[data-doc=${k}]`),st=z.querySelector('.st');
     if(docs[k]){z.classList.add('has');st.innerHTML=esc(docs[k].name)+` · <button class="btn-s" type="button" data-rm="${k}">Remove</button>`}else{z.classList.remove('has');st.textContent=z._orig}
     $(k+'Msg').textContent=msgs[k]||'';$(k+'Msg').className='res'+(/No |double-check|had no status/.test(msgs[k]||'')?' warn':'')});
-  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.rm;delete docs[k];delete msgs[k];if(k==='paint')paint=[];if(k==='carfax'){accidents=[];services=[]}if(k==='scan')codes=[];drawDocs();render()});
+  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.rm;delete docs[k];delete rawDocs[k];delete msgs[k];if(k==='paint')paint=[];if(k==='carfax'){accidents=[];services=[]}if(k==='scan')codes=[];drawDocs();render()});
   $('docCount').textContent=Object.keys(docs).length+' loaded';
 }
 $('addPanel').onclick=()=>{paint.push({panel:'',max:null});drawDocs()};
@@ -1906,6 +1912,45 @@ $('histGh').onclick=async()=>{if(srvBase()){let pin=srvPin();if(!pin){pin=(promp
 $('pubBtn').onclick=publishWeb;
 $('gemPaste').onclick=async()=>{const b=$('gemPaste');const t0=b.textContent;try{const t=(await navigator.clipboard.readText()||'').trim();if(!t){b.textContent='Clipboard is empty';}else{const ta=$('summary');ta.value=t;ta.dispatchEvent(new Event('input',{bubbles:true}));b.textContent='Pasted ✓'}}catch(e){$('summary').focus();b.textContent='Tap the box and paste'}setTimeout(()=>b.textContent=t0,2500)};
 function gemText(){const parts=[['Carfax','nCarfax'],['Paint thickness and tires','nPaint'],['System scan','nScan'],['Battery and charging','nBatt'],['Overall and negotiation points','nOverall']].map(([l,id])=>{const t=v(id).trim();return t?`${l.toUpperCase()}, my take: ${t}`:''}).filter(Boolean);return GEMINI_PROMPT+(parts.length?'\n\n'+parts.join('\n\n'):'')}
+/* ---------- Claude (through the report server) ---------- */
+const AI_MODEL='claude-opus-5-5',AI_BETA='server-side-fallback-2026-07-01';
+const fileB64=f=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=rej;fr.readAsDataURL(f)});
+const imgBlock=u=>{const m=String(u).match(/^data:(image\/(?:jpeg|png|webp|gif));base64,(.+)$/);return m?{type:'image',source:{type:'base64',media_type:m[1],data:m[2]}}:null};
+function aiNotes(){const parts=[['Carfax','nCarfax'],['Paint thickness and tires','nPaint'],['System scan','nScan'],['Battery and charging','nBatt'],['Overall and negotiation points','nOverall']].map(([l,id])=>{const t=v(id).trim();return t?`${l.toUpperCase()}, my take: ${t}`:''}).filter(Boolean);return parts.length?parts.join('\n\n'):'(no notes)'}
+async function aiContent(){const c=[];
+  for(const k of Object.keys(DOCS)){if(!docs[k])continue;c.push({type:'text',text:`=== ${DOCS[k]} (${docs[k].name}) ===`});const f=rawDocs[k];
+    if(f&&(f.type==='application/pdf'||/\.pdf$/i.test(f.name))&&f.size<30e6){c.push({type:'document',source:{type:'base64',media_type:'application/pdf',data:await fileB64(f)},title:DOCS[k]})}
+    else{docs[k].pages.slice(0,20).forEach(u=>{const b=imgBlock(u);if(b)c.push(b)});if(docs[k].lines&&docs[k].lines.length)c.push({type:'text',text:'Text read from the pages above (may have reading errors):\n'+docs[k].lines.join('\n').slice(0,30000)})}}
+  if(!c.length)throw new Error('Add at least one PDF first.');
+  const veh=[v('year'),v('make'),v('model')].filter(Boolean).join(' ');
+  c.push({type:'text',text:(veh?`Vehicle: ${veh}${v('km')?', '+v('km')+' km':''}\n`:'')+'Inspection date: '+(v('date')||'today')+'\n\nMy notes:\n'+aiNotes()});return c}
+async function aiRun(pin,body,fb){const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),300000);
+  try{const r=await fetch(srvBase()+'/api/ai',{method:'POST',headers:{'Content-Type':'application/json','X-PIN':pin,...(fb?{'X-Beta':AI_BETA}:{})},body:JSON.stringify(fb?{...body,fallbacks:'default'}:body),signal:ctl.signal});
+    if(!r.ok){const d=await r.json().catch(()=>({}));const e=new Error((d.error&&(d.error.message||d.error))||('Server error '+r.status));e.status=r.status;throw e}
+    const rd=r.body.getReader(),dec=new TextDecoder();let buf='',text='',stop='',think=0;
+    for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+      while((i=buf.indexOf('\n\n'))>=0){const ev=buf.slice(0,i);buf=buf.slice(i+2);const line=ev.split('\n').find(l=>l.startsWith('data:'));if(!line)continue;let d;try{d=JSON.parse(line.slice(5))}catch(e){continue}
+        if(d.type==='content_block_start'&&d.content_block&&d.content_block.type==='fallback')text='';
+        else if(d.type==='content_block_delta'&&d.delta.type==='text_delta'){text+=d.delta.text;$('aiMsg').textContent='Writing… '+text.split('\n').filter(l=>l.trim().startsWith('-')).length+' bullets so far'}
+        else if(d.type==='content_block_delta'&&d.delta.type==='thinking_delta'){if(!(think++%40))$('aiMsg').textContent='Claude is reading your PDFs and notes'+'.'.repeat(1+(think/40|0)%3)}
+        else if(d.type==='message_delta'&&d.delta&&d.delta.stop_reason)stop=d.delta.stop_reason;
+        else if(d.type==='error')throw new Error((d.error&&d.error.message)||'Claude stopped with an error.')}}
+    if(stop==='refusal')throw new Error('Claude declined to write this one. Use the Gemini buttons below.');
+    if(stop==='max_tokens')throw new Error('The answer was cut off. Tap the button again.');
+    return text.trim()}finally{clearTimeout(to)}}
+let aiBusy=false,aiArmed=0;
+$('aiBtn').onclick=async()=>{if(aiBusy)return;const b=$('aiBtn'),m=$('aiMsg');
+  if(!srvBase()){m.textContent='Set the report server address in Settings first.';return}
+  if(v('summary').trim()&&Date.now()-aiArmed>6000){aiArmed=Date.now();b.textContent='Replace your summary? Tap again';setTimeout(()=>{if(!aiBusy)b.textContent='Write summary with Claude'},6000);return}
+  let pin=srvPin();if(!pin){pin=(prompt('Enter your report PIN (asked once on this phone)')||'').trim();if(!pin)return;srvPinSet(pin)}
+  aiBusy=true;b.disabled=true;b.textContent='Working…';m.textContent='Sending your PDFs and notes…';
+  try{const body={model:AI_MODEL,max_tokens:16000,stream:true,output_config:{effort:'high'},system:GEMINI_PROMPT.replace(/\s*My notes:\s*$/,'').replace("I've attached up to 4 PDFs","Below are up to 4 inspection documents (as PDFs, or page images when the PDF isn't available)").replace('After "My notes:" is','At the end, after "My notes:", is'),messages:[{role:'user',content:await aiContent()}]};
+    let t;try{t=await aiRun(pin,body,true)}catch(e){if(e.status===400&&/fallback|beta/i.test(e.message))t=await aiRun(pin,body,false);else throw e}
+    if(!/MAJOR FINDINGS:/i.test(t)||!/RECOMMENDATION:/i.test(t))throw new Error('The answer came back in the wrong format. Tap the button again.');
+    const prev=v('summary');const ta=$('summary');ta.value=t;ta.dispatchEvent(new Event('input',{bubbles:true}));
+    m.textContent='Done ✓ Read it over, check the CHECK lines, and edit anything before sending.';if(prev.trim())window._aiPrev=prev;
+  }catch(e){if(e.status===401){srvPinSet('');m.textContent='Wrong PIN. Tap the button and enter it again.'}else m.textContent=(e.name==='AbortError'?'Claude took too long. Tap the button again.':(e.message||String(e)))+(e.status===401?'':' Your notes are still here. You can also use the Gemini buttons below.')}
+  finally{aiBusy=false;b.disabled=false;b.textContent='Write summary with Claude'}};
 $('gemBtn').onclick=()=>{const b=$('gemBtn');const done=ok=>{b.textContent=ok?'Copied: paste it in Gemini':'Select and copy the text below';setTimeout(()=>b.textContent='1 · Copy prompt & open Gemini',2500)};
   try{navigator.clipboard.writeText(gemText()).then(()=>done(true),()=>{fallbackCopy();done(true)})}catch(e){fallbackCopy();done(true)}
   try{window.open('https://gemini.google.com/app','_blank','noopener')}catch(e){}
@@ -1966,7 +2011,7 @@ let armed=false;
 $('newJob').onclick=()=>{if(!armed){armed=true;$('newJob').textContent='Tap again to clear';setTimeout(()=>{armed=false;$('newJob').textContent='New'},2500);return}
   armed=false;$('newJob').textContent='New';const keep=KEEP.map(k=>[k,v(k)]);pub={};
   FIELDS.forEach(f=>{const el=$(f);el.value=el.tagName==='SELECT'?el.options[0].value:''});keep.forEach(([k,x])=>$(k).value=x);$('date').value=new Date().toLocaleDateString('en-CA');
-  photos={};under=[];extras=[];paintSlots();docs={};msgs={};paint=[];codes=[];accidents=[];services=[];costs={};cf={odo:[],provinces:[],lastOdo:null,stolen:''};batx={};scx={};drawDocs();render()};
+  photos={};under=[];extras=[];paintSlots();docs={};rawDocs={};msgs={};paint=[];codes=[];accidents=[];services=[];costs={};cf={odo:[],provinces:[],lastOdo:null,stolen:''};batx={};scx={};drawDocs();render()};
 $('webBtn').onclick=async()=>{const {html,title}=await buildWebHTML();
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=(title.replace(/[^\w -]+/g,'').replace(/\s+/g,'-')||'OnSite-report')+'.html';document.body.appendChild(a);a.click();a.remove();
 };
