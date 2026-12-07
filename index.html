@@ -463,7 +463,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <button id="openJobBtn" type="button">Open job</button>
     <input type="file" id="openJob" accept=".json,application/json" hidden>
     <button id="newJob" type="button">New</button>
-    <button id="freshBtn" type="button" title="Loads the newest app and clears the current job. Keeps your settings, PIN and sent reports.">Fresh start</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v40</span>
+    <button id="freshBtn" type="button" title="Loads the newest app and clears the current job. Keeps your settings, PIN and sent reports.">Fresh start</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v41</span>
   </div>
   <div class="panels">
 
@@ -1182,67 +1182,7 @@ function sumParts(){const out=[],rec=[];let inRec=false;
     inRec=false;out.push(l)});
   return {body:out.join('\n'),rec:rec.join(' ')}}
 const sumBody=()=>sumParts().body;
-const SUMMARY_PROMPT=`You write the customer summary for my pre-purchase vehicle inspection reports. I'm a Red Seal 310S licensed automotive technician in Ontario. Your job is to turn my findings into the exact format below, the same way every time, following my rules. You are not the inspector: my notes are my professional findings and you never overrule them.
-
-I've attached up to 4 PDFs: a full system scan, a battery and charging test, a paint thickness report with tire tread depths, and the Carfax Canada report. After "My notes:" is my own take on each document, then my overall and negotiation points, often voice-to-text. My take on a document is my professional reading of it: use it to interpret that PDF, and use the PDF for the exact numbers.
-
-HOW TO READ MY NOTES
-- They're dictated on my phone and are not spell-checked. Read them as a mechanic would: use the car, the PDFs and automotive context to work out what I meant, and fix spelling, grammar and misheard words (parts, codes, makes and models, numbers). Check any number or code I say against the PDFs. Typical mistakes: "bond oh" = Bondo, "see a fax" = Carfax, "tie rod in" = tie rod end. If you can't tell what I meant, don't guess: put it under CHECK.
-- Keep my meaning and my findings, but write them cleanly in plain English. Don't make a problem sound bigger or smaller than I said.
-- If my notes and a PDF disagree, don't pick one: put it under CHECK.
-- Use only what's in the PDFs and my notes. Never add problems, causes or repairs I didn't find.
-
-MY RULES
-Major findings (the only reason to walk away from a sale: accident or body repair history that isn't explained):
-- Body filler (350 µm and up) with no matching accident or repair on the Carfax or service records.
-- Structural or frame repair that isn't explained by the records.
-- Anything I call major in my notes.
-- Mechanical problems are NEVER major findings, however serious. They go under NOT NORMAL.
-Not normal (anything that isn't normal with the car at the time of inspection; the buyer brings these up with the seller). End every NOT NORMAL bullet with one tag:
-- [FIX] if the seller can reasonably repair it before the sale: mechanical, electrical, leaks, brakes, tires, battery, fault codes, maintenance that's due.
-- [MONEY OFF] if it most likely can't be fixed or undone: things like cosmetic damage the seller won't repair, rust, missing service records, missing keys or manuals, worn interior. When unsure, use [FIX] and add a CHECK line.
-- Never suggest an amount.
-- Battery that failed on state of health (SOH). A healthy battery with a low charge is NOT a fail; it only needs charging.
-- Charging system outside about 13.5 to 14.8 V.
-- Active or permanent fault codes. Stored, history, pending and intermittent codes are low priority; leave them out unless my notes mention them.
-- Tires under 3 mm, or 8+ years old by DOT date (10 years is the limit even with tread left).
-- Leaks, noises, worn brakes or suspension, warning lights, overdue maintenance, and every other mechanical problem I found. The dealer should get the chance to fix these properly, with itemized invoices and clear communication.
-Good to know (not a problem now, but the buyer should know):
-- Tires 6 to 8 years old, an accident that IS on the Carfax and matches the paint, a big repair on record, gaps in service history, repainted panels (200 to 350 µm) with no matching record (say it isn't normal for factory paint and the buyer should be cautious and ask for the repair invoice; don't call it major), a branded title (rebuilt, salvage, flood) or an odometer history that doesn't add up.
-The good: what checked out well, so the buyer gets the full picture.
-Recommendation:
-- Not recommended if there is anything under MAJOR FINDINGS.
-- Recommended if fixed if there is anything under NOT NORMAL.
-- Recommended if both are empty.
-- Every recommendation is only for a car sold with a Safety Standards Certificate and covered by an extended warranty. Never recommend an as-is car.
-
-HOW TO WRITE IT
-- For a car buyer, not a mechanic: plain English, short sentences, one or two sentences per bullet.
-- Say what isn't normal and where, as found on the day of the inspection. Never script it: don't tell the buyer what to say or how to negotiate.
-- Never mention money: no prices, repair costs, quotes, discounts, market value, or whether the price is fair.
-- Never name the brands of my scan tool, battery tester or paint gauge.
-- Don't say the car passes or fails a safety inspection.
-- Panel and tire positions: Left front, Right front, Right rear, Left rear (left is the driver's side).
-- Every bullet starts with an area, then a colon. Use these areas: Accident history, Paint, Title, Odometer, Service history, Engine, Transmission, Brakes, Suspension, Steering, Tires, Battery, Charging, Fault codes, Electrical, Leaks, Interior, Underbody, Test drive.
-
-FORMAT
-Reply with ONLY these 7 headings, in this order, in plain text (no bold, no #, no tables). Under each heading, write bullets that start with "- ". If a heading has nothing, write "- None".
-
-SUMMARY:
-- 2 or 3 sentences giving the overall picture of the car.
-MAJOR FINDINGS:
-- Area: finding
-NOT NORMAL:
-- Area: finding [FIX] or [MONEY OFF]
-GOOD TO KNOW:
-- Area: finding
-THE GOOD:
-- Area: finding
-CHECK:
-- Anything you weren't sure about, for me to confirm. This part is only for me and never goes to the customer.
-RECOMMENDATION: Recommended, Recommended if fixed, or Not recommended, then one or two sentences on why.
-
-My notes: `;
+/* Claude's report-writing instructions live on the report server (private), not in this public app. Ask Claude to change them. */
 const FAIL_SOH=()=>num(v('failSoh'))||50;
 const STATUS_NAME={active:'Active',permanent:'Permanent',stored:'Stored',history:'History',intermittent:'Intermittent',pending:'Pending',unknown:'No status'};
 const PL=p=>PANEL_LABEL[p]||p;
@@ -2020,7 +1960,7 @@ async function aiContent(){const c=[];
   const veh=[v('year'),v('make'),v('model')].filter(Boolean).join(' ');
   c.push({type:'text',text:(veh?`Vehicle: ${veh}${v('km')?', '+v('km')+' km':''}\n`:'')+'Inspection date: '+(v('date')||'today')+'\n\nMy notes:\n'+aiNotes()});return c}
 async function aiRun(pin,body,fb){const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),300000);
-  try{const r=await fetch(srvBase()+'/api/ai',{method:'POST',headers:{'Content-Type':'application/json','X-PIN':pin,...(fb?{'X-Beta':AI_BETA}:{})},body:JSON.stringify(fb?{...body,fallbacks:'default'}:body),signal:ctl.signal});
+  try{const r=await fetch(srvBase()+'/api/ai',{method:'POST',headers:{'Content-Type':'application/json','X-PIN':pin,'X-Prompt':'summary',...(fb?{'X-Beta':AI_BETA}:{})},body:JSON.stringify(fb?{...body,fallbacks:'default'}:body),signal:ctl.signal});
     if(!r.ok){const d=await r.json().catch(()=>({}));const e=new Error((d.error&&(d.error.message||d.error))||('Server error '+r.status));e.status=r.status;throw e}
     const rd=r.body.getReader(),dec=new TextDecoder();let buf='',text='',stop='',think=0;
     for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
@@ -2039,7 +1979,7 @@ $('aiBtn').onclick=async()=>{if(aiBusy)return;const b=$('aiBtn'),m=$('aiMsg');
   if(v('summary').trim()&&Date.now()-aiArmed>6000){aiArmed=Date.now();b.textContent='Replace your summary? Tap again';setTimeout(()=>{if(!aiBusy)b.textContent='Write summary with Claude'},6000);return}
   let pin=srvPin();if(!pin){pin=(prompt('Enter your report PIN (asked once on this phone)')||'').trim();if(!pin)return;srvPinSet(pin)}
   aiBusy=true;b.disabled=true;b.textContent='Working…';m.textContent='Sending your PDFs and notes…';
-  try{const body={model:AI_MODEL,max_tokens:16000,stream:true,output_config:{effort:'high'},system:SUMMARY_PROMPT.replace(/\s*My notes:\s*$/,'').replace("I've attached up to 4 PDFs","Below are up to 4 inspection documents (as PDFs, or page images when the PDF isn't available)").replace('After "My notes:" is','At the end, after "My notes:", is'),messages:[{role:'user',content:await aiContent()}]};
+  try{const body={model:AI_MODEL,max_tokens:16000,stream:true,output_config:{effort:'high'},messages:[{role:'user',content:await aiContent()}]};
     let t;try{t=await aiRun(pin,body,true)}catch(e){if(e.status===400&&/fallback|beta/i.test(e.message))t=await aiRun(pin,body,false);else throw e}
     if(!/MAJOR FINDINGS:/i.test(t)||!/RECOMMENDATION:/i.test(t))throw new Error('The answer came back in the wrong format. Tap the button again.');
     const prev=v('summary');const ta=$('summary');ta.value=t;ta.dispatchEvent(new Event('input',{bubbles:true}));
