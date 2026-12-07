@@ -463,7 +463,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <button id="openJobBtn" type="button">Open job</button>
     <input type="file" id="openJob" accept=".json,application/json" hidden>
     <button id="newJob" type="button">New</button>
-    <button id="freshBtn" type="button" title="Loads the newest app and clears the current job. Keeps your settings, PIN and sent reports.">Fresh start</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v39</span>
+    <button id="freshBtn" type="button" title="Loads the newest app and clears the current job. Keeps your settings, PIN and sent reports.">Fresh start</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v40</span>
   </div>
   <div class="panels">
 
@@ -1694,7 +1694,7 @@ function initWeb(root){
   root.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const t=b.previousElementSibling.textContent;const done=()=>{b.textContent='Copied';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1600)};try{navigator.clipboard.writeText(t).then(done,done)}catch(e){done()}});
   const tap=root.querySelector('#ptap');root.querySelectorAll('rect[data-p]').forEach(r=>{r.style.cursor='pointer';r.addEventListener('click',()=>{if(tap)tap.textContent=r.getAttribute('data-p');root.querySelectorAll('rect[data-p]').forEach(o=>o.style.opacity=o===r?1:.55)})});
   const nav=root.querySelector('.wnav');if(nav&&'IntersectionObserver' in window){const links=[...nav.querySelectorAll('a')];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const on=nav.querySelector('.on');if(on)nav.scrollTo({left:on.offsetLeft-20,behavior:'smooth'})}}),{rootMargin:'-45% 0px -50% 0px'});links.forEach(a=>{const t=root.querySelector(a.getAttribute('href'));if(t)io.observe(t)})}
-  if(root.classList&&root.classList.contains('web')&&'IntersectionObserver' in window){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});root.querySelectorAll('.sec,.verdict,.t2,ol.neg li,.diag,.bands,.fc,.wsteps li,.whow,details.tsec,.heroimg,.vtitle').forEach(el=>{el.classList.add('rv');io2.observe(el)});
+  if(root.classList&&root.classList.contains('web')&&'IntersectionObserver' in window){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});root.querySelectorAll('h2.rs').forEach(h=>{if(h.querySelector('em'))return;const t=h.lastChild;if(!t||t.nodeType!==3)return;const m=t.textContent.match(/^(.*\s)(\S+)\s*$/);if(!m)return;const em=doc.createElement('em');em.textContent=m[2];t.textContent=m[1];h.insertBefore(em,t.nextSibling)});root.querySelectorAll('.sec,.verdict,.t2,ol.neg li,.diag,.bands,.fc,.wsteps li,.whow,details.tsec,.heroimg,.thx>div').forEach(el=>{el.classList.add('rv');const sib=[...el.parentNode.children].filter(c=>c.classList.contains('rv'));el.style.setProperty('--rd',Math.min(sib.indexOf(el),5)*0.08+'s');io2.observe(el)});
     const pb=doc.createElement('div');pb.className='wprog';doc.body.appendChild(pb);const upd=()=>{const h=doc.documentElement;const m=h.scrollHeight-h.clientHeight;pb.style.transform='scaleX('+(m>0?Math.min(1,h.scrollTop/m):0)+')'};doc.addEventListener('scroll',upd,{passive:true});upd()}
 }
 const WEB_CSS=`html,body{height:auto}body.web{background:#0f1417;margin:0}body.web .report{box-shadow:none;margin:0 auto}
@@ -1755,7 +1755,98 @@ body.web .fc .fh b{font-size:13pt}
 .wprog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--r-accent);transform-origin:0 50%;transform:scaleX(0);z-index:9;pointer-events:none}
 .fcards .fc.rv:nth-child(2),.wsteps li.rv:nth-child(2){transition-delay:.08s}.fcards .fc.rv:nth-child(3),.wsteps li.rv:nth-child(3){transition-delay:.16s}.fcards .fc.rv:nth-child(4),.wsteps li.rv:nth-child(4){transition-delay:.24s}.fcards .fc.rv:nth-child(n+5),.wsteps li.rv:nth-child(n+5){transition-delay:.3s}
 @media (prefers-reduced-motion:reduce){.wtech details[open]>.tbody{animation:none}.wtech details.tsec>summary::after{transition:none}}
-@media print{.wprog{display:none}.wtech details.tsec>summary::after{display:none}}`;
+@media print{.wprog{display:none}.wtech details.tsec>summary::after{display:none}}
+/* PREMIUM v1: matches onsite310s.ca (night, champagne gold, glass cards, soft scroll reveals) */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body.web{--r-bg:#08090b;--r-panel:rgba(255,255,255,.045);--r-panel2:rgba(255,255,255,.07);--r-line:rgba(255,255,255,.09);--r-ink:#f1efe9;--r-muted:rgba(241,239,233,.6);--r-accent:#e7cb8e;--gold:linear-gradient(135deg,#ecd49c 0%,#cfa961 48%,#a88140 100%);--display:"Inter Tight","Inter",system-ui,-apple-system,sans-serif;--serif:"Instrument Serif",Georgia,serif;--ease:cubic-bezier(.16,1,.3,1);background:#08090b;-webkit-font-smoothing:antialiased}
+body.web .report{background:radial-gradient(90% 38% at 85% 0%,rgba(201,163,91,.2),transparent 70%),radial-gradient(70% 30% at 0% 22%,rgba(80,100,135,.14),transparent 70%),#08090b;max-width:760px;font-size:12pt;line-height:1.65}
+body.web .rp{padding:40px 22px}
+body.web .rp+.rp{border-top:0}
+/* headings: sentence case, tight, one serif gold word */
+body.web h2.rs,body.web .vtitle,body.web .verdict .vl,body.web .fc .fh b,body.web .bands b,body.web .bands6 b,body.web .t2 .th b,body.web .verdict h3{font-family:var(--display);text-transform:none;letter-spacing:-.025em;font-weight:600}
+body.web h2.rs{font-size:25pt;line-height:1.08;letter-spacing:-.035em;margin-bottom:10px}
+body.web h2.rs em,body.web .vtitle em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:transparent;background:var(--gold);-webkit-background-clip:text;background-clip:text;padding-right:.08em}
+body.web .wlead{font-size:11.5pt;line-height:1.7}
+/* header */
+body.web .rhead{border-bottom:0;padding-bottom:22px;margin-bottom:26px;position:relative}
+body.web .rhead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,#e7cb8e,rgba(231,203,142,.15) 60%,transparent);transform-origin:0 50%;animation:wline 1.6s var(--ease) .3s both}
+@keyframes wline{from{transform:scaleX(0)}to{transform:none}}
+body.web .rhead .bn{font:700 22pt/1 var(--display);letter-spacing:-.02em}
+body.web .rhead .bn small{font:500 10pt/1 var(--mono);letter-spacing:.14em;color:#e7cb8e}
+body.web .rhead .sub,body.web .verdict .vk{letter-spacing:.14em}body.web .rhead .meta{letter-spacing:0}
+body.web .rhead .sub{color:#e7cb8e;opacity:.85}
+body.web .vtitle{font-size:34pt;line-height:1;letter-spacing:-.045em;margin:8px 0 10px}
+body.web .rhead,body.web .vtitle,body.web .vline{animation:wup 1.1s var(--ease) both}
+body.web .vtitle{animation-delay:.12s}body.web .vline{animation-delay:.22s}
+@keyframes wup{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+/* glass cards */
+body.web .verdict,body.web .fc,body.web .wsteps li,body.web .t2,body.web .bands6>div,body.web .flow div,body.web .whow{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);border-radius:24px;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 40px 70px -45px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08)}
+body.web .fc,body.web .t2,body.web .bands6>div{border-left:1px solid rgba(255,255,255,.09)!important;border-radius:20px}
+body.web .verdict{border-top:1px solid rgba(255,255,255,.1);padding:26px 22px;overflow:hidden}
+body.web .verdict::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,var(--vc,#e7cb8e),transparent 40%,transparent 70%,rgba(231,203,142,.25));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+body.web .verdict::after{content:"";position:absolute;right:-30%;top:-50%;width:80%;height:110%;background:radial-gradient(closest-side,var(--vg,rgba(201,163,91,.22)),transparent);pointer-events:none}
+body.web .verdict.yes{--vc:#7ee0a3;--vg:rgba(79,182,124,.2)}body.web .verdict.no{--vc:#ff7a70;--vg:rgba(226,87,79,.2)}
+body.web .verdict .vl{font-size:22pt;line-height:1.05;letter-spacing:-.035em}
+body.web .verdict .vl i{width:40px;height:40px;font-size:17pt;animation:none}
+body.web .verdict.fix .vl{color:transparent;background:var(--gold);-webkit-background-clip:text;background-clip:text}
+body.web .verdict.fix .vl i{background:var(--gold);color:#16110a}
+body.web .verdict.in .vl i{animation:wpop .9s var(--ease) .15s both}
+@keyframes wpop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+body.web .verdict p,body.web .verdict .vnote{font-size:11pt;line-height:1.7}
+body.web .fc{padding:18px;grid-template-columns:46px 1fr;gap:14px}
+body.web .fc .fi{width:46px;height:46px;border-radius:14px}
+body.web .fc .fh b{font-size:14pt}
+body.web .fc .fs,body.web .pill,body.web .bands6 .bn{border-radius:999px;padding:5px 9px;letter-spacing:.1em}
+body.web .fc p{font-size:11pt;line-height:1.65;color:rgba(241,239,233,.82)}
+body.web .heroimg{border-radius:24px;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+body.web .wsteps li{border-radius:20px;padding:18px}
+body.web .wsteps li::before{background:var(--gold);color:#16110a;font:600 12pt/1 var(--display);box-shadow:0 10px 24px -8px rgba(201,163,91,.75)}
+body.web .whow{border-color:rgba(231,203,142,.35)}
+body.web .whow b{color:#e7cb8e}
+body.web .dash,body.web .bands{border-radius:20px;border-color:rgba(255,255,255,.09);background:rgba(255,255,255,.06)}
+body.web .dash>div,body.web .bands div{background:#0e1013}
+body.web table.ft th{letter-spacing:.14em}
+body.web .wthumbs button{border-radius:12px;flex-basis:72px;height:54px}
+body.web .wthumbs img{border-radius:10px}
+/* section labels (Ask the dealer to fix, etc.) */
+body.web h3,body.web .grp{letter-spacing:.14em}
+/* folded technical details */
+body.web .wtech details.tsec{border-color:rgba(255,255,255,.08)}
+body.web .wtech details.tsec>summary{padding:20px 38px 20px 0}
+body.web .wtech details.tsec>summary::after{border-color:#e7cb8e;transition:transform .5s var(--ease)}
+body.web .wtech .tt{font:600 14pt/1.2 var(--display);letter-spacing:-.02em}
+body.web .wtech details[open]>.tbody{animation:tfade .7s var(--ease)}
+/* top nav: glass with gold active pill */
+.wnav{background:rgba(8,9,11,.6);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.07);padding:10px 16px;gap:8px}
+.wnav a{font:500 13px/1 var(--body,Inter),sans-serif;color:rgba(241,239,233,.72);border-color:rgba(255,255,255,.12);padding:9px 14px;transition:background-color .4s var(--ease),color .4s,border-color .4s}
+.wnav a.on{background:var(--gold);color:#16110a;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.wnav a.v-no,.wnav a.v-fix,.wnav a.v-yes{border-color:rgba(255,255,255,.12)}
+.wnav a.v-no::before,.wnav a.v-fix::before,.wnav a.v-yes::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px;background:#e7cb8e}
+.wnav a.v-no::before{background:#ff7a70}.wnav a.v-yes::before{background:#7ee0a3}
+.wprog{height:2px;background:var(--gold);z-index:9}
+/* bottom bar: compact glass */
+.wcta{background:rgba(8,9,11,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(255,255,255,.07);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));gap:8px}
+.wcta a,.wcta button{flex:0 1 auto;min-width:0;font:600 13px/1.15 var(--body,Inter),sans-serif;padding:12px 16px;border-radius:999px;white-space:nowrap;transition:transform .4s var(--ease)}
+.wcta a:active,.wcta button:active{transform:scale(.96)}
+.wcta a{background:var(--gold);color:#16110a;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.wcta a.wa{background:rgba(37,211,102,.14);color:#7ee0a3;border:1px solid rgba(37,211,102,.35)}
+.wcta button{border-color:rgba(255,255,255,.2);color:#f1efe9}
+/* thank-you cards */
+body.web .thx>div{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-left:1px solid rgba(255,255,255,.09);border-radius:24px;padding:24px 22px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));gap:10px}
+body.web .thx .k{letter-spacing:.14em;color:#e7cb8e}
+body.web .thx b{font-family:var(--display);text-transform:none;letter-spacing:-.035em;font-weight:600}
+body.web .thx-code{background:radial-gradient(80% 90% at 100% 0%,rgba(201,163,91,.28),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02))!important;border-color:rgba(231,203,142,.4)!important}
+body.web .thx-code b{font-size:30pt;color:transparent;background:var(--gold);-webkit-background-clip:text;background-clip:text}
+body.web .thx-rev b{font-size:16pt;color:#f1efe9}
+body.web .codebox .cv{border-radius:16px;border:1px dashed rgba(231,203,142,.7);color:#f1efe9;background:rgba(231,203,142,.06)}
+body.web .codebox .cp,body.web .revbtn{border-radius:999px!important}
+body.web .revbtn{background:var(--gold)!important;color:#16110a!important;border:0!important}
+/* reveal: rise, unblur, staggered by JS */
+.rv{opacity:0;transform:translateY(30px);filter:blur(4px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:var(--rd,0s)}
+.rv.in{opacity:1;transform:none;filter:none}
+@media (max-width:640px){body.web .vtitle{font-size:30pt}body.web .rp{padding:34px 18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;filter:none;transition:none}body.web .rhead,body.web .vtitle,body.web .vline,body.web .rhead::after,body.web .verdict.in .vl i{animation:none}}
+@media print{body.web .report{background:#08090b}.rv{filter:none!important}body.web .verdict,body.web .fc,body.web .wsteps li,body.web .t2{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}}`;
 /* web report: minimal layout. Findings and education first, technical readings folded away. The app preview and the PDF keep everything open. */
 const TECH_INFO=[[/at a glance/i,'At a glance','A quick score for each thing we checked.'],[/inspector'?s summary/i,"Inspector's full notes",'Everything I noted on the day, in my own words.'],[/rights|privately/i,null,'What the law says the seller has to tell you.'],[/paint/i,'Paint and accident check','Factory paint is thin. Thicker paint means a panel was repainted, which can point to a repair that isn\'t on record.'],[/carfax/i,'Carfax history','Accidents, owners, odometer readings and service records on file.'],[/fault codes/i,'Computer fault codes',"Messages saved by the car's computers. Active codes mean something is wrong right now."],[/battery/i,'Battery and charging','How healthy the battery is, and whether the car charges it properly.'],[/^tires/i,'Tires','Tread left and age. Tires should be replaced at 10 years old, even with tread left.'],[/what this report covers/i,'What this report covers','What we checked, what we can\'t see, and the limits of an inspection. Please read.'],[/appendix/i,null,'The original report, page by page.']];
 function webSimplify(r,private_){
@@ -1807,7 +1898,7 @@ async function buildWebHTML(){
   const nav=`<nav class="wnav">${links.map(([id,l,c])=>`<a href="#${id}"${c?` class="${c}"`:''}>${l}</a>`).join('')}</nav>`;
   const wa=String(v('bizPhone')).replace(/\D/g,'');const waN=wa.length===10?'1'+wa:wa;
   const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
-  const html=`<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)}</title><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="Pre-purchase inspection report by OnSite 310S Inc."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"><style>${css}\n${WEB_CSS}</style></head><body class="web">${nav}${r.outerHTML}<div class="wcta">${waN?`<a class="wa" href="https://wa.me/${waN}?text=${encodeURIComponent('Hi Nigel, I have a question about my inspection report for the '+veh)}">Questions? WhatsApp me</a>`:''}<button type="button" id="wPdf">Download PDF</button><a href="https://${esc(v('bizWeb'))}">Book an inspection</a></div><script>${initWheels.toString()};${initWeb.toString()};var R=document.querySelector('.report');initWheels(R);initWeb(document.body);function prep(){document.querySelectorAll('details').forEach(function(d){d.open=true});document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})}window.addEventListener('beforeprint',prep);document.getElementById('wPdf').onclick=function(){prep();setTimeout(function(){window.print()},300)};if(/[?&]print=1/.test(location.search)){var go=function(){prep();setTimeout(function(){window.print()},700)};if(document.readyState==='complete')go();else window.addEventListener('load',go)}<\/script></body></html>`;
+  const html=`<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)}</title><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="Pre-purchase inspection report by OnSite 310S Inc."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap"><style>${css}\n${WEB_CSS}</style></head><body class="web">${nav}${r.outerHTML}<div class="wcta">${waN?`<a class="wa" href="https://wa.me/${waN}?text=${encodeURIComponent('Hi Nigel, I have a question about my inspection report for the '+veh)}">WhatsApp me</a>`:''}<button type="button" id="wPdf">Save PDF</button><a href="https://${esc(v('bizWeb'))}">Book again</a></div><script>${initWheels.toString()};${initWeb.toString()};var R=document.querySelector('.report');initWheels(R);initWeb(document.body);function prep(){document.querySelectorAll('details').forEach(function(d){d.open=true});document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})}window.addEventListener('beforeprint',prep);document.getElementById('wPdf').onclick=function(){prep();setTimeout(function(){window.print()},300)};if(/[?&]print=1/.test(location.search)){var go=function(){prep();setTimeout(function(){window.print()},700)};if(document.readyState==='complete')go();else window.addEventListener('load',go)}<\/script></body></html>`;
   return {html,title,veh};
 }
 function slugify(t){return String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)}
