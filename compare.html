@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>OnSite 310S · Compare two cars</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
+<style id="base-css">
+:root{
+  --e-bg:#eef1f3;--e-card:#fff;--e-ink:#151a1e;--e-muted:#5d6970;--e-line:#d4dbdf;--e-accent:#e2a21b;
+  --r-bg:#0f1417;--r-panel:#161e23;--r-panel2:#1c262c;--r-line:#2a363d;--r-ink:#e6ecee;--r-muted:#90a0a8;--r-accent:#f0b232;
+  --flag:#e2574f;--soon:#e48a3c;--monitor:#d8c14a;--info:#7fa3b8;--good:#4fb67c;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+</style>
+<style id="editor-css">
+html,body{margin:0;height:100%}
+body{font:400 14px/1.5 var(--body);background:var(--e-bg);color:var(--e-ink)}
+.app{display:grid;grid-template-columns:minmax(380px,600px) 1fr;height:100%}
+.editor{overflow-y:auto;border-right:1px solid var(--e-line)}
+.preview{overflow-y:auto;background:#30393f;padding:24px}
+.bar{position:sticky;top:0;z-index:5;background:var(--e-ink);color:#fff;padding:12px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar b{font:800 20px/1 var(--display);letter-spacing:.03em;margin-right:auto;text-transform:uppercase}
+.bar button,.bar a{font:600 13px/1 var(--body);padding:9px 12px;border-radius:4px;border:1px solid #4a555c;background:transparent;color:#fff;cursor:pointer;text-decoration:none}
+.bar .go{background:var(--e-accent);border-color:var(--e-accent);color:#1b1400}
+.panels{padding:14px;display:grid;gap:12px}
+details.p{background:var(--e-card);border:1px solid var(--e-line);border-radius:6px}
+details.p>summary{cursor:pointer;padding:12px 14px;font:700 17px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;display:flex;gap:10px;align-items:center;list-style:none}
+details.p>summary::-webkit-details-marker{display:none}
+details.p>summary small{font:500 11px/1 var(--mono);color:var(--e-muted);letter-spacing:.02em;text-transform:none;margin-left:auto}
+.pb{padding:4px 14px 16px;display:grid;gap:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+label{display:grid;gap:4px;font:600 12px/1.2 var(--body);color:var(--e-muted)}
+input,select,textarea{font:400 14px/1.3 var(--body);padding:9px 10px;border:1px solid var(--e-line);border-radius:4px;background:#fff;color:var(--e-ink);width:100%}
+textarea{resize:vertical}
+.hint{font-size:12px;color:var(--e-muted);margin:0}
+.btn{font:600 13px/1 var(--body);padding:9px 12px;border-radius:4px;border:1px solid var(--e-line);background:#fff;color:var(--e-ink);cursor:pointer}
+.btn.go{background:var(--e-accent);border-color:var(--e-accent);color:#1b1400}
+.row{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.row>*{flex:1 1 auto}
+.row>.btn{flex:0 0 auto}
+.msg{font-size:12px;color:var(--e-muted);min-height:1em}
+.msg.err{color:#b3261e}
+.items{display:grid;gap:8px}
+.it{border:1px solid var(--e-line);border-left:4px solid var(--soon);border-radius:4px;padding:8px;display:grid;gap:6px;background:#fafbfc}
+.it.lost{border-left-color:var(--flag)}
+.it.none{border-left-color:#b8c2c7;opacity:.8}
+.it .ih{display:flex;gap:6px;align-items:center}
+.it .ih input{font-weight:600}
+.it .x{flex:0 0 auto;border:0;background:none;color:var(--e-muted);font-size:18px;cursor:pointer;padding:0 4px}
+.it .src{font-size:12px;color:var(--e-muted);margin:0}
+.it .g4{display:grid;grid-template-columns:1.4fr 1.2fr .7fr .7fr;gap:6px}
+.lv{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tot{font:500 12px/1.3 var(--mono);color:var(--e-muted)}
+.pbk{display:grid;gap:4px}
+.pbk .pr{display:grid;grid-template-columns:1fr 80px 80px;gap:6px;align-items:center;font-size:13px}
+.pbk .pr input{padding:6px 8px;font-size:13px}
+.pubm{background:#fff8e6;border:1px solid #f0d58a;border-radius:6px;padding:12px;display:grid;gap:8px}
+.pubm[hidden]{display:none}
+.pubm input{font-family:var(--mono);font-size:12px}
+.mtabs{display:none}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr;height:auto}
+  .editor,.preview{overflow:visible}
+  .preview{padding:10px}
+  body.show-prev .editor{display:none}
+  body:not(.show-prev) .preview{display:none}
+  .mtabs{display:inline-block}
+}
+@media print{
+  .editor,.bar{display:none!important}
+  .app{display:block;height:auto}
+  .preview{padding:0;background:none;overflow:visible}
+  body{background:#fff}
+}
+</style>
+<style id="report-css">
+.cmp{max-width:980px;margin:0 auto;background:var(--r-bg);color:var(--r-ink);font:400 15px/1.55 var(--body);padding:28px 26px 34px;border-radius:6px}
+.cmp *{box-sizing:border-box}
+.cmp .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:2px solid var(--r-accent);padding-bottom:14px}
+.cmp .brand{font:800 26px/1 var(--display);letter-spacing:.05em;color:#fff;text-transform:uppercase}
+.cmp .brand span{color:var(--r-accent)}
+.cmp .kind{font:600 13px/1.2 var(--mono);color:var(--r-muted);text-transform:uppercase;letter-spacing:.08em;margin-top:6px}
+.cmp .meta{text-align:right;font:500 12px/1.6 var(--mono);color:var(--r-muted)}
+.cmp .meta b{color:var(--r-ink);font-weight:500}
+.cmp h1{font:800 34px/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:22px 0 4px;color:#fff}
+.cmp h2{font:700 22px/1.1 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:30px 0 10px;color:#fff;border-left:4px solid var(--r-accent);padding-left:10px}
+.cmp .lede{color:var(--r-muted);margin:0 0 6px;max-width:72ch}
+.cmp .pick{margin-top:18px;background:var(--r-panel);border:1px solid var(--r-line);border-left:5px solid var(--good);border-radius:6px;padding:16px 18px}
+.cmp .pick.close{border-left-color:var(--monitor)}
+.cmp .pick .pk{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--r-muted)}
+.cmp .pick .pv{font:800 30px/1.05 var(--display);text-transform:uppercase;color:#fff;margin:6px 0 6px}
+.cmp .pick p{margin:0;color:var(--r-ink)}
+.cmp .cars{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.cmp .car{background:var(--r-panel);border:1px solid var(--r-line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.cmp .car.win{border-color:var(--good)}
+.cmp .car img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--r-panel2)}
+.cmp .car .cb{padding:14px 16px 16px;display:grid;gap:10px}
+.cmp .car .tag{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--r-accent)}
+.cmp .car .nm{font:800 24px/1.05 var(--display);text-transform:uppercase;color:#fff}
+.cmp .car .nm a{color:inherit;text-decoration:none}
+.cmp .vd{display:inline-flex;gap:6px;align-items:center;font:700 14px/1 var(--display);text-transform:uppercase;letter-spacing:.05em;padding:6px 9px;border-radius:3px;width:max-content}
+.cmp .vd.ok{background:rgba(79,182,124,.15);color:var(--good)}
+.cmp .vd.fix{background:rgba(228,138,60,.15);color:var(--soon)}
+.cmp .vd.no{background:rgba(226,87,79,.15);color:var(--flag)}
+.cmp .kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp .kv div{background:var(--r-panel2);border-radius:4px;padding:8px 10px}
+.cmp .kv small{display:block;font:500 11px/1.2 var(--mono);color:var(--r-muted);text-transform:uppercase;letter-spacing:.06em}
+.cmp .kv b{font:600 17px/1.3 var(--body);color:#fff}
+.cmp .big{background:var(--r-panel2);border-radius:4px;padding:10px 12px;border:1px solid var(--r-line)}
+.cmp .big small{display:block;font:500 11px/1.2 var(--mono);color:var(--r-muted);text-transform:uppercase;letter-spacing:.06em}
+.cmp .big b{font:800 28px/1.1 var(--display);color:var(--r-accent);letter-spacing:.02em}
+.cmp .big span{display:block;font-size:12px;color:var(--r-muted)}
+.cmp .rl{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.cmp .rl li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;background:var(--r-panel2);border-radius:4px;padding:9px 11px;border-left:3px solid var(--soon)}
+.cmp .rl li.lost{border-left-color:var(--flag)}
+.cmp .rl li.none{border-left-color:var(--r-line)}
+.cmp .rl .t b{display:block;color:#fff;font-weight:600}
+.cmp .rl .t span{display:block;font-size:13px;color:var(--r-muted)}
+.cmp .rl .h{font:600 10px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--soon);padding-top:3px;white-space:nowrap}
+.cmp .rl li.lost .h{color:var(--flag)}
+.cmp .rl li.none .h{color:var(--r-muted)}
+.cmp .rl .a{font:500 13px/1.3 var(--mono);color:#fff;white-space:nowrap;text-align:right;padding-top:2px}
+.cmp .rl .empty{border-left-color:var(--good);grid-template-columns:1fr;color:var(--r-muted)}
+.cmp table.sum{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.cmp table.sum th,.cmp table.sum td{padding:10px 10px;border-bottom:1px solid var(--r-line);text-align:right;vertical-align:top}
+.cmp table.sum th:first-child,.cmp table.sum td:first-child{text-align:left;color:var(--r-muted);font-weight:500}
+.cmp table.sum thead th{font:700 16px/1.1 var(--display);text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.cmp table.sum td{font:500 14px/1.3 var(--mono);color:#fff}
+.cmp table.sum tr.tt td{font:800 20px/1.1 var(--display);color:var(--r-accent);letter-spacing:.02em;border-bottom:0}
+.cmp table.sum tr.tt td:first-child{font:600 14px/1.3 var(--body);color:#fff}
+.cmp .how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cmp .how div{background:var(--r-panel);border:1px solid var(--r-line);border-radius:6px;padding:12px 14px}
+.cmp .how b{display:block;font:700 16px/1.1 var(--display);text-transform:uppercase;letter-spacing:.04em;color:#fff;margin-bottom:4px}
+.cmp .how p{margin:0;font-size:13px;color:var(--r-muted)}
+.cmp .how .k1{border-top:3px solid var(--soon)}.cmp .how .k2{border-top:3px solid var(--flag)}.cmp .how .k3{border-top:3px solid var(--r-line)}
+.cmp .note{margin-top:12px;font-size:13px;color:var(--r-muted)}
+.cmp .note b{color:var(--r-ink)}
+.cmp .disc{margin-top:28px;border-top:1px solid var(--r-line);padding-top:14px;font-size:12px;color:var(--r-muted);display:grid;gap:6px}
+.cmp .disc b{color:var(--r-ink)}
+.cmp .foot{margin-top:18px;font:500 12px/1.5 var(--mono);color:var(--r-muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cmp .foot a{color:var(--r-accent);text-decoration:none}
+.cmp a.rep{color:var(--r-accent);font-size:13px;text-decoration:none}
+@media (max-width:700px){
+  .cmp{padding:18px 14px 24px;border-radius:0}
+  .cmp .cars{grid-template-columns:1fr}
+  .cmp .how{grid-template-columns:1fr}
+  .cmp h1{font-size:28px}
+  .cmp .top{flex-direction:column}
+  .cmp .meta{text-align:left}
+}
+@media print{
+  .cmp{max-width:none;border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cmp .car,.cmp .rl li,.cmp .pick{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="editor">
+  <div class="bar"><b>Compare two cars</b>
+    <a href="./">Reports</a>
+    <button class="mtabs" id="tabPrev">Customer view</button>
+    <button id="printBtn">PDF</button>
+    <button class="go" id="sendBtn">Send to customer</button>
+  </div>
+  <div class="panels">
+    <div class="pubm" id="pubm" hidden>
+      <b id="pubT"></b><span id="pubP" class="hint"></span>
+      <input id="pubUrl" readonly hidden>
+      <div class="row" id="pubBtns" hidden><a class="btn go" id="pubWa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn" id="pubCopy">Copy link</button><a class="btn" id="pubOpen" target="_blank" rel="noopener">Open</a></div>
+    </div>
+
+    <details class="p" open><summary>1 · Customer <small>who it's for</small></summary><div class="pb">
+      <div class="g2"><label>Customer name<input id="client" placeholder="First and last name"></label><label>WhatsApp number<input id="clientPhone" inputmode="tel" placeholder="(416) 555-0123"></label></div>
+      <div class="g2"><label>Date<input id="date"></label><label>Prices on the customer page<select id="priceMode">
+        <option value="none">No dollar amounts</option>
+        <option value="totals">Totals only</option>
+        <option value="items">Each estimate and the totals</option></select></label></div>
+      <p class="hint">You always see every number here. This setting only changes what the customer sees.</p>
+    </div></details>
+
+    <div id="carPanels"></div>
+
+    <details class="p"><summary>4 · Your price book <small>starting estimates, edit to yours</small></summary><div class="pb">
+      <p class="hint">Typical independent-shop prices in the GTA, parts and labour, before HST. New findings pick from this list. Change any number to your own and it's kept on this device.</p>
+      <div class="pbk" id="pbk"></div>
+      <div class="row"><button class="btn" id="pbReset">Go back to the starting numbers</button></div>
+    </div></details>
+
+    <details class="p"><summary>5 · Saved comparisons <small>on this device</small></summary><div class="pb">
+      <div class="row"><button class="btn" id="newCmp">New comparison</button><button class="btn" id="saveFile">Save as file</button><button class="btn" id="openFileBtn">Open file</button><input type="file" id="openFile" accept="application/json" hidden></div>
+      <div id="savedList" class="items"></div>
+    </div></details>
+  </div>
+</div>
+<div class="preview"><div id="out"></div></div>
+</div>
+
+<script>
+/* ---------- price book: typical GTA independent-shop ranges, parts + labour, before HST ---------- */
+const PB_DEFAULT=[
+ ['tires4','Tires, set of 4 installed',700,1400],
+ ['tires2','Tires, pair installed',350,700],
+ ['tirepress','Set tire pressures, reset warning',0,50],
+ ['tpms','TPMS fault: diagnose, sensor if needed',100,300],
+ ['align','Wheel alignment',120,200],
+ ['battery','12V battery installed',200,400],
+ ['fob','Key fob battery',10,30],
+ ['alt','Alternator replaced',500,1000],
+ ['brakesAxle','Brake pads and rotors, one axle',350,700],
+ ['padsAxle','Brake pads only, one axle',180,350],
+ ['oil','Oil change and general service',90,150],
+ ['coolant','Coolant service',150,250],
+ ['trans','Transmission fluid service',180,350],
+ ['awd','AWD, differential and transfer case fluids',200,400],
+ ['brakefl','Brake fluid flush',100,160],
+ ['plugs','Spark plugs',200,500],
+ ['codeDiag','Active fault code: diagnosis (repair extra)',120,250],
+ ['leakMinor','Minor oil leak: seal or gasket',300,900],
+ ['susp','Suspension or steering part, one side, with alignment',300,650],
+ ['struts','Struts or shocks, one axle',600,1200],
+ ['bearing','Wheel bearing or hub, one',300,600],
+ ['glass','Windshield, with camera calibration if equipped',400,1200],
+ ['chip','Windshield chip repair',60,120],
+ ['ac','A/C diagnose and recharge',150,400],
+ ['feature','Power feature not working: diagnose and repair',250,800],
+ ['panel','Paint one panel (cosmetic)',400,900],
+ ['bumper','Refinish one bumper cover (cosmetic)',400,800],
+ ['dent','Paintless dent repair, one dent',100,300],
+ ['wheel','Wheel curb rash refinish, one wheel',120,200],
+ ['interior','Interior repair or detail',150,400],
+ ['other','Other',0,0]];
+const SEV=[['minor','1 panel refinished (minor)',.25],['moderate','2 to 3 panels refinished (moderate)',.5],['major','Body filler or 4+ panels (major)',.75],['severe','Structural repair (severe)',1]];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=s=>{const n=parseFloat(String(s??'').replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n};
+const money=n=>'$'+Math.round(n).toLocaleString('en-CA');
+const rng=(a,b)=>Math.round(a)===Math.round(b)?money(a):money(a)+' to '+money(b);
+const kmf=n=>n?Math.round(n).toLocaleString('en-CA')+' km':'—';
+const uid=()=>Math.random().toString(36).slice(2,9);
+
+let PB=loadPB();
+function loadPB(){let o={};try{o=JSON.parse(localStorage.getItem('onsite310s-pricebook')||'{}')}catch(e){}return PB_DEFAULT.map(([k,l,a,b])=>({k,l,a:o[k]?o[k][0]:a,b:o[k]?o[k][1]:b}))}
+function savePB(){const o={};PB.forEach(p=>o[p.k]=[p.a,p.b]);try{localStorage.setItem('onsite310s-pricebook',JSON.stringify(o))}catch(e){}}
+const pb=k=>PB.find(p=>p.k===k)||PB.find(p=>p.k==='other');
+
+/* ---------- state ---------- */
+const blankCar=()=>({name:'',price:'',km:'',verdict:'fix',report:'',listing:'',img:'',items:[],lost:{on:false,sev:'moderate'}});
+let S=loadState();
+function loadState(){try{const o=JSON.parse(localStorage.getItem('onsite310s-compare-v1')||'null');if(o&&o.cars)return o}catch(e){}return newState()}
+function newState(){return {id:uid(),client:'',clientPhone:'',date:new Date().toLocaleDateString('en-CA'),priceMode:'none',cars:[blankCar(),blankCar()],pub:{}}}
+function save(){try{localStorage.setItem('onsite310s-compare-v1',JSON.stringify(S))}catch(e){}savedPut()}
+function savedGet(){try{return JSON.parse(localStorage.getItem('onsite310s-compares')||'[]')}catch(e){return []}}
+function savedPut(){if(!S.cars.some(c=>c.name))return;const l=savedGet().filter(x=>x.id!==S.id);l.unshift({id:S.id,ts:Date.now(),title:S.cars.map(c=>c.name||'?').join(' vs '),client:S.client,state:S});try{localStorage.setItem('onsite310s-compares',JSON.stringify(l.slice(0,60)))}catch(e){try{localStorage.setItem('onsite310s-compares',JSON.stringify(l.slice(0,15).map(x=>({...x,state:{...x.state,cars:x.state.cars.map(c=>({...c,img:''}))}}))))}catch(_){}}}
+
+/* ---------- reading a published OnSite report ---------- */
+function histGet(){try{return JSON.parse(localStorage.getItem('onsite310s-reports')||'[]')}catch(e){return []}}
+const SVC=[[/engine oil|general service|oil/i,'oil',1],[/transmission/i,'trans',1],[/coolant/i,'coolant',0],[/awd|differential|transfer/i,'awd',0],[/brake fluid/i,'brakefl',0],[/spark/i,'plugs',1]];
+function isEV(name){return /tesla|\bev\b|electric|bolt|leaf|ioniq 5|ioniq 6|kona electric|niro ev|mach-e|id\.4|taycan|e-tron|polestar|rivian|lucid|lyriq|\bix\b|i4|eqe|eqs/i.test(name||'')}
+function guessCost(title,text,chips,group,car){
+  const t=(title+' '+text).toLowerCase();
+  const it={id:uid(),title,src:text,kind:'fix',cat:'other',a:0,b:0};
+  const set=(cat,kind)=>{const p=pb(cat);it.cat=cat;it.kind=kind||'fix';it.a=p.a;it.b=p.b};
+  if(/test drive/i.test(title)&&/no test drive|not (completed|done)|wasn'?t|retest/i.test(t)){it.kind='none';it.note='Retest when driven';return it}
+  if(group==='aware'&&!/(paint|refinish|repaint|filler|bondo|unreported|body)/i.test(t)){it.kind='none';return it}
+  if(/(paint|refinish|repaint|filler|bondo|unreported|undisclosed)/i.test(t)&&/(carfax|accident|unreported|off the record|refinish|repaint|filler)/i.test(t)){it.kind='lostref';return it}
+  if(/key ?fob|transmitter/i.test(t))return set('fob'),it;
+  if(/tpms|tire pressure monitoring/i.test(t)&&/fault|code|active/i.test(t))return set('tpms'),it;
+  if(/pressure/i.test(t)&&/tire|tyre/i.test(t))return set('tirepress'),it;
+  if(/no (service )?record|not on record|maintenance|service history|no service/i.test(t)){
+    const ev=isEV(car.name);const recs=(chips||[]).filter(c=>/no record/i.test(c)).map(c=>c.replace(/^no record:\s*/i,''));
+    const src=recs.length?recs:[t];const used=new Set();let a=0,b=0;const names=[];
+    src.forEach(r=>SVC.forEach(([re,k,ice])=>{if(re.test(r)&&!used.has(k)&&!(ev&&ice)){used.add(k);const p=pb(k);a+=p.a;b+=p.b;names.push(/^[A-Z][a-z]/.test(p.l)?p.l.charAt(0).toLowerCase()+p.l.slice(1):p.l)}}));
+    it.cat='other';it.a=a;it.b=b;it.note=names.length?'Covers: '+names.join(', '):'';if(!names.length){it.kind='none';it.note='Ask for records'}
+    return it}
+  if(/(tires?|tyres?|tread|dot)\b/i.test(t)&&/(replace|worn|old|aged|expired|below|bald|cupp|dry rot|crack|uneven)/i.test(t))return set('tires4'),it;
+  if(/alternator|charging/i.test(t))return set('alt'),it;
+  if(/battery/i.test(t)&&/(fail|replace|weak|below|low health|state of health)/i.test(t))return set('battery'),it;
+  if(/rotor|pads?\b|brake/i.test(t))return set(/rotor|groov|scor/i.test(t)?'brakesAxle':'padsAxle'),it;
+  if(/strut|shock/i.test(t))return set('struts'),it;
+  if(/bearing|hub/i.test(t))return set('bearing'),it;
+  if(/control arm|ball joint|tie rod|sway|bushing|cv\b|steering|suspension/i.test(t))return set('susp'),it;
+  if(/leak|seep|weep|drip/i.test(t))return set('leakMinor'),it;
+  if(/windshield|glass/i.test(t))return set(/chip/i.test(t)?'chip':'glass'),it;
+  if(/a\/c|air con|blower|heat/i.test(t))return set('ac'),it;
+  if(/door|window|lock|mirror|sunroof|seat|camera|sensor|screen|radio|liftgate|tailgate|not working|inoperative/i.test(t))return set('feature'),it;
+  if(/\b[pbcu][0-3][0-9a-f]{3}\b|code|fault|check engine|warning light/i.test(t))return set('codeDiag'),it;
+  if(/dent/i.test(t))return set('dent'),it;
+  if(/curb|rash|wheel/i.test(t))return set('wheel'),it;
+  if(/scratch|chip|bumper|paint/i.test(t))return set('bumper'),it;
+  if(/tire|tyre/i.test(t))return set('tirepress'),it;
+  return set('other'),it;
+}
+async function thumbFrom(src){if(!src)return '';try{const im=new Image();im.crossOrigin='anonymous';await new Promise((r,j)=>{im.onload=r;im.onerror=j;setTimeout(()=>j(new Error('slow')),5000);im.src=src});const w=640,h=Math.round(im.naturalHeight*w/im.naturalWidth);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);return c.toDataURL('image/jpeg',.72)}catch(e){return ''}}
+async function parseReport(html,url){
+  const d=new DOMParser().parseFromString(html,'text/html');
+  const txt=el=>el?el.textContent.replace(/\s+/g,' ').trim():'';
+  const car=blankCar();car.report=url||'';
+  car.name=txt(d.querySelector('.vtitle'))||txt(d.querySelector('title')).replace(/^OnSite 310S Inspection:\s*/i,'');
+  d.querySelectorAll('.vline span').forEach(s=>{const t=txt(s);if(/asking price/i.test(t))car.price=String(num(t.replace(/asking price/i,'')));if(/odometer|km/i.test(t)&&!car.km){const m=t.match(/([\d,]+)\s*km/i);if(m)car.km=m[1].replace(/,/g,'')}});
+  const scan=txt(d.body).match(/([\d,]{4,}(?:\.\d+)?)\s*km on the scan/i);if(scan&&num(scan[1])>num(car.km))car.km=String(Math.round(num(scan[1])));
+  const vd=d.querySelector('.verdict');if(vd){const c=vd.className,l=txt(vd.querySelector('.vl')).toLowerCase();car.verdict=/not recommended/.test(l)||/\b(no|walk|bad)\b/.test(c)?'no':/if fixed/.test(l)||/\bfix\b/.test(c)?'fix':'ok'}
+  const cards=[...d.querySelectorAll('#s-major .fc, #s-neg .fc, #s-aware .fc')];
+  let paintPanels=0;
+  cards.forEach(fc=>{const sec=(fc.closest('.sec')||{}).id||'';const g=sec==='s-major'||/\bwalk\b/.test(fc.className)?'walk':sec==='s-aware'||/\baware\b/.test(fc.className)?'aware':'fix';
+    const title=txt(fc.querySelector('.fh b'));const p=txt(fc.querySelector('.fb>p'));const chips=[...fc.querySelectorAll('.chips span')].map(txt);
+    const it=guessCost(title,p,chips,g,car);if(it.kind==='fix'&&/\bmoney\b/.test(fc.className))it.kind='money';
+    if(it.kind==='lostref'){car.lost.on=true;const n=chips.filter(c=>/µm|um\b/i.test(c)).length;paintPanels=Math.max(paintPanels,n);if(/filler|bondo/i.test(p))car.lost.sev='major';return}
+    car.items.push(it)});
+  const glance=txt(d.body).match(/(\d+)\s+unreported repairs?/i);if(glance)paintPanels=Math.max(paintPanels,+glance[1]);
+  if(car.lost.on&&car.lost.sev!=='major')car.lost.sev=paintPanels>=4?'major':paintPanels>=2?'moderate':'minor';
+  const hero=d.querySelector('img.heroimg');if(hero){const src=hero.getAttribute('src');car.img=await thumbFrom(src&&src.startsWith('data:')?src:(src?new URL(src,url||location.href).href:''))}
+  return car;
+}
+
+/* ---------- math ---------- */
+function lostRange(c){if(!c.lost.on)return [0,0];const s=(SEV.find(x=>x[0]===c.lost.sev)||SEV[1])[2];const p=num(c.price),km=num(c.km),mi=km/1.609;
+  const mm=mi<20000?1:mi<40000?.8:mi<60000?.6:mi<80000?.4:mi<100000?.2:0;
+  if(c.lost.manual)return [num(c.lost.a),num(c.lost.b)];
+  return [p*.10*s*mm,p*.10*s]}
+function calc(c){let a=0,b=0;c.items.forEach(i=>{if(i.kind==='fix'||i.kind==='money'){a+=num(i.a);b+=num(i.b)}});const [la,lb]=lostRange(c);const p=num(c.price);
+  return {fixA:a,fixB:b,lostA:la,lostB:lb,lo:p+a+la,hi:p+b+lb,mid:p+(a+b)/2+(la+lb)/2,price:p}}
+function pick(){
+  const [A,B]=S.cars,ca=calc(A),cb=calc(B),n=[A.name||'Car 1',B.name||'Car 2'];
+  if(!ca.price||!cb.price)return null;
+  const rank={ok:0,fix:1,no:2};
+  if((A.verdict==='no')!==(B.verdict==='no')){const w=A.verdict==='no'?1:0;const l=1-w;
+    const lc=S.cars[l];const reason=lc.lost.on?`${n[l]} has body repair that isn't on its history report. A lower price can't undo that`:`The inspection doesn't recommend ${n[l]}`;
+    return {w,close:false,head:n[w],why:`${reason}, so on these findings ${n[w]} is the safer buy${calcOf(w).mid>calcOf(l).mid?' even though it costs more':''}.`}}
+  function calcOf(i){return i?cb:ca}
+  const diff=Math.abs(ca.mid-cb.mid),lower=ca.mid<=cb.mid?0:1,base=Math.min(ca.price,cb.price);
+  if(diff<Math.max(750,base*.03)){
+    const w=rank[A.verdict]!==rank[B.verdict]?(rank[A.verdict]<rank[B.verdict]?0:1):(num(A.km)&&num(B.km)&&num(A.km)!==num(B.km)?(num(A.km)<num(B.km)?0:1):lower);
+    const why=rank[A.verdict]!==rank[B.verdict]?'it has fewer findings in the inspection':num(A.km)!==num(B.km)?`it has ${kmf(Math.abs(num(A.km)-num(B.km)))} less on it`:'its likely total is slightly lower';
+    return {w,close:true,head:'Close on price',why:`After estimated repairs the two cars land ${S.priceMode==='none'?'very close to each other':'within about '+money(diff)+' of each other'}. ${n[w]} gets the edge because ${why}.`}}
+  return {w:lower,close:false,head:n[lower],why:`After the estimated cost of what the inspection found, ${n[lower]} likely comes out ${S.priceMode==='none'?'cheaper':'about '+money(diff)+' cheaper'} to own.`}
+}
+
+/* ---------- editor ---------- */
+function carPanel(c,i){
+  const hist=histGet();const k=i+2;
+  const opts=hist.map((h,j)=>`<option value="${j}">${esc((h.veh||h.slug)+(h.client?' · '+h.client:'')+(h.date?' · '+h.date:''))}</option>`).join('');
+  const [la,lb]=lostRange(c);const t=calc(c);
+  return `<details class="p" open><summary>${k} · Car ${i+1} <small>${esc(c.name||'not loaded')}</small></summary><div class="pb" data-car="${i}">
+    <div class="row">${hist.length?`<label>Pick a report you sent<select data-f="pickHist"><option value="">Choose…</option>${opts}</select></label>`:''}</div>
+    <div class="row"><label>Or paste a report link<input data-f="loadUrl" placeholder="https://…/2019-mazda-cx-5-…/"></label><button class="btn go" data-a="load">Load</button></div>
+    <div class="msg" data-msg></div>
+    <div class="g2"><label>Car<input data-f="name" value="${esc(c.name)}" placeholder="2019 Mazda CX-5 Touring"></label><label>Your verdict<select data-f="verdict">
+      <option value="ok"${c.verdict==='ok'?' selected':''}>Recommended</option><option value="fix"${c.verdict==='fix'?' selected':''}>Recommended if fixed</option><option value="no"${c.verdict==='no'?' selected':''}>Not recommended</option></select></label></div>
+    <div class="g2"><label>Asking price<input data-f="price" inputmode="decimal" value="${esc(c.price)}" placeholder="21600"></label><label>Kilometres<input data-f="km" inputmode="numeric" value="${esc(c.km)}" placeholder="105730"></label></div>
+    <div class="g2"><label>Listing link (optional)<input data-f="listing" value="${esc(c.listing)}"></label><label>Report link (optional)<input data-f="report" value="${esc(c.report)}"></label></div>
+    <span class="hint"><b>Findings and estimates.</b> "Ask dealer to fix" shows what it would cost the buyer at an independent shop if the dealer doesn't. "Not a cost" stays on the page with no amount.</span>
+    <div class="items">${c.items.map(it=>itemRow(it)).join('')}</div>
+    <div class="row"><button class="btn" data-a="add">Add a finding</button></div>
+    <div class="it lost" style="${c.lost.on?'':'opacity:.75'}">
+      <label style="grid-template-columns:auto 1fr;align-items:center;gap:8px;color:var(--e-ink)"><input type="checkbox" data-f="lostOn" style="width:auto"${c.lost.on?' checked':''}> Body repair not on the history report (lost value)</label>
+      ${c.lost.on?`<div class="lv"><label>How much repair<select data-f="lostSev">${SEV.map(s=>`<option value="${s[0]}"${c.lost.sev===s[0]?' selected':''}>${s[1]}</option>`).join('')}</select></label>
+      <label>Estimate<input value="${esc(rng(la,lb))}" readonly></label></div>
+      <p class="src">Lost resale value, not a repair. Low end uses the insurance industry's 17c method (10% of price × repair size × mileage); high end skips the mileage cut. A lower price doesn't remove the unknowns.</p>`:''}
+    </div>
+    <div class="tot">Asking ${money(t.price)} · repairs ${rng(t.fixA,t.fixB)}${c.lost.on?' · lost value '+rng(t.lostA,t.lostB):''} · likely total ${rng(t.lo,t.hi)}</div>
+  </div></details>`;
+}
+function itemRow(it){
+  return `<div class="it ${it.kind==='none'?'none':''}" data-item="${it.id}">
+    <div class="ih"><input data-i="title" value="${esc(it.title)}" placeholder="Finding"><button class="x" data-a="del" title="Remove">×</button></div>
+    ${it.src?`<p class="src">${esc(it.src.length>180?it.src.slice(0,177)+'…':it.src)}</p>`:''}
+    <div class="g4"><select data-i="kind"><option value="fix"${it.kind==='fix'?' selected':''}>Ask dealer to fix</option><option value="money"${it.kind==='money'?' selected':''}>Money off (can't be fixed)</option><option value="none"${it.kind==='none'?' selected':''}>Not a cost</option></select>
+    <select data-i="cat">${PB.map(p=>`<option value="${p.k}"${it.cat===p.k?' selected':''}>${esc(p.l)}</option>`).join('')}</select>
+    <input data-i="a" inputmode="decimal" value="${it.kind==='none'?'':Math.round(num(it.a))}" placeholder="low"${it.kind==='none'?' disabled':''}>
+    <input data-i="b" inputmode="decimal" value="${it.kind==='none'?'':Math.round(num(it.b))}" placeholder="high"${it.kind==='none'?' disabled':''}></div>
+    <input data-i="note" value="${esc(it.note||'')}" placeholder="Short note the customer sees (optional)">
+  </div>`;
+}
+function drawEditor(){
+  $('client').value=S.client;$('clientPhone').value=S.clientPhone;$('date').value=S.date;$('priceMode').value=S.priceMode;
+  $('carPanels').innerHTML=S.cars.map(carPanel).join('');
+  $('pbk').innerHTML=PB.filter(p=>p.k!=='other').map(p=>`<div class="pr" data-pb="${p.k}"><span>${esc(p.l)}</span><input inputmode="decimal" data-pbi="a" value="${p.a}"><input inputmode="decimal" data-pbi="b" value="${p.b}"></div>`).join('');
+  const sv=savedGet();$('savedList').innerHTML=sv.length?sv.map(x=>`<div class="row" style="align-items:center"><span>${esc(x.title)}${x.client?' · '+esc(x.client):''}<br><small class="hint">${new Date(x.ts).toLocaleString('en-CA')}</small></span><button class="btn" data-open="${x.id}">Open</button></div>`).join(''):'<p class="hint">Nothing saved yet.</p>';
+}
+function refresh(){save();render();document.querySelectorAll('[data-car]').forEach(pb=>{const i=+pb.dataset.car;const c=S.cars[i],t=calc(c);pb.querySelector('.tot').textContent=`Asking ${money(t.price)} · repairs ${rng(t.fixA,t.fixB)}${c.lost.on?' · lost value '+rng(t.lostA,t.lostB):''} · likely total ${rng(t.lo,t.hi)}`;const lv=pb.querySelector('.lv input[readonly]');if(lv){const [a,b]=lostRange(c);lv.value=rng(a,b)}pb.closest('details').querySelector('summary small').textContent=c.name||'not loaded'})}
+document.addEventListener('input',e=>{const el=e.target;
+  if(['client','clientPhone','date'].includes(el.id)){S[el.id]=el.value;return refresh()}
+  const pbr=el.closest('[data-pb]');if(pbr){const p=PB.find(x=>x.k===pbr.dataset.pb);p[el.dataset.pbi]=num(el.value);savePB();return}
+  const box=el.closest('[data-car]');if(!box)return;const c=S.cars[+box.dataset.car];
+  const row=el.closest('[data-item]');if(row){const it=c.items.find(x=>x.id===row.dataset.item);if(['title','note','a','b'].includes(el.dataset.i)){it[el.dataset.i]=el.dataset.i==='a'||el.dataset.i==='b'?num(el.value):el.value;return refresh()}}
+  const f=el.dataset.f;if(['name','price','km','listing','report'].includes(f)){c[f]=el.value;refresh()}});
+document.addEventListener('change',e=>{const el=e.target;
+  if(el.id==='priceMode'){S.priceMode=el.value;return refresh()}
+  const box=el.closest('[data-car]');if(!box)return;const i=+box.dataset.car,c=S.cars[i];
+  const row=el.closest('[data-item]');if(row){const it=c.items.find(x=>x.id===row.dataset.item);
+    if(el.dataset.i==='kind'){it.kind=el.value;if(it.kind!=='none'&&!num(it.a)&&!num(it.b)){const p=pb(it.cat);it.a=p.a;it.b=p.b}}
+    if(el.dataset.i==='cat'){it.cat=el.value;const p=pb(it.cat);it.a=p.a;it.b=p.b;if(!it.title)it.title=p.l}
+    save();drawEditor();return render()}
+  const f=el.dataset.f;
+  if(f==='verdict'){c.verdict=el.value;return refresh()}
+  if(f==='lostOn'){c.lost.on=el.checked;save();drawEditor();return render()}
+  if(f==='lostSev'){c.lost.sev=el.value;return refresh()}
+  if(f==='pickHist'&&el.value!==''){const h=histGet()[+el.value];if(h)loadInto(i,h.url,{client:h.client,phone:h.phone})}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[data-open]');if(!b)return;
+  if(b.dataset.open){const x=savedGet().find(s=>s.id===b.dataset.open);if(x){S=JSON.parse(JSON.stringify(x.state));save();drawEditor();render()}return}
+  const box=b.closest('[data-car]');const i=box?+box.dataset.car:-1;const c=S.cars[i];
+  if(b.dataset.a==='load'){const u=box.querySelector('[data-f="loadUrl"]').value.trim();if(u)loadInto(i,u)}
+  if(b.dataset.a==='add'){const p=pb('other');c.items.push({id:uid(),title:'',src:'',kind:'fix',cat:'other',a:0,b:0});save();drawEditor();render()}
+  if(b.dataset.a==='del'){const row=b.closest('[data-item]');c.items=c.items.filter(x=>x.id!==row.dataset.item);save();drawEditor();render()}});
+async function loadInto(i,url,extra){
+  const box=document.querySelector(`[data-car="${i}"]`),m=box.querySelector('[data-msg]');m.className='msg';m.textContent='Reading the report…';
+  try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error('The link answered '+r.status+'.');const html=await r.text();
+    if(!/vtitle|OnSite 310S/i.test(html))throw new Error("That page doesn't look like one of your reports.");
+    if(/locked|unlocks as soon as payment/i.test(html)&&!/class="fc /.test(html))throw new Error('That report is still locked until paid, so its findings are hidden. Unlock it first, or type the findings in.');
+    const car=await parseReport(html,url);const keep=S.cars[i];if(keep.listing)car.listing=keep.listing;S.cars[i]=car;
+    if(extra&&extra.client&&!S.client){S.client=extra.client;S.clientPhone=extra.phone||''}
+    save();drawEditor();render();
+    const m2=document.querySelector(`[data-car="${i}"] [data-msg]`);m2.textContent=`Loaded ${car.items.length} finding${car.items.length===1?'':'s'}. Check each estimate before you send.`}
+  catch(err){m.className='msg err';m.textContent=(err.message||String(err))+" You can still type this car in by hand."}}
+$('pbReset').onclick=()=>{localStorage.removeItem('onsite310s-pricebook');PB=loadPB();drawEditor()};
+$('newCmp').onclick=()=>{S=newState();save();drawEditor();render()};
+$('saveFile').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download=('OnSite-compare-'+S.cars.map(c=>c.name||'car').join('-vs-')).replace(/[^\w-]+/g,'-')+'.json';a.click()};
+$('openFileBtn').onclick=()=>$('openFile').click();
+$('openFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(o.cars){S=o;save();drawEditor();render()}}catch(err){}e.target.value=''};
+$('printBtn').onclick=()=>{document.body.classList.add('show-prev');setTimeout(()=>window.print(),50)};
+$('tabPrev').onclick=()=>{document.body.classList.toggle('show-prev');$('tabPrev').textContent=document.body.classList.contains('show-prev')?'Edit':'Customer view'};
+
+/* ---------- customer page ---------- */
+const VD={ok:['ok','✓','Recommended'],fix:['fix','!','Recommended if fixed'],no:['no','✕','Not recommended']};
+function render(){
+  const P=S.priceMode,showItems=P==='items',showTot=P!=='none';
+  const pk=pick();const cs=S.cars.map(calc);
+  const carCard=(c,i)=>{const t=cs[i],v=VD[c.verdict]||VD.fix;const fixes=c.items.filter(x=>x.kind!=='none').length;
+    return `<div class="car${pk&&!pk.close&&pk.w===i?' win':''}">${c.img?`<img src="${c.img}" alt="${esc(c.name)}">`:''}<div class="cb">
+      <div class="tag">Car ${i+1}${pk&&pk.w===i?' · our pick':''}</div>
+      <div class="nm">${c.listing?`<a href="${esc(c.listing)}" target="_blank" rel="noopener">${esc(c.name||'Car '+(i+1))}</a>`:esc(c.name||'Car '+(i+1))}</div>
+      <span class="vd ${v[0]}">${v[1]} ${v[2]}</span>
+      <div class="kv"><div><small>Asking price</small><b>${t.price?money(t.price):'—'}</b></div><div><small>Kilometres</small><b>${kmf(num(c.km))}</b></div></div>
+      ${showTot?`<div class="big"><small>Likely total cost</small><b>${rng(t.lo,t.hi)}</b><span>Asking price plus estimates for what the inspection found${c.lost.on?', including lost value':''}</span></div>`:`<div class="big"><small>Items to bring up</small><b>${fixes}</b><span>${c.lost.on?'Plus body repair not on the history report':'Found during the inspection'}</span></div>`}
+      ${c.report?`<a class="rep" href="${esc(c.report)}" target="_blank" rel="noopener">Open the full inspection report →</a>`:''}
+    </div></div>`};
+  const list=(c,i)=>{const t=cs[i];const rows=c.items.filter(x=>x.title).map(x=>{const fix=x.kind!=='none';const amt=fix&&showItems?rng(num(x.a),num(x.b)):'';
+      return `<li class="${fix?(x.kind==='money'?'lost':''):'none'}"><span class="h">${x.kind==='money'?'Money off':fix?'Ask to fix':'Know'}</span><span class="t"><b>${esc(x.title)}</b>${x.note?`<span>${esc(x.note)}</span>`:''}</span><span class="a">${amt}</span></li>`});
+    if(c.lost.on){const s=(SEV.find(x=>x[0]===c.lost.sev)||SEV[1])[1].replace(/\s*\(.*\)/,'');rows.push(`<li class="lost"><span class="h">Lost value</span><span class="t"><b>Body repair not on the history report</b><span>${esc(s)}. It can't be fixed or undone, so it lowers what the car is worth.</span></span><span class="a">${showItems?rng(t.lostA,t.lostB):''}</span></li>`)}
+    if(!rows.length)rows.push('<li class="empty">Nothing found that needs to be brought up.</li>');
+    return `<h2>${esc(c.name||'Car '+(i+1))}</h2><ul class="rl">${rows.join('')}</ul>`};
+  const sumTable=showTot?`<h2>Price after the estimates</h2><table class="sum"><thead><tr><th></th>${S.cars.map((c,i)=>`<th>${esc(c.name||'Car '+(i+1))}</th>`).join('')}</tr></thead><tbody>
+      <tr><td>Asking price</td>${cs.map(t=>`<td>${t.price?money(t.price):'—'}</td>`).join('')}</tr>
+      <tr><td>Repairs if you end up paying for them</td>${cs.map(t=>`<td>${rng(t.fixA,t.fixB)}</td>`).join('')}</tr>
+      ${S.cars.some(c=>c.lost.on)?`<tr><td>Lost value from unreported body repair</td>${cs.map((t,i)=>`<td>${S.cars[i].lost.on?rng(t.lostA,t.lostB):'—'}</td>`).join('')}</tr>`:''}
+      <tr class="tt"><td>Likely total</td>${cs.map(t=>`<td>${rng(t.lo,t.hi)}</td>`).join('')}</tr></tbody></table>
+      <p class="note">Prices before HST and licensing. The advertised price in Ontario must already include every other fee.</p>`:'';
+  $('out').innerHTML=`<div class="cmp" id="cmp">
+    <div class="top"><div><div class="brand">OnSite <span>310S</span> Inc.</div><div class="kind">Two-car comparison</div></div>
+      <div class="meta"><b>${esc(S.date)}</b><br>Nigel Devonish · Red Seal 310S Automotive Technician${S.client?`<br>Prepared for <b>${esc(S.client)}</b>`:''}</div></div>
+    <h1>${S.cars.map((c,i)=>esc(c.name||'Car '+(i+1))).join(' <span style="color:var(--r-muted)">vs</span> ')}</h1>
+    <p class="lede">Both cars were inspected by OnSite 310S. This page puts what each inspection found next to the asking price, so you can see which one is the better buy.</p>
+    ${pk?`<div class="pick${pk.close?' close':''}"><div class="pk">${pk.close?'On these numbers':'Better buy on these findings'}</div><div class="pv">${esc(pk.head)}</div><p>${esc(pk.why)}</p></div>`:''}
+    <div class="cars">${S.cars.map(carCard).join('')}</div>
+    ${sumTable}
+    <h2>How to read this</h2>
+    <div class="how"><div class="k1"><b>Ask to fix</b><p>Ask the dealer to take care of these before delivery, with itemized invoices. Dealers usually fix things in their own shop for less than you would pay.${showItems?' The amount is a typical independent-shop price if you end up paying for it yourself.':''}</p></div>
+      <div class="k2"><b>Money off and lost value</b><p>Things that can't be fixed or undone. Body repair that isn't on the history report is the big one: nobody knows what was damaged underneath or who repaired it, and it lowers what the car is worth when you sell it.</p></div>
+      <div class="k3"><b>Know</b><p>Worth knowing before you decide. No cost is attached.</p></div></div>
+    ${S.cars.map(list).join('')}
+    <div class="disc">
+      ${showTot?`<div><b>These are estimates, not quotes.</b> Repair amounts are typical independent-shop prices in the GTA for parts and labour, before HST, as of ${esc(S.date)}. A shop's quote after it looks at the car can be higher or lower. Lost value is estimated with the 17c method used by insurers (10% of the price, scaled by the size of the repair and the mileage), and the real effect on resale can be larger.</div>`:`<div><b>How the pick is made.</b> It weighs each asking price against typical independent-shop repair costs in the GTA for what each inspection found, and the lost value of any body repair that isn't on the history report. These are estimates, not quotes.</div>`}
+      <div><b>Not an appraisal or a price recommendation.</b> How each item is handled, and the final price, are between you and the dealer. This comparison reflects each car's condition on the day it was inspected. It is not a guarantee or a warranty, and a used car can develop problems at any time. Please read "What this report covers" in each full report.</div>
+      <div>We only recommend buying with a Safety Standards Certificate and an extended warranty.</div>
+    </div>
+    <div class="foot"><span>OnSite 310S Inc. · Mississauga, Ontario</span><span><a href="https://onsite310s.ca">onsite310s.ca</a> · WhatsApp (647) 500-3107</span></div>
+  </div>`;
+}
+
+/* ---------- send to customer (same place as reports) ---------- */
+function appFields(){try{const o=JSON.parse(localStorage.getItem('onsite310s-draft-v4')||'{}');return o.fields||{}}catch(e){return {}}}
+const ghToken=()=>{try{return localStorage.getItem('onsite310s-gh-token')||''}catch(e){return ''}};
+const srvPin=()=>{try{return localStorage.getItem('onsite310s-srv-pin')||''}catch(e){return ''}};
+const slugify=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+function b64(str){const bytes=new TextEncoder().encode(str);let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(bin)}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function pageHTML(stamp){render();const title='OnSite 310S comparison: '+S.cars.map(c=>c.name||'Car').join(' vs ');
+  return `<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="onsite-build" content="${stamp}"><title>${esc(title)}</title><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="Two-car comparison by OnSite 310S Inc."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"><style>${$('base-css').textContent}body{margin:0;background:var(--r-bg)}${$('report-css').textContent}.cmp{border-radius:0}</style></head><body>${$('out').innerHTML}</body></html>`}
+function pubShow(t,p,url){$('pubm').hidden=false;$('pubT').textContent=t;$('pubP').textContent=p||'';$('pubUrl').hidden=!url;$('pubUrl').value=url||'';$('pubBtns').hidden=!url;
+  if(url){const first=String(S.client||'').trim().split(/\s+/)[0];const msg=`${first?'Hi '+first+', h':'H'}ere is the side-by-side for the two cars we inspected:\n${url}\n\nIt opens on your phone. Any questions, just reply here.\n\nNigel, OnSite 310S`;
+    let d=String(S.clientPhone||'').replace(/\D/g,'');if(d.length===10)d='1'+d;$('pubWa').href='https://wa.me/'+(d.length>=11?d:'')+'?text='+encodeURIComponent(msg);$('pubOpen').href=url;$('pubCopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(url);$('pubCopy').textContent='Copied'}}}
+$('sendBtn').onclick=async()=>{
+  if(!S.cars.every(c=>c.name&&num(c.price))){pubShow('Add both cars first','Each car needs a name and an asking price.');return}
+  const f=appFields(),stamp=Date.now().toString(36);const html=pageHTML(stamp);
+  if(!S.pub.slug)S.pub.slug='compare-'+[slugify(S.cars[0].name),'vs',slugify(S.cars[1].name)].join('-').slice(0,90)+'-'+Math.random().toString(36).slice(2,8);
+  const srv=String(f.srvUrl||'').trim().replace(/\/+$/,'');
+  try{
+    if(srv){let pin=srvPin();if(!pin){pin=(prompt('Enter your report PIN')||'').trim();if(!pin)return;try{localStorage.setItem('onsite310s-srv-pin',pin)}catch(e){}}
+      pubShow('Uploading…','Sending the comparison.');
+      const r=await fetch(srv+'/api/report/'+S.pub.slug,{method:'PUT',headers:{'Content-Type':'text/html; charset=utf-8','X-PIN':pin,'X-Veh':encodeURIComponent(S.cars.map(c=>c.name).join(' vs ')),'X-Client':encodeURIComponent(S.client||''),'X-Date':encodeURIComponent(S.date||''),'X-Lock':'0'},body:html});
+      const d=await r.json().catch(()=>({}));if(r.status===401){localStorage.removeItem('onsite310s-srv-pin');throw new Error('Wrong PIN. Tap Send again.')}if(!r.ok||!d.url)throw new Error(d.error||('Server error '+r.status));
+      S.pub.url=d.url;save();pubShow('Live ✓ Ready to send','Send it on WhatsApp, or copy the link.',d.url);return}
+    const user=String(f.ghUser||'').trim(),repo=String(f.ghRepo||'reports').trim()||'reports',tok=ghToken();
+    if(!user||!tok){pubShow('Open this from your reports app','Sending uses the same settings as your reports. Open the comparison from the reports app on your phone, or tap PDF to save it as a file.');return}
+    const api=`https://api.github.com/repos/${encodeURIComponent(user)}/${encodeURIComponent(repo)}/contents/${S.pub.slug}/index.html`;const hd={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+    pubShow('Uploading…','Sending the comparison.');
+    const g=await fetch(api+'?ref=main&cb='+Date.now(),{headers:hd,cache:'no-store'});const sha=g.ok?(await g.json()).sha:undefined;
+    const put=await fetch(api,{method:'PUT',headers:{...hd,'Content-Type':'application/json'},body:JSON.stringify({message:'Comparison: '+S.cars.map(c=>c.name).join(' vs '),content:b64(html),...(sha?{sha}:{})})});
+    if(!put.ok){const e=await put.json().catch(()=>({}));throw new Error('Upload failed: '+(e.message||put.status))}
+    const dom=String(f.ghDomain||'').trim().replace(/^https?:\/\//,'').replace(/\/$/,'');const base=dom?'https://'+dom:`https://${user}.github.io/${repo}`;const url=`${base}/${S.pub.slug}/`;S.pub.url=url;save();
+    const t0=Date.now();while(Date.now()-t0<180000){pubShow('Going live…',`Uploaded ✓. Waiting for GitHub (${Math.round((Date.now()-t0)/1000)}s).`);try{const r=await fetch(url+'?cb='+Date.now(),{cache:'no-store'});if(r.ok&&(await r.text()).includes(stamp))break}catch(e){}await sleep(5000)}
+    pubShow('Live ✓ Ready to send','Send it on WhatsApp, or copy the link.',url);
+  }catch(e){pubShow('Could not send yet',(e.message||String(e))+' Your comparison is still saved here. You can tap PDF instead.')}
+};
+
+/* ---------- start ---------- */
+(async()=>{
+  const demo=window.ONSITE_DEMO;if(demo&&!S.cars.some(c=>c.name)){S={...newState(),...demo};}
+  const q=new URLSearchParams(location.search);const a=q.get('a'),b=q.get('b');
+  drawEditor();render();
+  if(a)await loadInto(0,a);if(b)await loadInto(1,b);
+})();
+</script>
+</body>
+</html>
