@@ -103,19 +103,6 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .vtitle{font:800 32pt/1 var(--display);text-transform:uppercase;margin:6px 0 6px}
 .vline{display:flex;gap:18px;flex-wrap:wrap;font:500 9pt/1.4 var(--mono);color:var(--r-muted)}
 .vline b{color:var(--r-ink);font-weight:500}
-.mline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:12px 0 0;padding:10px 14px;background:var(--r-panel);border:1px solid var(--r-line);border-left:4px solid var(--r-muted);border-radius:4px;font:500 9pt/1.4 var(--mono);color:var(--r-muted)}
-.mline .mk{text-transform:uppercase;letter-spacing:.06em;font-size:7.5pt;width:100%}
-.mline b{color:var(--r-ink);font-weight:500}
-.mline .mr{font:700 15pt/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
-.mline a{color:var(--r-accent);text-decoration:none;margin-left:auto}
-.mline.great,.mline.good{border-left-color:var(--good)}.mline.great .mr,.mline.good .mr{color:var(--good)}
-.mline.fair{border-left-color:var(--monitor)}.mline.fair .mr{color:var(--monitor)}
-.mline.high{border-left-color:var(--soon)}.mline.high .mr{color:var(--soon)}
-.mline.over{border-left-color:var(--flag)}.mline.over .mr{color:var(--flag)}
-.mnote{margin:4px 0 0;font-size:8pt;color:var(--r-muted)}
-.cgbox{display:grid;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--e-line)}
-.cgbox .cgt{font-size:12px}
-.cgbox .hint{margin:0}
 .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:18px}
 .hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block}
 .noimg{aspect-ratio:4/3;border:1px dashed var(--r-line);border-radius:4px;display:grid;place-items:center;color:var(--r-muted);font:500 8pt var(--mono)}
@@ -477,20 +464,13 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <button id="openJobBtn" type="button">Open job</button>
     <input type="file" id="openJob" accept=".json,application/json" hidden>
     <button id="newJob" type="button">New</button>
-    <button id="freshBtn" type="button" title="Loads the newest app and clears the current job. Keeps your settings, PIN and sent reports.">Fresh start</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v43</span>
+    <button id="freshBtn" type="button" title="Loads the newest app and clears the current job. Keeps your settings, PIN and sent reports.">Fresh start</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v44</span>
   </div>
   <div class="panels">
 
     <details class="p" open><summary>1 · Customer &amp; price</summary><div class="pb">
       <div class="g2"><input id="client" placeholder="Customer name" aria-label="Customer name" autocomplete="off"><input id="clientPhone" type="tel" inputmode="tel" placeholder="Customer WhatsApp number" aria-label="Customer WhatsApp number" autocomplete="off"></div>
       <div class="g2"><input id="asking" class="big" inputmode="numeric" placeholder="$ Asking price" aria-label="Asking price"><select id="seller" class="big" aria-label="Seller"><option value="dealer">Dealer sale</option><option value="private">Private sale</option></select></div>
-      <div class="cgbox"><b class="cgt">CarGurus.ca price (optional)</b>
-        <input id="cgUrl" type="url" inputmode="url" placeholder="CarGurus.ca listing link" aria-label="CarGurus.ca listing link" autocomplete="off">
-        <select id="cgRating" aria-label="CarGurus deal rating"><option value="">No CarGurus line on the report</option><option>Great Deal</option><option>Good Deal</option><option>Fair Deal</option><option>High Price</option><option>Overpriced</option><option>No Price Analysis</option></select>
-        <div class="g2"><input id="cgDiff" inputmode="numeric" placeholder="$ amount CarGurus shows" aria-label="Amount below or above market"><select id="cgDir" aria-label="Below or above market"><option value="below">below market</option><option value="above">above market</option></select></div>
-        <input id="cgDate" type="date" aria-label="Date you read CarGurus">
-        <p class="hint" id="cgHint">Under the price, the listing shows the rating and "$X below" or "$X above". Copy those two here. Or send Claude the link and it reads them for you.</p>
-      </div>
     </div></details>
 
     <details class="p" open><summary>2 · PDFs <small id="docCount"></small></summary><div class="pb">
@@ -1178,7 +1158,7 @@ if(typeof module!=='undefined')module.exports={scanInfo,MILS,statusFromByte,ocrC
 </script>
 <script>
 const MTO=[['pt','Powertrain',1,'code'],['susp','Suspension',2,'repair'],['brk','Brakes',3,'brakes'],['str','Steering',4,'repair'],['inst','Instruments & auxiliary',5,'code'],['lamp','Lamps',6,'charging'],['elec','Electrical',7,'battery'],['body','Body, glass & restraints',8,'body'],['tire','Tires & wheels',9,'tires']];
-const FIELDS=['clientPhone','nextCode','nextOff','reviewUrl','asking','seller','dFL','dFR','dRL','dRR','summary','year','make','model','vin','km','kmNow','tFL','tFR','tRL','tRR','cfTitle','bV','bCCA','bRated','bSOH','bChg','bRes','date','client','tRepaint','tFiller','failSoh','verdict','inspector','licence','bizPhone','bizWeb','ghUser','ghRepo','ghDomain','srvUrl','nCarfax','nPaint','nScan','nBatt','nOverall','cgUrl','cgRating','cgDiff','cgDir','cgDate'];
+const FIELDS=['clientPhone','nextCode','nextOff','reviewUrl','asking','seller','dFL','dFR','dRL','dRR','summary','year','make','model','vin','km','kmNow','tFL','tFR','tRL','tRR','cfTitle','bV','bCCA','bRated','bSOH','bChg','bRes','date','client','tRepaint','tFiller','failSoh','verdict','inspector','licence','bizPhone','bizWeb','ghUser','ghRepo','ghDomain','srvUrl','nCarfax','nPaint','nScan','nBatt','nOverall'];
 const KEEP=['nextCode','nextOff','reviewUrl','inspector','licence','bizPhone','bizWeb','tRepaint','tFiller','failSoh','ghUser','ghRepo','ghDomain','srvUrl'];
 let pub={};
 const DOCS={carfax:'Carfax vehicle history report',paint:'Paint thickness and tire report',scan:'System scan',battery:'Battery and charging test'};
@@ -1458,19 +1438,6 @@ function dealRating(price,market){
   const r=d<=-0.10?['Great deal','great']:d<=-0.05?['Good deal','good']:d<0.05?['Fair deal','fair']:d<0.10?['High price','high']:['Overpriced','over'];
   return {label:r[0],cls:r[1],pct:d,diff:price-market};
 }
-/* CarGurus.ca price line: the rating and $ below/above are copied from the listing, market value is worked out from them */
-function cgInfo(ask){
-  const rating=v('cgRating');if(!rating)return null;
-  const diff=num(v('cgDiff')),dir=v('cgDir')==='above'?'above':'below';
-  const market=ask&&diff!=null?(dir==='below'?ask+diff:ask-diff):null;
-  const cls={'Great Deal':'great','Good Deal':'good','Fair Deal':'fair','High Price':'high','Overpriced':'over'}[rating]||'none';
-  const d=v('cgDate');const when=/^\d{4}-\d{2}-\d{2}$/.test(d)?new Date(d+'T12:00:00Z').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}):'';
-  let url=String(v('cgUrl')||'').trim();try{const u=new URL(url);url=(u.protocol==='https:'&&/(^|\.)cargurus\.(ca|com)$/i.test(u.hostname))?u.origin+u.pathname:''}catch(e){url=''}
-  return {rating,cls,diff,dir,market,when,url};
-}
-function cgLineHTML(ask){const c=cgInfo(ask);if(!c)return '';
-  return `<div class="mline ${c.cls}" id="s-market"><span class="mk">Market price · CarGurus.ca</span><b class="mr">${esc(c.rating)}</b>${ask?`<span>Asking <b>${money(ask)}</b></span>`:''}${c.market?`<span>Market value <b>${money(c.market)}</b></span>`:''}${c.diff!=null&&c.cls!=='none'?`<span><b>${money(c.diff)} ${c.dir}</b> market</span>`:''}${c.when?`<span>Checked ${esc(c.when)}</span>`:''}${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">View listing</a>`:''}</div>
-  <p class="mnote">CarGurus compares the asking price with similar cars for sale. It does not count the findings in this report, and it changes as the market moves.</p>`}
 
 /* ---------- report ---------- */
 let tmr;function schedule(redraw){clearTimeout(tmr);tmr=setTimeout(()=>{if(redraw)drawDocs();render()},250)}
@@ -1506,7 +1473,6 @@ function render(){
   const lowCodes=codes.filter(c=>c.code&&!c.include);
   $('negPreview').innerHTML=(neg.checks.length?`<p class="res warn"><b>Claude wants you to confirm:</b><br>${neg.checks.map(c=>'• '+esc(c)).join('<br>')}<br><small>These don't go in the report. Fix the summary, then delete the CHECK lines.</small></p>`:'')+((neg.walk.length||neg.fix.length||neg.aware.length||neg.good.length)?`<p class="hint" style="margin-top:4px"><b>Major findings:</b> ${neg.walk.map(i=>esc(i.title)).join(' · ')||'none'}<br><b>Bring up:</b> ${neg.fix.map(i=>esc(i.title)).join(' · ')||'none'}<br><b>Know before you buy:</b> ${neg.aware.map(i=>esc(i.title)).join(' · ')||'none'}<br><b>The good:</b> ${neg.good.map(g=>esc(g.title||g.text)).join(' · ')||'none'}</p>`:'');
   $('vehline').innerHTML=veh||v('vin')?`<p class="vehline">${esc(veh||'Vehicle')}<small>${v('vin')?'VIN '+esc(v('vin').toUpperCase()):''}${km?' · '+km.toLocaleString()+' km':''}</small></p>`:'<p class="hint">The year, make, model, VIN and km fill in from the Carfax.</p>';
-  {const c=cgInfo(ask);$('cgHint').innerHTML=!c?'Under the price, the listing shows the rating and "$X below" or "$X above". Copy those two here. Or send Claude the link and it reads them for you.':c.cls==='none'?'The report shows the rating only.':!ask?'<span style="color:#c0392b">Add the asking price above to show the market value.</span>':c.diff==null?'Add the $ amount CarGurus shows under the rating.':`Market value ${money(c.market)} (asking ${money(ask)} ${c.dir==='below'?'+':'−'} ${money(c.diff)}).${c.when?'':' <span style="color:#c0392b">Add the date you checked it.</span>'}`}
   if(noCF&&!v('vin'))$('vehline').innerHTML+='<p class="res warn">No Carfax loaded. Add the VIN and km under "Check what the PDFs gave me".</p>';
 
   const tile=(lab,val,c,sub)=>`<div class="${c}"><span class="k">${lab}</span><span class="qv">${val}</span>${sub?`<small>${sub}</small>`:''}</div>`;
@@ -1515,7 +1481,6 @@ function render(){
   let h=`<section class="rp">${head}
   <div class="vtitle">${esc(veh||'Vehicle')}</div>
   <div class="vline">${v('vin')?`<span>VIN <b>${esc(v('vin').toUpperCase())}</b></span>`:''}${kmNow?`<span>Odometer at inspection <b>${kmNow.toLocaleString('en-CA')} km</b></span>`:''}${km?`<span>${kmNow?'Last on Carfax':'Last reported odometer'} <b>${km.toLocaleString('en-CA')} km</b>${odoLast&&odoLast.km===km?' ('+(kmNow?'':'Carfax, ')+esc(odoLast.date)+')':''}</span>`:''}</div>
-  ${cgLineHTML(ask)}
   ${photos.exF?`<img class="heroimg" src="${photos.exF}" alt="Front of the vehicle">`:''}
   <div class="verdict ${rec.k}" id="s-verdict"><span class="vk">Our recommendation</span><div class="vl"><i aria-hidden="true">${rec.icon}</i>${rec.label}</div><p>${esc(rec.text)}</p>${rec.reasons.length?`<ul>${rec.reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}${sumParts().rec?`<div class="vnote"><b>Inspector's recommendation:</b> ${esc(sumParts().rec.replace(/^(not recommended|recommended if fixed|recommended)\s*[.:,–-]\s*/i,''))}</div>`:''}<p class="vdisc">This recommendation is our professional opinion of the car's condition on ${esc(date||'the inspection date')}. It is not a guarantee or a warranty. A used car can develop problems at any time. Please read <b>"What this report covers"</b> near the end.</p></div>
   <div class="sec"><h2 class="rs">At a glance</h2><div class="dash">
@@ -2081,7 +2046,6 @@ $('webBtn').onclick=async()=>{const {html,title}=await buildWebHTML();
 };
 $('printBtn').onclick=()=>{const standalone=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(standalone&&pub.url){window.open(pdfHref(pub.url),'_blank');return}const veh=[v('year'),v('make'),v('model')].filter(Boolean).join(' ');const old=document.title;document.title=('OnSite 310S Inc. Inspection - '+veh+(v('client')?' - '+v('client'):'')).trim();window.print();setTimeout(()=>document.title=old,500)};
 document.querySelectorAll('.editor input:not([type=file]),.editor select,.editor textarea').forEach(el=>{if(!el.closest('.rt,.extras'))el.addEventListener('input',()=>schedule(el.id==='tRepaint'||el.id==='tFiller'))});
-$('cgRating').addEventListener('change',()=>{if(v('cgRating')&&!v('cgDate')){const d=new Date();$('cgDate').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');schedule()}});
 
 buildSlots();paintSlots();
 let restored=false;try{const d=localStorage.getItem('onsite310s-draft-v4');if(d){load(JSON.parse(d));restored=true}}catch(e){}
