@@ -477,13 +477,12 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <button id="openJobBtn" type="button">Open job</button>
     <input type="file" id="openJob" accept=".json,application/json" hidden>
     <button id="newJob" type="button">New</button>
-    <button id="freshBtn" type="button" title="Loads the newest app and clears the current job. Keeps your settings, PIN and sent reports.">Fresh start</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v42</span>
+    <button id="freshBtn" type="button" title="Loads the newest app and clears the current job. Keeps your settings, PIN and sent reports.">Fresh start</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v43</span>
   </div>
   <div class="panels">
 
     <details class="p" open><summary>1 · Customer &amp; price</summary><div class="pb">
       <div class="g2"><input id="client" placeholder="Customer name" aria-label="Customer name" autocomplete="off"><input id="clientPhone" type="tel" inputmode="tel" placeholder="Customer WhatsApp number" aria-label="Customer WhatsApp number" autocomplete="off"></div>
-      <select id="payState" aria-label="Payment"><option value="due">Not paid yet: lock the report until they pay</option><option value="paid">Already paid: report opens right away</option></select>
       <div class="g2"><input id="asking" class="big" inputmode="numeric" placeholder="$ Asking price" aria-label="Asking price"><select id="seller" class="big" aria-label="Seller"><option value="dealer">Dealer sale</option><option value="private">Private sale</option></select></div>
       <div class="cgbox"><b class="cgt">CarGurus.ca price (optional)</b>
         <input id="cgUrl" type="url" inputmode="url" placeholder="CarGurus.ca listing link" aria-label="CarGurus.ca listing link" autocomplete="off">
@@ -608,9 +607,6 @@ RECOMMENDATION: Recommended if fixed. ..."></textarea>
       <label>Google review link<input id="reviewUrl" value="https://g.page/r/CfTTNYLTnHRIEAE/review" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://g.page/r/…/review"></label>
       <p class="hint">Every report shows the code as a thank-you, whether or not the customer leaves a review. Google doesn't allow rewards for reviews, so the two are kept separate. Leave the code blank to hide it.</p>
       <div class="g2"><label>WhatsApp / phone<input id="bizPhone" value="(647) 500-3107"></label><label>Website<input id="bizWeb" value="onsite310s.ca"></label></div>
-      <span class="grp">Payment (added to the WhatsApp message when not paid yet)</span>
-      <div class="g2"><label>e-Transfer email<input id="payEmail" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@example.com" value="onsite310s@gmail.com"></label><label>Card payment link<input id="payUrl" value="https://book.stripe.com/aFa4gB9Ug0y02Us1Y69oc02" autocapitalize="none" autocorrect="off" spellcheck="false"></label></div>
-      <div class="g2"><label>Price (shown in the message)<input id="payAmt" value="$150 + HST ($169.50)"></label><label>Sample report link<input id="sampleUrl" value="https://onsite310s.ca/#report" autocapitalize="none" autocorrect="off" spellcheck="false"></label></div>
     </div></details>
   </div>
 </aside>
@@ -1182,8 +1178,8 @@ if(typeof module!=='undefined')module.exports={scanInfo,MILS,statusFromByte,ocrC
 </script>
 <script>
 const MTO=[['pt','Powertrain',1,'code'],['susp','Suspension',2,'repair'],['brk','Brakes',3,'brakes'],['str','Steering',4,'repair'],['inst','Instruments & auxiliary',5,'code'],['lamp','Lamps',6,'charging'],['elec','Electrical',7,'battery'],['body','Body, glass & restraints',8,'body'],['tire','Tires & wheels',9,'tires']];
-const FIELDS=['clientPhone','nextCode','nextOff','reviewUrl','asking','seller','dFL','dFR','dRL','dRR','summary','year','make','model','vin','km','kmNow','tFL','tFR','tRL','tRR','cfTitle','bV','bCCA','bRated','bSOH','bChg','bRes','date','client','tRepaint','tFiller','failSoh','verdict','inspector','licence','bizPhone','bizWeb','ghUser','ghRepo','ghDomain','srvUrl','nCarfax','nPaint','nScan','nBatt','nOverall','payState','payEmail','payUrl','payAmt','sampleUrl','cgUrl','cgRating','cgDiff','cgDir','cgDate'];
-const KEEP=['nextCode','nextOff','reviewUrl','inspector','licence','bizPhone','bizWeb','tRepaint','tFiller','failSoh','ghUser','ghRepo','ghDomain','srvUrl','payEmail','payUrl','payAmt','sampleUrl'];
+const FIELDS=['clientPhone','nextCode','nextOff','reviewUrl','asking','seller','dFL','dFR','dRL','dRR','summary','year','make','model','vin','km','kmNow','tFL','tFR','tRL','tRR','cfTitle','bV','bCCA','bRated','bSOH','bChg','bRes','date','client','tRepaint','tFiller','failSoh','verdict','inspector','licence','bizPhone','bizWeb','ghUser','ghRepo','ghDomain','srvUrl','nCarfax','nPaint','nScan','nBatt','nOverall','cgUrl','cgRating','cgDiff','cgDir','cgDate'];
+const KEEP=['nextCode','nextOff','reviewUrl','inspector','licence','bizPhone','bizWeb','tRepaint','tFiller','failSoh','ghUser','ghRepo','ghDomain','srvUrl'];
 let pub={};
 const DOCS={carfax:'Carfax vehicle history report',paint:'Paint thickness and tire report',scan:'System scan',battery:'Battery and charging test'};
 let rawDocs={},photos={},under=[],extras=[],docs={},msgs={},paint=[],codes=[],accidents=[],services=[],costs={},cf={odo:[],provinces:[],lastOdo:null,stolen:''},batx={},scx={};
@@ -1884,8 +1880,9 @@ function baseUrl(){const user=v('ghUser').trim(),repo=(v('ghRepo').trim()||'repo
 const vehName=()=>[v('year'),v('make'),v('model')].filter(Boolean).join(' ');
 function waNum(p){let d=String(p||'').replace(/\D/g,'');if(d.length===10)d='1'+d;return d.length>=11?d:''}
 function sendText(url,veh,client){const first=String(client||'').trim().split(/\s+/)[0];return `${first?'Hi '+first+', h':'H'}ere is your pre-purchase inspection report${veh?' for the '+veh:''}:\n${url}${lockText()}\n\nIt opens on your phone. To keep a copy, tap "Download PDF" at the bottom of the report.${v('nextCode').trim()?` As a thank-you, there's ${v('nextOff').trim()||'a discount'} your next inspection inside (code ${v('nextCode').trim().toUpperCase()}).`:''} Any questions, just reply here.${payText()}\n\nNigel, OnSite 310S`}
-function lockText(){if(v('payState')==='paid'||!srvBase())return '';const e=v('payEmail').trim(),amt=v('payAmt').trim();return `\n\n🔒 It unlocks as soon as payment is in${amt?'. Total: '+amt:''}. Pay by card right on the page${e?`, or e-Transfer to ${e}`:''}, and the full report opens on this same link.`}
-function payText(){if(v('payState')==='paid')return '';if(srvBase())return '';const e=v('payEmail').trim(),u=v('payUrl').trim();if(!e&&!u)return '';return '\n\nPayment:'+(e?`\n- e-Transfer to ${e}${u?' (preferred)':''}`:'')+(u?`\n- Or pay by card here: ${u}`:'')+'\nThank you!'}
+/* all inspections are prepaid (Dec 14, 2026): reports never lock and the message never asks for payment */
+function lockText(){return ''}
+function payText(){return ''}
 function waHref(url,veh,client,phone){const n=waNum(phone);return 'https://wa.me/'+(n||'')+'?text='+encodeURIComponent(sendText(url,veh,client))}
 const pdfHref=url=>url.replace(/\/?$/,'/')+'?print=1';
 /* history of sent reports, kept on this device */
@@ -1916,7 +1913,7 @@ async function publishSrv(){
     if(!pub.slug||!/^[a-z0-9][a-z0-9-]{0,119}$/.test(pub.slug))pub.slug=[slugify(veh||'report'),Math.random().toString(36).slice(2,8)].filter(Boolean).join('-');
     const wasUpdate=!!(pub.url&&pub.url.indexOf(base)===0);
     pubShow('Uploading…',`Sending the report (${(html.length/1e6).toFixed(1)} MB). Keep the app open.`);pubBar(.45);
-    const r=await srvFetch(base+'/api/report/'+pub.slug,{method:'PUT',headers:{'Content-Type':'text/html; charset=utf-8','X-PIN':pin,'X-Veh':encodeURIComponent(veh||''),'X-Client':encodeURIComponent(v('client')||''),'X-Date':encodeURIComponent(v('date')||''),'X-Lock':v('payState')==='due'?'1':'0'},body:html});
+    const r=await srvFetch(base+'/api/report/'+pub.slug,{method:'PUT',headers:{'Content-Type':'text/html; charset=utf-8','X-PIN':pin,'X-Veh':encodeURIComponent(veh||''),'X-Client':encodeURIComponent(v('client')||''),'X-Date':encodeURIComponent(v('date')||''),'X-Lock':'0'},body:html});
     const d=await r.json().catch(()=>({}));
     if(r.status===401){srvPinSet('');throw new Error('Wrong PIN. Tap Send report and enter it again.')}
     if(!r.ok||!d.url)throw new Error((d.error||('Server error '+r.status+'.'))+' Tap Send report to try again.');
@@ -2088,9 +2085,6 @@ $('cgRating').addEventListener('change',()=>{if(v('cgRating')&&!v('cgDate')){con
 
 buildSlots();paintSlots();
 let restored=false;try{const d=localStorage.getItem('onsite310s-draft-v4');if(d){load(JSON.parse(d));restored=true}}catch(e){}
-if(!v('payEmail').trim())$('payEmail').value='onsite310s@gmail.com';
-if(v('payUrl').trim()==='https://book.stripe.com/00waEZ5E0dkM7aIfOW9oc00')$('payUrl').value='https://book.stripe.com/aFa4gB9Ug0y02Us1Y69oc02';
-if(v('payAmt').trim()==='$150 + HST')$('payAmt').value='$150 + HST ($169.50)';
 if(!restored){$('date').value=new Date().toLocaleDateString('en-CA');drawDocs()}
 if(!v('date'))$('date').value=new Date().toLocaleDateString('en-CA');
 render();
