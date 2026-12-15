@@ -35,6 +35,7 @@ body{font:400 14px/1.5 var(--body);background:var(--e-bg);color:var(--e-ink)}
 .bar button{font:600 13px/1 var(--body);padding:9px 12px;border-radius:4px;border:1px solid #4a555c;background:transparent;color:#fff;cursor:pointer}
 .bar button.go{background:var(--e-accent);border-color:var(--e-accent);color:#1b1400}
 .panels{padding:14px;display:grid;gap:12px}
+#flowNav{position:sticky;top:var(--barH,52px);z-index:4;display:flex;gap:6px;overflow-x:auto;padding:8px 14px;background:#eef2f3;border-bottom:1px solid #d6dde0;scrollbar-width:none}#flowNav::-webkit-scrollbar{display:none}#flowNav a{flex:none;display:flex;align-items:center;gap:6px;font:600 13px/1 var(--body);color:#33424a;text-decoration:none;padding:8px 11px;border-radius:999px;background:#fff;border:1px solid #d0d8dc;cursor:pointer}#flowNav a i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#dfe5e8;color:#33424a}#flowNav a.ok i{background:#2f9e63;color:#fff}#flowNav a.part i{background:#f0b232;color:#111}#flowNav a.send{background:#1d2a31;color:#fff;border-color:#1d2a31}#flowNav a.send.ok{background:#2f9e63;border-color:#2f9e63}
 details.p{background:var(--e-card);border:1px solid var(--e-line);border-radius:6px}
 details.p>summary{cursor:pointer;padding:12px 14px;font:700 17px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;display:flex;gap:10px;list-style:none;align-items:center}
 details.p>summary::after{content:"+";font-family:var(--mono);color:var(--e-muted);margin-left:8px}
@@ -220,7 +221,7 @@ ol.next li::before{content:counter(n);font:800 15pt/1 var(--display);color:var(-
 details.chk>summary{cursor:pointer;font:600 12.5px/1.2 var(--body);color:var(--e-muted);padding:4px 0}
 details.chk[open]>summary{margin-bottom:6px}
 .dots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.dots[hidden]{display:none}.bk{display:flex;gap:10px;align-items:center;margin-bottom:8px}.bk button{flex:none;padding:10px 14px;border-radius:10px;font-weight:600}#bkTxt[hidden]{display:none}.dsame{display:flex!important;align-items:center;gap:8px;margin:8px 0;font-size:14px;flex-direction:row!important}.dsame input{width:22px;height:22px;margin:0;flex:none}
+.dots[hidden]{display:none}.bk{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}.bk .hint{flex:1 1 100%;margin:0}#bkList[hidden]{display:none}#bkList{display:grid;gap:6px;margin-bottom:10px}#bkList button{display:grid;gap:2px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #c9d2d6;background:#fff;font:inherit;cursor:pointer}#bkList button b{font-size:15px}#bkList button small{color:#5d6b72}#bkList button.done{opacity:.55}#bkList .bkx{font-size:13px;color:#5d6b72}.bk button{flex:none;padding:10px 14px;border-radius:10px;font-weight:600}#bkTxt[hidden]{display:none}.dsame{display:flex!important;align-items:center;gap:8px;margin:8px 0;font-size:14px;flex-direction:row!important}.dsame input{width:22px;height:22px;margin:0;flex:none}
 .dots label small{font:500 11px/1 var(--mono);color:var(--e-muted)}
 .big{font:600 18px/1.3 var(--body)!important;padding:10px 12px!important}
 .flow{display:grid;gap:8px}
@@ -515,16 +516,18 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <button id="newJob" type="button">New</button>
     <button id="freshBtn" type="button" title="Loads the newest app and clears the current job. Keeps your settings, PIN and sent reports.">Fresh start</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v46</span>
   </div>
+  <nav id="flowNav" aria-label="Steps"></nav>
   <div class="panels">
 
-    <details class="p" open><summary>1 · Customer &amp; price</summary><div class="pb">
-      <div class="bk"><button type="button" id="bkBtn">Paste booking</button><span class="hint" id="bkMsg">Copy the booking alert from Telegram or email, then tap here. It fills in the customer, phone, car and price.</span></div>
+    <details class="p" id="st1" open><summary>1 · Booking &amp; customer</summary><div class="pb">
+      <div class="bk"><button type="button" id="bkNew">New bookings</button><button type="button" id="bkBtn">Paste booking</button><span class="hint" id="bkMsg">New bookings lists customers who booked on the website. Tap one to start the job. Or copy the Telegram alert and tap Paste booking.</span></div>
       <textarea id="bkTxt" rows="4" hidden placeholder="Paste the booking alert here"></textarea>
+      <div id="bkList" hidden></div>
       <div class="g2"><input id="client" placeholder="Customer name" aria-label="Customer name" autocomplete="off"><input id="clientPhone" type="tel" inputmode="tel" placeholder="Customer WhatsApp number" aria-label="Customer WhatsApp number" autocomplete="off"></div>
       <div class="g2"><input id="asking" class="big" inputmode="numeric" placeholder="$ Asking price" aria-label="Asking price"><select id="seller" class="big" aria-label="Seller"><option value="dealer">Dealer sale</option><option value="private">Private sale</option></select></div>
     </div></details>
 
-    <details class="p" open><summary>2 · PDFs <small id="docCount"></small></summary><div class="pb">
+    <details class="p" id="st2" open><summary>2 · PDFs <small id="docCount"></small></summary><div class="pb">
       <div class="doc">
         <div class="drop" data-doc="carfax"><b>Carfax</b><span class="st">Vehicle history PDF</span><input type="file" accept="application/pdf,image/*" hidden></div>
         <p class="res" id="carfaxMsg"></p>
@@ -548,7 +551,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
       <div id="vehline"></div>
     </div></details>
 
-    <details class="p" open><summary>3 · Tire DOT dates</summary><div class="pb">
+    <details class="p" id="st3" open><summary>3 · Tire DOT</summary><div class="pb">
       <p class="hint">Type the last 4 digits (week + year, e.g. 1721) or the whole DOT code. Tread is filled in from the paint PDF. Age limits: 6 yrs check closely · 8 yrs replace soon · 10 yrs replace.</p>
       <p class="warn" id="dotWarn" style="margin:0"></p>
       <label>Tire DOT<input id="dAll" maxlength="24" autocapitalize="characters" placeholder="e.g. 1721"></label>
@@ -562,7 +565,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
       </div>
     </div></details>
 
-    <details class="p" open><summary>4 · Inspector's summary</summary><div class="pb">
+    <details class="p" id="st4" open><summary>4 · Notes &amp; summary</summary><div class="pb">
       <textarea id="nOverall" class="dnote" rows="3" placeholder="Overall and negotiation points: what should be fixed, what is money off, test drive, anything else. Tap the mic and talk."></textarea>
       <div class="ai"><button type="button" id="aiBtn">Write summary with Claude</button><span id="aiMsg">Claude reads your PDFs and your notes, follows your rules, and fills in the box below. Takes about 1 to 2 minutes.</span></div>
       <textarea id="summary" style="min-height:260px" placeholder="Claude's summary appears here. You can edit it before sending. Layout:
@@ -586,7 +589,7 @@ RECOMMENDATION: Recommended if fixed. ..."></textarea>
       <p class="hint" id="verdictWhy"></p>
     </div></details>
 
-    <details class="p" open><summary>5 · Photos <small id="phCount"></small></summary><div class="pb">
+    <details class="p" id="st5" open><summary>5 · Photos <small id="phCount"></small></summary><div class="pb">
       <div class="drop" id="bulk"><b>Add all photos</b><span class="st">Pick them in this order: front, rear, left, right, 4 underbody, engine bay, VIN, odometer, 2 front seats, 2 rear seats, trunk. Anything after goes to additional.</span><input type="file" accept="image/*" multiple hidden></div>
       <div class="slots" id="slots"></div>
       <span class="grp">Underbody</span>
@@ -1289,7 +1292,7 @@ function ingest(kind,res,name){
 function dragify(el,cb){el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('drag')});el.addEventListener('dragleave',()=>el.classList.remove('drag'));el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('drag');if(e.dataTransfer.files.length)cb([...e.dataTransfer.files])})}
 document.querySelectorAll('.drop[data-doc]').forEach(z=>{const inp=z.querySelector('input'),st=z.querySelector('.st'),kind=z.dataset.doc;z._orig=st.textContent;
   const handle=async f=>{if(!f)return;rawDocs[kind]=f;try{ingest(kind,await readDoc(f,t=>st.textContent=t),f.name)}catch(e){st.textContent=e.message||'Could not read this file';console.error(e)}};
-  z.addEventListener('click',e=>{if(!e.target.closest('button'))inp.click()});inp.addEventListener('change',()=>{handle(inp.files[0]);inp.value=''});dragify(z,fs=>handle(fs[0]))});
+  z._handle=handle;z.addEventListener('click',e=>{if(!e.target.closest('button'))inp.click()});inp.addEventListener('change',()=>{handle(inp.files[0]);inp.value=''});dragify(z,fs=>handle(fs[0]))});
 
 /* ---------- check tables ---------- */
 function table(el,arr,cols,onEdit){
@@ -1649,13 +1652,14 @@ function parseBooking(t){const o={};const lines=String(t||'').split(/\r?\n/).map
   for(const l of lines){const m=l.match(/^([^:]{2,30}):\s*(.+)$/);if(!m)continue;const k=L.find(([,re])=>re.test(m[1].trim()));if(k&&!o[k[0]])o[k[0]]=m[2].trim()}
   if(!o.phone){const ph=lines.join(' ').match(/(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);if(ph)o.phone=ph[0]}
   return o}
-function applyBooking(t){const b=parseBooking(t);const got=[];const set=(id,val,lab)=>{if(val){$(id).value=val;got.push(lab)}};
+function applyBooking(t){return applyBookingObj(parseBooking(t))}
+function applyBookingObj(b){const got=[];const set=(id,val,lab)=>{if(val){$(id).value=val;got.push(lab)}};
   set('client',b.name,'customer');set('clientPhone',b.phone,'phone');
   if(b.price){const n=num(b.price);if(n)set('asking',String(Math.round(n)),'price')}
   const st=b.stype||'';if(/private/i.test(st)||(!st&&/private/i.test((b.notes||'')+' '+(b.seller||''))))set('seller','private','private sale');else if(/dealer/i.test(st))set('seller','dealer','dealer sale');
   if(b.car){const vd=parseVehicle([b.car.replace(/https?:\/\/\S+/g,' ').trim()]);if(vd.vin)set('vin',vd.vin,'VIN');if(vd.year){$('year').value=vd.year;$('make').value=MAKE_FIX(vd.make);$('model').value=titleCase(vd.model||'');got.push('car')}}
   if(b.notes&&!v('nOverall').includes(b.notes)){$('nOverall').value=('Customer asked at booking: '+b.notes+'\n'+v('nOverall')).trim();got.push('customer note')}
-  if(b.ref)bookRef=b.ref;
+  if(b.ref){bookRef=b.ref;pub.bookRef=b.ref}
   return {b,got}}
 let bookRef='';
 /* tire DOT: one box for all four, or one per tire when the box is unticked (Dec 15, 2026) */
@@ -1663,8 +1667,14 @@ function dotFor(k){return $('dSame').checked?v('dAll').trim():(v('d'+k).trim()||
 function syncDots(){const same=$('dSame').checked;$('dotsEach').hidden=same;$('dEachHint').hidden=same}
 function dotsFromBoxes(){const key=x=>(dotCode(x)||{}).code||x;const f=['FL','FR','RL','RR'].map(k=>v('d'+k).trim()).filter(Boolean);const u=[...new Set(f.map(key))];const all=v('dAll').trim();
   if(u.length>1||(u.length===1&&all&&key(all)!==u[0]))$('dSame').checked=false;else{$('dSame').checked=true;if(!all&&f.length)$('dAll').value=f[0]}syncDots()}
+/* step strip under the top bar: shows what's done and jumps to a step (Dec 15, 2026) */
+function updateFlow(){const el=$('flowNav');if(!el)return;const nd=Object.keys(docs).length,ph=SLOTS.filter(x=>photos[x[0]]).length+under.length+extras.length;
+  const st=[['st1','Booking',v('client')&&v('clientPhone')?'ok':v('client')||v('clientPhone')?'part':''],['st2','PDFs '+nd+'/4',nd>=4?'ok':nd?'part':''],['st3','Tires',dotFor('FL')?'ok':''],['st4','Summary',v('summary').trim()?'ok':v('nOverall').trim()||v('nCarfax').trim()?'part':''],['st5','Photos'+(ph?' '+ph:''),ph>=8?'ok':ph?'part':'']];
+  el.innerHTML=st.map(([id,l,c],i)=>`<a data-go="${id}" class="${c}"><i>${c==='ok'?'✓':i+1}</i>${l}</a>`).join('')+`<a data-go="send" class="send${pub.url?' ok':''}">${pub.url?'Sent ✓':'Then: Send report'}</a>`;
+  el.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>{const id=a.dataset.go;if(id==='send'){$('pubBtn').scrollIntoView({behavior:'smooth'});$('pubBtn').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:500});return}const d=$(id);d.open=true;const y=d.getBoundingClientRect().top+scrollY-(document.querySelector('.bar').offsetHeight+el.offsetHeight+8);scrollTo({top:y,behavior:'smooth'})})}
+function barH(){const b=document.querySelector('.bar');if(b)document.documentElement.style.setProperty('--barH',b.offsetHeight+'px')}addEventListener('resize',barH);setTimeout(barH,0);
 let tmr;function schedule(redraw){clearTimeout(tmr);tmr=setTimeout(()=>{if(redraw)drawDocs();render()},250)}
-function render(){
+function render(){try{updateFlow()}catch(e){}
   const x=crossRef(paint.filter(p=>p.panel&&p.max).map(p=>({...p})),accidents,T());
   const noCF=!docs.carfax&&!accidents.length&&!services.length;if(noCF)x.rows.forEach(r=>{if(r.status!=='ok'){r.verdict='nocf';r.matches=[]}});
   const who=v('seller')==='private'?'seller':'dealer';
@@ -2128,7 +2138,7 @@ async function publishSrv(){
     const d=await r.json().catch(()=>({}));
     if(r.status===401){srvPinSet('');throw new Error('Wrong PIN. Tap Send report and enter it again.')}
     if(!r.ok||!d.url)throw new Error((d.error||('Server error '+r.status+'.'))+' Tap Send report to try again.');
-    pub.url=d.url;pub.sent=new Date().toISOString();pub.locked=!!d.locked;pub.paid=!!d.paid;saveLocal();
+    pub.url=d.url;pub.sent=new Date().toISOString();pub.locked=!!d.locked;pub.paid=!!d.paid;saveLocal();try{bookingSent(d.url)}catch(e){}
     histPut({slug:pub.slug,url:pub.url,veh,client:v('client'),phone:v('clientPhone'),date:v('date'),ts:Date.now(),locked:pub.locked,paid:pub.paid});
     pubBar(1);pubShow(wasUpdate?'Updated and live ✓':'Live ✓ Ready to send',(wasUpdate?'Same link as before, now with your changes. ':'')+(pub.locked&&!pub.paid?'Locked until paid: card payments unlock it by themselves. When an e-Transfer comes in, tap Unlock. ':'')+'Send it on WhatsApp, or copy it.',pub.url);
   }catch(e){pubBar(null);setTimeout(()=>pubFallback(true),0);pubShow('Could not send yet',(e.message||String(e))+' Your report is still saved here.')}
@@ -2284,13 +2294,45 @@ $('openJobBtn').onclick=()=>$('openJob').click();
 $('openJob').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{load(JSON.parse(await f.text()))}catch(err){$('openJobBtn').textContent='Not a saved job';setTimeout(()=>$('openJobBtn').textContent='Open job',2000)}e.target.value=''};
 let armed=false;
 $('newJob').onclick=()=>{if(!armed){armed=true;$('newJob').textContent='Tap again to clear';setTimeout(()=>{armed=false;$('newJob').textContent='New'},2500);return}
-  armed=false;$('newJob').textContent='New';const keep=KEEP.map(k=>[k,v(k)]);pub={};
+  armed=false;$('newJob').textContent='New';resetJob()};
+function resetJob(){const keep=KEEP.map(k=>[k,v(k)]);pub={};
   FIELDS.forEach(f=>{const el=$(f);el.value=el.tagName==='SELECT'?el.options[0].value:''});keep.forEach(([k,x])=>$(k).value=x);$('dSame').checked=true;syncDots();$('date').value=new Date().toLocaleDateString('en-CA');
   photos={};under=[];extras=[];paintSlots();docs={};rawDocs={};msgs={};paint=[];codes=[];accidents=[];services=[];costs={};cf={odo:[],provinces:[],lastOdo:null,stolen:''};batx={};scx={};drawDocs();render()};
 $('webBtn').onclick=async()=>{const {html,title}=await buildWebHTML();
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=(title.replace(/[^\w -]+/g,'').replace(/\s+/g,'-')||'OnSite-report')+'.html';document.body.appendChild(a);a.click();a.remove();
 };
 $('printBtn').onclick=()=>{const standalone=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(standalone&&pub.url){window.open(pdfHref(pub.url),'_blank');return}const veh=[v('year'),v('make'),v('model')].filter(Boolean).join(' ');const old=document.title;document.title=('OnSite 310S Inc. Inspection - '+veh+(v('client')?' - '+v('client'):'')).trim();window.print();setTimeout(()=>document.title=old,500)};
+/* New bookings from the website (report server /api/bookings) */
+const bkTime=ts=>{try{return new Date(ts).toLocaleString('en-CA',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return ''}};
+async function bkApi(path,opt={}){const base=srvBase();if(!base)throw new Error('Add the report server address in Settings first.');let pin=srvPin();if(!pin){pin=(prompt('Enter your report PIN')||'').trim();if(!pin)throw new Error('PIN needed.');srvPinSet(pin)}
+  const r=await srvFetch(base+path,{...opt,headers:{...(opt.headers||{}),'X-PIN':pin},cache:'no-store'});if(r.status===401){srvPinSet('');throw new Error('Wrong PIN. Tap again and re-enter it.')}return r}
+let bkCache=[];
+$('bkNew').onclick=async()=>{const el=$('bkList');if(!el.hidden){el.hidden=true;$('bkNew').textContent='New bookings';return}
+  $('bkMsg').textContent='Checking for bookings…';
+  try{const r=await bkApi('/api/bookings');if(r.status===404)throw new Error('Bookings aren\'t switched on on the report server yet. Use Paste booking for now.');if(!r.ok)throw new Error('Server error '+r.status+'. Try again.');
+    const d=await r.json();bkCache=(d.bookings||[]).filter(b=>b.status!=='hidden');
+    if(!bkCache.length){$('bkMsg').textContent='No bookings yet. They show up here as soon as a customer books on the website.';return}
+    el.innerHTML=bkCache.map((b,i)=>{const car=String(b.car||'').replace(/https?:\/\/\S+/g,'').trim()||'Car from a listing link';const fl=(b.files||[]).length;
+      return `<button type="button" data-bk="${i}" class="${b.status==='done'?'done':''}"><b>${esc(b.name||'Customer')} · ${esc(car)}</b><small>${esc(bkTime(b.ts))}${b.price?' · '+esc(b.price):''}${b.sellerType?' · '+esc(b.sellerType):''}${b.paid?' · Paid':b.pay?' · '+esc(b.pay==='etransfer'?'e-Transfer':b.pay):''}${fl?' · '+fl+' file'+(fl>1?'s':''):''}${b.status==='started'?' · Started':b.status==='done'?' · Report sent':''}</small></button>`}).join('')+'<span class="bkx">Tap a booking to start a fresh job with it.</span>';
+    el.hidden=false;$('bkNew').textContent='Hide bookings';$('bkMsg').textContent=bkCache.filter(b=>!b.status||b.status==='new').length+' new. Tap one to start.';
+    el.querySelectorAll('[data-bk]').forEach(btn=>btn.onclick=()=>startBooking(bkCache[+btn.dataset.bk]));
+  }catch(e){$('bkMsg').textContent=e.message||String(e)}};
+async function startBooking(b){if(!b)return;
+  const hasJob=v('client')||v('vin')||Object.keys(docs).length;if(hasJob&&v('client')!==b.name&&!confirm('Start a fresh job for '+(b.name||'this booking')+'? The current job will be cleared (sent reports are kept).'))return;
+  if(hasJob)resetJob();
+  const r=applyBookingObj({...b,stype:b.sellerType||b.stype||''});$('bkList').hidden=true;$('bkNew').textContent='New bookings';
+  let note='Started '+(b.ref||'booking')+': '+r.got.join(', ')+'.';$('bkMsg').textContent=note;saveLocal();render();
+  bkApi('/api/booking/'+encodeURIComponent(b.ref),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'started'})}).catch(()=>{});
+  const pdfs=(b.files||[]).map((f,i)=>({...f,i})).filter(f=>/pdf/i.test(f.type||f.name||''));
+  if(pdfs.length){const f=pdfs.find(x=>/carfax/i.test(x.name||''))||pdfs[0];
+    try{$('bkMsg').textContent=note+' Loading the Carfax they sent…';const fr=await bkApi('/api/booking/'+encodeURIComponent(b.ref)+'/file/'+f.i);if(!fr.ok)throw new Error();
+      const file=new File([await fr.blob()],f.name||'carfax.pdf',{type:'application/pdf'});const z=document.querySelector('.drop[data-doc=carfax]');await z._handle(file);$('bkMsg').textContent=note+(docs.carfax?' Their Carfax is loaded.':' Their Carfax file could not be read. Check the Carfax box in step 2.')}
+    catch(e){$('bkMsg').textContent=note+' Could not load their Carfax file. It is also in your email.'}}
+}
+/* after a report goes live: mark the booking done and tell Nigel on Telegram. Never blocks sending. */
+function bookingSent(url){const ref=pub.bookRef;
+  if(ref)bkApi('/api/booking/'+encodeURIComponent(ref),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'done',url})}).catch(()=>{});
+  const pin=srvPin();if(pin){const first=String(v('client')||'').trim().split(/\s+/)[0];fetch('https://onsite310s.ca/.netlify/functions/notify',{method:'POST',headers:{'Content-Type':'application/json','X-PIN':pin},body:JSON.stringify({text:`📄 Report sent${first?' to '+first:''}${vehName()?' · '+vehName():''}\n${url}`})}).catch(()=>{})}}
 $('bkBtn').onclick=async()=>{const box=$('bkTxt');let t='';
   if(box.hidden){try{t=await navigator.clipboard.readText()}catch(e){}}else t=box.value;
   const r=t?applyBooking(t):{got:[]};
