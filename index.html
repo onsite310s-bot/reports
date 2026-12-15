@@ -220,7 +220,7 @@ ol.next li::before{content:counter(n);font:800 15pt/1 var(--display);color:var(-
 details.chk>summary{cursor:pointer;font:600 12.5px/1.2 var(--body);color:var(--e-muted);padding:4px 0}
 details.chk[open]>summary{margin-bottom:6px}
 .dots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.dots[hidden]{display:none}.dsame{display:flex!important;align-items:center;gap:8px;margin:8px 0;font-size:14px;flex-direction:row!important}.dsame input{width:22px;height:22px;margin:0;flex:none}
+.dots[hidden]{display:none}.bk{display:flex;gap:10px;align-items:center;margin-bottom:8px}.bk button{flex:none;padding:10px 14px;border-radius:10px;font-weight:600}#bkTxt[hidden]{display:none}.dsame{display:flex!important;align-items:center;gap:8px;margin:8px 0;font-size:14px;flex-direction:row!important}.dsame input{width:22px;height:22px;margin:0;flex:none}
 .dots label small{font:500 11px/1 var(--mono);color:var(--e-muted)}
 .big{font:600 18px/1.3 var(--body)!important;padding:10px 12px!important}
 .flow{display:grid;gap:8px}
@@ -518,6 +518,8 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
   <div class="panels">
 
     <details class="p" open><summary>1 · Customer &amp; price</summary><div class="pb">
+      <div class="bk"><button type="button" id="bkBtn">Paste booking</button><span class="hint" id="bkMsg">Copy the booking alert from Telegram or email, then tap here. It fills in the customer, phone, car and price.</span></div>
+      <textarea id="bkTxt" rows="4" hidden placeholder="Paste the booking alert here"></textarea>
       <div class="g2"><input id="client" placeholder="Customer name" aria-label="Customer name" autocomplete="off"><input id="clientPhone" type="tel" inputmode="tel" placeholder="Customer WhatsApp number" aria-label="Customer WhatsApp number" autocomplete="off"></div>
       <div class="g2"><input id="asking" class="big" inputmode="numeric" placeholder="$ Asking price" aria-label="Asking price"><select id="seller" class="big" aria-label="Seller"><option value="dealer">Dealer sale</option><option value="private">Private sale</option></select></div>
     </div></details>
@@ -577,7 +579,7 @@ THE GOOD:
 CHECK:
 - None
 RECOMMENDATION: Recommended if fixed. ..."></textarea>
-      <p class="hint">Each heading goes to its own place in the report: Major findings, Not normal at the time of inspection, Good to know, and The good. CHECK lines are only for you and never reach the customer. You can still type your own bullets the old way.</p>
+      <p class="hint">MAJOR FINDINGS, NOT NORMAL and GOOD TO KNOW become one numbered negotiation list (in that order). Tag a NOT NORMAL line [FIX] or [MONEY OFF]. THE GOOD shows as positives. CHECK lines are only for you and never reach the customer. You can still type your own bullets the old way.</p>
       <div id="negPreview"></div>
       <label style="margin-top:10px">Recommendation<select id="verdict"><option value="auto">Auto (from the findings)</option><option value="yes">Recommended</option><option value="fix">Recommended if fixed</option><option value="no">Not recommended</option></select></label>
 
@@ -1515,6 +1517,24 @@ const CODE_PLAIN={
  U0121:['Lost contact with the ABS computer','Two of the car\'s computers lost contact for a moment. Very common after the battery was disconnected or went flat.'],
  U0140:['Lost contact with the body computer','Two of the car\'s computers lost contact for a moment. Very common after the battery was disconnected or went flat.'],
  U0151:['Lost contact with the airbag computer','The airbag computer stopped talking to the rest of the car for a moment. Common after a flat battery, but also after airbag work.'],
+ P0010:['Camshaft timing control problem','The part that adjusts engine timing had an electrical fault. Often the timing solenoid or low or dirty oil.'],
+ P0011:['Engine timing off (intake cam)','The engine timing is not where it should be. Often low or dirty oil, a sticking timing solenoid, or a stretched timing chain. Get it checked.'],
+ P0014:['Engine timing off (exhaust cam)','The engine timing is not where it should be. Often low or dirty oil, a sticking timing solenoid, or a stretched timing chain. Get it checked.'],
+ P0016:['Crankshaft and camshaft out of sync','The engine timing sensors don\'t agree. A common sign of a stretched timing chain. Get it checked before buying.'],
+ P0017:['Crankshaft and camshaft out of sync','The engine timing sensors don\'t agree. A common sign of a stretched timing chain. Get it checked before buying.'],
+ P0113:['Intake air temperature sensor','The sensor that reads incoming air temperature reads too high. Usually a sensor or plug.'],
+ P0118:['Coolant temperature sensor','The engine temperature sensor reads too high. Usually a sensor or plug, but check the cooling system.'],
+ P0325:['Knock sensor problem','The sensor that listens for engine knock had a fault. Usually a sensor or its wiring.'],
+ P0441:['Fuel vapour purge flow problem','The fuel vapour system is not purging properly. Often the purge valve. Not a safety issue.'],
+ P0446:['Fuel vapour vent problem','The fuel vapour vent valve had a fault. Not a safety issue.'],
+ P0507:['Idle speed too high','The engine idles faster than it should. Often a vacuum leak or a dirty throttle body.'],
+ P0597:['Thermostat heater circuit','The electric thermostat heater had a wiring fault.'],
+ P2096:['Fuel mix too lean after the catalytic converter','The rear oxygen sensor sees a lean mix. Often an exhaust leak or a sensor.'],
+ P2097:['Fuel mix too rich after the catalytic converter','The rear oxygen sensor sees a rich mix. Often a worn catalytic converter or a sensor.'],
+ P2135:['Throttle sensors disagree','The two sensors on the throttle don\'t agree. Can cause loss of power or limp mode.'],
+ U0073:['Computer network went quiet','The network the car\'s computers talk on dropped out for a moment. Common after a flat battery.'],
+ U0164:['Lost contact with the climate control','The climate control lost contact for a moment. Very common after the battery was disconnected or went flat.'],
+ U0184:['Lost contact with the radio','The radio lost contact for a moment. Very common after the battery was disconnected or went flat.'],
  U0155:['Lost contact with the dashboard','The gauge cluster lost contact for a moment. Very common after the battery was disconnected or went flat.']};
 const CRASH_RE=/crash|collision|deploy|impact|pretension|squib|occupant classification|air ?bag|\bSRS\b|restraint|seat ?belt/i;
 const CRASH_HARD_RE=/crash (data|record|event|recorded|stored)|collision (data|detected|event)|deployment (event|commanded|occurred|recorded)|\bdeployed\b|event data/i;
@@ -1623,6 +1643,21 @@ function dealRating(price,market){
 }
 
 /* ---------- report ---------- */
+/* booking alert -> customer fields (Dec 15, 2026). Reads "Label: value" lines from the website's Telegram or email alert. */
+function parseBooking(t){const o={};const lines=String(t||'').split(/\r?\n/).map(l=>l.replace(/^[\s*•\-–>_]+|[*_]+/g,'').trim()).filter(Boolean);
+  const L=[['ref',/^(booking )?ref(erence)?|^booking( id| #)?$/i],['name',/^(customer|name|client)( name)?$/i],['phone',/^(phone|whatsapp|phone \/ whatsapp|customer phone|cell)$/i],['email',/^e-?mail$/i],['car',/^(car|vehicle|listing|car \/ listing|listing link)$/i],['price',/^(asking( price)?|price)$/i],['where',/^(where( the car is)?|location|address)$/i],['seller',/^(salesperson( \/ seller)?|seller( name)?|dealer( name)?|dealership)$/i],['stype',/^(seller type|sale type|type of sale|dealer or private)$/i],['notes',/^notes?$/i]];
+  for(const l of lines){const m=l.match(/^([^:]{2,30}):\s*(.+)$/);if(!m)continue;const k=L.find(([,re])=>re.test(m[1].trim()));if(k&&!o[k[0]])o[k[0]]=m[2].trim()}
+  if(!o.phone){const ph=lines.join(' ').match(/(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);if(ph)o.phone=ph[0]}
+  return o}
+function applyBooking(t){const b=parseBooking(t);const got=[];const set=(id,val,lab)=>{if(val){$(id).value=val;got.push(lab)}};
+  set('client',b.name,'customer');set('clientPhone',b.phone,'phone');
+  if(b.price){const n=num(b.price);if(n)set('asking',String(Math.round(n)),'price')}
+  const st=b.stype||'';if(/private/i.test(st)||(!st&&/private/i.test((b.notes||'')+' '+(b.seller||''))))set('seller','private','private sale');else if(/dealer/i.test(st))set('seller','dealer','dealer sale');
+  if(b.car){const vd=parseVehicle([b.car.replace(/https?:\/\/\S+/g,' ').trim()]);if(vd.vin)set('vin',vd.vin,'VIN');if(vd.year){$('year').value=vd.year;$('make').value=MAKE_FIX(vd.make);$('model').value=titleCase(vd.model||'');got.push('car')}}
+  if(b.notes&&!v('nOverall').includes(b.notes)){$('nOverall').value=('Customer asked at booking: '+b.notes+'\n'+v('nOverall')).trim();got.push('customer note')}
+  if(b.ref)bookRef=b.ref;
+  return {b,got}}
+let bookRef='';
 /* tire DOT: one box for all four, or one per tire when the box is unticked (Dec 15, 2026) */
 function dotFor(k){return $('dSame').checked?v('dAll').trim():(v('d'+k).trim()||v('dAll').trim())}
 function syncDots(){const same=$('dSame').checked;$('dotsEach').hidden=same;$('dEachHint').hidden=same}
@@ -1659,7 +1694,7 @@ function render(){
   const said=(sumParts().rec.match(/^(not recommended|recommended if fixed|recommended)/i)||[])[1];const saidK=said?{'not recommended':'no','recommended if fixed':'fix','recommended':'yes'}[said.toLowerCase()]:null;
   $('verdictWhy').textContent=`Auto verdict: ${{yes:'Recommended',fix:'Recommended if fixed',no:'Not recommended'}[rec.auto]}.`+(v('verdict')!=='auto'&&v('verdict')!==rec.auto?' You have overridden it.':'')+(saidK&&saidK!==rec.k?` Your summary says "${said}". Change the setting above if that's the one you want.`:'');
   const lowCodes=codes.filter(c=>c.code&&!c.include);
-  $('negPreview').innerHTML=(neg.checks.length?`<p class="res warn"><b>Claude wants you to confirm:</b><br>${neg.checks.map(c=>'• '+esc(c)).join('<br>')}<br><small>These don't go in the report. Fix the summary, then delete the CHECK lines.</small></p>`:'')+((neg.walk.length||neg.fix.length||neg.aware.length||neg.good.length)?`<p class="hint" style="margin-top:4px"><b>Major findings:</b> ${neg.walk.map(i=>esc(i.title)).join(' · ')||'none'}<br><b>Bring up:</b> ${neg.fix.map(i=>esc(i.title)).join(' · ')||'none'}<br><b>Know before you buy:</b> ${neg.aware.map(i=>esc(i.title)).join(' · ')||'none'}<br><b>The good:</b> ${neg.good.map(g=>esc(g.title||g.text)).join(' · ')||'none'}</p>`:'');
+  $('negPreview').innerHTML=(neg.checks.length?`<p class="res warn"><b>Claude wants you to confirm:</b><br>${neg.checks.map(c=>'• '+esc(c)).join('<br>')}<br><small>These don't go in the report. Fix the summary, then delete the CHECK lines.</small></p>`:'')+(listItems(neg).length||neg.good.length?`<div class="hint" style="margin-top:4px"><b>Negotiation list the customer will see:</b>${listItems(neg).length?`<ol style="margin:4px 0 6px 18px;padding:0">${listItems(neg).map(({i,t})=>`<li>${esc(i.title)} <small>(${esc(t[0])})</small></li>`).join('')}</ol>`:' nothing to negotiate.<br>'}<b>The good:</b> ${neg.good.map(g=>esc(g.title||g.text)).join(' · ')||'none'}</div>`:'');
   $('vehline').innerHTML=veh||v('vin')?`<p class="vehline">${esc(veh||'Vehicle')}<small>${v('vin')?'VIN '+esc(v('vin').toUpperCase()):''}${km?' · '+km.toLocaleString()+' km':''}</small></p>`:'<p class="hint">The year, make, model, VIN and km fill in from the Carfax.</p>';
   if(noCF&&!v('vin'))$('vehline').innerHTML+='<p class="res warn">No Carfax loaded. Add the VIN and km under "Check what the PDFs gave me".</p>';
 
@@ -2256,6 +2291,11 @@ $('webBtn').onclick=async()=>{const {html,title}=await buildWebHTML();
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=(title.replace(/[^\w -]+/g,'').replace(/\s+/g,'-')||'OnSite-report')+'.html';document.body.appendChild(a);a.click();a.remove();
 };
 $('printBtn').onclick=()=>{const standalone=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(standalone&&pub.url){window.open(pdfHref(pub.url),'_blank');return}const veh=[v('year'),v('make'),v('model')].filter(Boolean).join(' ');const old=document.title;document.title=('OnSite 310S Inc. Inspection - '+veh+(v('client')?' - '+v('client'):'')).trim();window.print();setTimeout(()=>document.title=old,500)};
+$('bkBtn').onclick=async()=>{const box=$('bkTxt');let t='';
+  if(box.hidden){try{t=await navigator.clipboard.readText()}catch(e){}}else t=box.value;
+  const r=t?applyBooking(t):{got:[]};
+  if(r.got.length){box.hidden=true;box.value='';$('bkBtn').textContent='Paste booking';$('bkMsg').textContent='Filled in: '+r.got.join(', ')+(r.b.ref?' (booking '+r.b.ref+')':'')+'. Check them, then load the PDFs.';saveLocal();render()}
+  else{box.hidden=false;box.focus();$('bkBtn').textContent='Fill in';$('bkMsg').textContent=t?'Couldn\'t read that. Paste the whole booking alert below, then tap Fill in.':'Paste the booking alert below, then tap Fill in.'}};
 $('dSame').addEventListener('change',()=>{if(!$('dSame').checked)['FL','FR','RL','RR'].forEach(k=>{if(!v('d'+k))$('d'+k).value=v('dAll')});syncDots();schedule()});
 document.querySelectorAll('.editor input:not([type=file]),.editor select,.editor textarea').forEach(el=>{if(!el.closest('.rt,.extras'))el.addEventListener('input',()=>schedule(el.id==='tRepaint'||el.id==='tFiller'))});
 
