@@ -121,6 +121,39 @@ h2.rs{font:800 18pt/1 var(--display);text-transform:uppercase;letter-spacing:.02
 .hgrp{font:700 12pt/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 4px;color:var(--r-accent)}.hgrp.mong{color:#7fc4e8}
 .fc.money .fs{background:#7fc4e8!important;color:#111!important}
 .hmuch{margin:16px 0 0;padding:12px 14px;border:1px dashed var(--r-line);border-radius:8px;font-size:9.5pt;color:var(--r-muted)}.hmuch b{color:var(--r-ink)}
+/* negotiation list, Carfax match, battery + scan (Dec 15, 2026) */
+.nlist2{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.nlist2 .ni{display:grid;grid-template-columns:28px 1fr;gap:12px;background:var(--r-panel);border:1px solid var(--r-line);border-radius:12px;padding:14px;break-inside:avoid}
+.nlist2 .nn{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 11pt/1 var(--body);color:var(--r-accent);background:rgba(255,255,255,.06)}
+.nlist2 .nt{display:block;font:700 12.5pt/1.25 var(--body)}
+.nlist2 .nw{margin:3px 0 0;font-size:10pt;color:var(--r-ink);opacity:.88}
+.ntag,.mp{display:inline-block;font:700 7.5pt/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:6px;white-space:nowrap}
+.ntag{margin-top:8px}
+.ntag.fix,.mp.warn{background:rgba(240,178,50,.14);color:#f0b232;border:1px solid rgba(240,178,50,.35)}
+.ntag.off{background:rgba(111,179,224,.14);color:#6fb3e0;border:1px solid rgba(111,179,224,.35)}
+.ntag.wr{background:rgba(231,203,142,.12);color:#e7cb8e;border:1px solid rgba(231,203,142,.35)}
+.ntag.bad,.mp.bad{background:rgba(226,87,79,.14);color:#ef6b62;border:1px solid rgba(226,87,79,.35)}
+.ntag.info,.mp.info{background:rgba(255,255,255,.06);color:var(--r-muted);border:1px solid var(--r-line)}
+.mp.ok{background:rgba(79,182,124,.14);color:#4fc386;border:1px solid rgba(79,182,124,.35)}
+.nsay{margin-top:9px;font-size:10pt;border-left:2px solid var(--r-accent);padding:6px 10px;background:rgba(0,0,0,.18);border-radius:0 8px 8px 0}
+.nsay i{display:block;font:600 7pt/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--r-muted)}
+.ncopy{display:block;width:100%;margin-top:12px;padding:13px;border-radius:12px;border:0;background:linear-gradient(135deg,#e8c983,#b8924a);color:#111;font:700 11pt/1 var(--body);cursor:pointer}
+.ncopy.ok{background:#4fb67c}
+.mcards,.scards{display:grid;gap:10px}
+.mc,.sc{background:var(--r-panel);border:1px solid var(--r-line);border-radius:12px;padding:14px;break-inside:avoid}
+.mc .mhd,.sc .shd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mc .mhd b{font:700 11.5pt/1.25 var(--body)}
+.mvs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.mvs div{background:rgba(0,0,0,.2);border-radius:10px;padding:8px 10px;font-size:9.5pt;line-height:1.45}
+.mvs i{display:block;font:600 7pt/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--r-muted);margin-bottom:2px}
+.mc p,.sc p{margin:8px 0 0;font-size:10pt}
+.mc.k-bad{border-color:rgba(226,87,79,.45)}.mc.k-warn{border-color:rgba(240,178,50,.35)}
+.sc .sco{font:500 8.5pt/1.2 var(--mono);color:var(--r-muted)}
+.sc b{display:block;margin-top:4px;font:700 12pt/1.25 var(--body)}
+.sc p{margin-top:3px}
+.sc .slink{margin-top:7px;font-size:9.5pt;color:var(--r-accent)}
+@media (max-width:420px){.mvs{grid-template-columns:1fr}}
+@media print{.ncopy{display:none!important}}
 .dash{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--r-line);border:1px solid var(--r-line);border-radius:4px;overflow:hidden}
 .dash>div{background:var(--r-panel);padding:10px 12px;display:grid;gap:5px;align-content:start;border-top:3px solid var(--r-line)}
 .dash>div.g{border-top-color:var(--good)}.dash>div.y{border-top-color:var(--monitor)}.dash>div.o{border-top-color:var(--soon)}.dash>div.r{border-top-color:var(--safety)}
@@ -187,6 +220,7 @@ ol.next li::before{content:counter(n);font:800 15pt/1 var(--display);color:var(-
 details.chk>summary{cursor:pointer;font:600 12.5px/1.2 var(--body);color:var(--e-muted);padding:4px 0}
 details.chk[open]>summary{margin-bottom:6px}
 .dots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dots[hidden]{display:none}.dsame{display:flex!important;align-items:center;gap:8px;margin:8px 0;font-size:14px;flex-direction:row!important}.dsame input{width:22px;height:22px;margin:0;flex:none}
 .dots label small{font:500 11px/1 var(--mono);color:var(--e-muted)}
 .big{font:600 18px/1.3 var(--body)!important;padding:10px 12px!important}
 .flow{display:grid;gap:8px}
@@ -479,7 +513,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <button id="openJobBtn" type="button">Open job</button>
     <input type="file" id="openJob" accept=".json,application/json" hidden>
     <button id="newJob" type="button">New</button>
-    <button id="freshBtn" type="button" title="Loads the newest app and clears the current job. Keeps your settings, PIN and sent reports.">Fresh start</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v45</span>
+    <button id="freshBtn" type="button" title="Loads the newest app and clears the current job. Keeps your settings, PIN and sent reports.">Fresh start</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v46</span>
   </div>
   <div class="panels">
 
@@ -515,7 +549,10 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <details class="p" open><summary>3 · Tire DOT dates</summary><div class="pb">
       <p class="hint">Type the last 4 digits (week + year, e.g. 1721) or the whole DOT code. Tread is filled in from the paint PDF. Age limits: 6 yrs check closely · 8 yrs replace soon · 10 yrs replace.</p>
       <p class="warn" id="dotWarn" style="margin:0"></p>
-      <div class="dots">
+      <label>Tire DOT<input id="dAll" maxlength="24" autocapitalize="characters" placeholder="e.g. 1721"></label>
+      <label class="dsame"><input type="checkbox" id="dSame" checked> All 4 tires have the same DOT</label>
+      <p class="hint" id="dEachHint" hidden>Type the DOT for each tire. A blank box uses the DOT above.</p>
+      <div class="dots" id="dotsEach" hidden>
         <label>Left front <small id="mmFL"></small><input id="dFL" maxlength="24" autocapitalize="characters"></label>
         <label>Right front <small id="mmFR"></small><input id="dFR" maxlength="24" autocapitalize="characters"></label>
         <label>Right rear <small id="mmRR"></small><input id="dRR" maxlength="24" autocapitalize="characters"></label>
@@ -1173,7 +1210,7 @@ if(typeof module!=='undefined')module.exports={scanInfo,MILS,statusFromByte,ocrC
 </script>
 <script>
 const MTO=[['pt','Powertrain',1,'code'],['susp','Suspension',2,'repair'],['brk','Brakes',3,'brakes'],['str','Steering',4,'repair'],['inst','Instruments & auxiliary',5,'code'],['lamp','Lamps',6,'charging'],['elec','Electrical',7,'battery'],['body','Body, glass & restraints',8,'body'],['tire','Tires & wheels',9,'tires']];
-const FIELDS=['clientPhone','nextCode','nextOff','reviewUrl','asking','seller','dFL','dFR','dRL','dRR','summary','year','make','model','vin','km','kmNow','tFL','tFR','tRL','tRR','cfTitle','bV','bCCA','bRated','bSOH','bChg','bRes','date','client','tRepaint','tFiller','failSoh','verdict','inspector','licence','bizPhone','bizWeb','ghUser','ghRepo','ghDomain','srvUrl','nCarfax','nPaint','nScan','nBatt','nOverall'];
+const FIELDS=['clientPhone','nextCode','nextOff','reviewUrl','asking','seller','dAll','dFL','dFR','dRL','dRR','summary','year','make','model','vin','km','kmNow','tFL','tFR','tRL','tRR','cfTitle','bV','bCCA','bRated','bSOH','bChg','bRes','date','client','tRepaint','tFiller','failSoh','verdict','inspector','licence','bizPhone','bizWeb','ghUser','ghRepo','ghDomain','srvUrl','nCarfax','nPaint','nScan','nBatt','nOverall'];
 const KEEP=['nextCode','nextOff','reviewUrl','inspector','licence','bizPhone','bizWeb','tRepaint','tFiller','failSoh','ghUser','ghRepo','ghDomain','srvUrl'];
 let pub={};
 const DOCS={carfax:'Carfax vehicle history report',paint:'Paint thickness and tire report',scan:'System scan',battery:'Battery and charging test'};
@@ -1239,7 +1276,7 @@ function ingest(kind,res,name){
   if(kind==='carfax'){const c=parseCarfax(res.lines);accidents=c.accidents;services=c.records.map(r=>({date:r.date,km:r.km,source:r.source||'',desc:r.desc}));cf={odo:c.odo||[],provinces:c.provinces||[],lastOdo:c.lastOdo||null,stolen:c.stolen||''};$('cfTitle').value=c.title||'';fillVehicle(res.lines,true);
     m=`Title ${c.title||'not found'} · ${accidents.length} accident record${accidents.length===1?'':'s'}${accidents.length?' ('+accidents.map(a=>a.loc||'location not stated').join('; ')+')':''} · ${services.length} service record${services.length===1?'':'s'}.`}
   if(kind==='paint'){const p=parsePaint(res.lines);paint=p.panels.map(x=>({panel:x.panel,max:x.max,label:x.label||'',coating:x.coating||'',oor:!!x.oor}));const t=parseTires(res.lines);let tn=0;
-    ['FL','FR','RL','RR'].forEach(k=>{if(t[k]!=null){$('t'+k).value=t[k];tn++}if(t['DOT'+k]&&!v('d'+k))$('d'+k).value=t['DOT'+k]});fillVehicle(res.lines);
+    ['FL','FR','RL','RR'].forEach(k=>{if(t[k]!=null){$('t'+k).value=t[k];tn++}if(t['DOT'+k]&&!v('d'+k))$('d'+k).value=t['DOT'+k]});dotsFromBoxes();fillVehicle(res.lines);
     m=paint.length?`${paint.length} panels read${tn?` and tread on ${tn} tires`:', no tire tread found'}.`:'No panel readings found. Send me this PDF so I can tune the reader to it.'}
   if(kind==='scan'){const ps=parseScan(res.lines);codes=ps.codes;scx=ps.info||{};if(scx.odo)$('kmNow').value=scx.odo;fillVehicle(res.lines);const a=codes.filter(c=>c.include).length,u=codes.filter(c=>c.status==='unknown').length;
     if(!docs.battery){const b=parseBattery(res.lines);if(b.voltage||b.cca)fillBattery(res.lines)}
@@ -1396,7 +1433,7 @@ function buildNegotiation(x,active,sa,bat,bst,tr,minT,oldest,km,noCF){
   if(low.length||old8.length){const why=[low.length?`${low.map(t=>t.name).join(', ')} at ${Math.min(...low.map(t=>t.mm))} mm of tread.`:'',old8.length?`${old8.map(t=>t.name).join(', ')} ${old8.length>1?'are':'is'} ${Math.floor(Math.max(...old8.map(t=>t.age)))} years old (DOT ${[...new Set(old8.map(t=>dotCode(t.dot).code))].join(', ')}). Rubber hardens and cracks with age even when the tread looks good${old8.some(t=>t.age>=10)?', and 10 years is the limit most tire makers set':''}.`:''].filter(Boolean).join(' ');
     add({key:'tires',grp:'fix',title:old8.some(t=>t.age>=10)?'Tires past the 10-year limit':'Tires',why,ask:`Ask the dealer to install ${low.length+old8.length>=3?'four':'new'} tires before delivery.`,say:old8.length?`These tires are from ${Math.min(...old8.map(t=>dotCode(t.dot).yr))}. That's ${Math.floor(Math.max(...old8.map(t=>t.age)))} years old. I need new tires installed before I take delivery, written on the bill of sale.`:SAY.tires})}
   else if(old6.length)add({key:'tires',grp:'aware',title:'Tires are getting old',why:`${old6.map(t=>t.name).join(', ')} ${old6.length>1?'are':'is'} ${Math.floor(Math.max(...old6.map(t=>t.age)))} years old. Tread is fine for now, but plan on new tires within about ${Math.max(1,Math.round(10-Math.max(...old6.map(t=>t.age))))} years.`,ask:'Not a deal-breaker. Ask whether the seller will put on newer tires.',say:'The tires are already '+Math.floor(Math.max(...old6.map(t=>t.age)))+' years old. Can you include new tires, or adjust the price for them?'});
-  active.filter(c=>!new RegExp('\\b'+c.code.replace(/[-:]/g,'.')+'\\b','i').test(sumBody())).forEach(c=>items.push({src:'auto',grp:'fix',key:'code:'+c.code,title:(c.status==='permanent'?'Permanent code ':'Active code ')+c.code,why:`${c.code}${c.desc?': '+c.desc:''}${c.module?' ('+c.module+')':''}. ${c.status==='permanent'?'A permanent code stays until the car proves the repair worked. It can\'t be cleared with a scanner.':'This fault is active right now.'}`,ask:'Ask the dealer to diagnose and repair the fault and show you a clean scan before delivery.',say:`Your scan shows ${c.code}${c.desc?' ('+c.desc.toLowerCase()+')':''}. Please diagnose and repair it and show me a clean scan before I sign.`}));
+  active.filter(c=>!new RegExp('\\b'+c.code.replace(/[-:]/g,'.')+'\\b','i').test(sumBody())).forEach(c=>items.push({src:'auto',grp:'fix',key:'code:'+c.code,title:codePlain(c).title+' ('+c.code+')',why:`${codePlain(c).what} ${c.status==='permanent'?'A permanent code stays until the car proves the repair worked. It can\'t be cleared with a scanner.':'This fault is active right now.'}`,ask:'Ask the dealer to diagnose and repair the fault and show you a clean scan before delivery.',say:`Your scan shows ${c.code} (${codePlain(c).title.toLowerCase()}). Please diagnose and repair it and show me a clean scan before I sign.`}));
   const major=sa.issues.find(i=>i.type==='major');if(major)add({key:'service',grp:'aware',title:'Maintenance not on record',why:major.text.replace(/\s*Ask for receipts.*$/,'')+' Intervals vary by make, so check the owner\'s manual schedule and ask for receipts.',ask:'Ask for service records. If there are none, ask the dealer to complete these services before delivery.',say:SAY.service});
   (sa.repairs||[]).forEach(r=>add({key:'repair:'+r.date,grp:'aware',title:'Major repair on record',why:`${r.what.join(', ')} on ${r.date}${r.km!=null?' at '+r.km.toLocaleString()+' km':''}${r.source?' by '+r.source:''}. A big repair done at a dealer is normal; what matters is that it was done right and is covered.`,ask:'Ask for the repair invoice and whether the parts and labour warranty transfers to you.',say:`The Carfax shows ${r.what[0].toLowerCase()} on ${r.date}. Can I see the invoice, and does the repair warranty transfer to me?`}));
   if(/rebuilt|salvage|irreparable|non-repairable|flood|total|junk|stolen/i.test(v('cfTitle')))add({key:'title',grp:'aware',title:'Branded title',why:`The Carfax shows the title as ${v('cfTitle')}.`,ask:'A branded title affects insurance and resale value. Make sure it is written on the bill of sale.',say:''});
@@ -1442,12 +1479,143 @@ function recommend(x,neg,sa,noCF){
   const auto=no.length?'no':neg.fix.length?'fix':'yes';
   const k=v('verdict')&&v('verdict')!=='auto'?v('verdict'):auto;
   const who=v('seller')==='private'?'seller':'dealer';
-  const T={yes:{label:'Recommended',icon:'✓',text:`Nothing found on this car is a deal-breaker.${neg.aware.length?' Read "Know before you buy" before you sign.':''}`},
+  const T={yes:{label:'Recommended',icon:'✓',text:`Nothing found on this car is a deal-breaker.${neg.aware.length?' Go through the negotiation list before you sign.':''}`},
     fix:{label:'Recommended if fixed',icon:'!',text:`Everything found can be addressed. We recommend this car if the ${who} takes care of the topics below. How they handle it is between you and the ${who}.`},
-    no:{label:'Not recommended',icon:'✕',text:'We found accident or body repair that the vehicle history doesn\'t explain. See "Major findings" below.'}};
+    no:{label:'Not recommended',icon:'✕',text:'We found accident or body repair that the vehicle history doesn\'t explain. See the negotiation list below.'}};
   if(k!=='no')T[k].text+=who==='dealer'?' Recommended only when sold with a Safety Standards Certificate and covered by an extended warranty.':' Recommended only once the car has a Safety Standards Certificate, and with an extended warranty.';
   return {k,auto,...T[k],reasons:k==='no'?(no.length?no:[]):k==='fix'?neg.fix.map(i=>i.title):[]};
 }
+/* ---------- plain-language fault codes (Dec 15, 2026) ---------- */
+/* Exact meanings for codes that come up often. Anything else falls back to the code family and a cleaned-up description. */
+const CODE_PLAIN={
+ P0420:['Catalytic converter not working well','The part that cleans the exhaust is not doing its job well enough. It can fail an emissions test and keep the check engine light on.'],
+ P0430:['Catalytic converter not working well','The part that cleans the exhaust (second side of the engine) is not doing its job well enough. It can fail an emissions test.'],
+ P0300:['Engine misfiring','The engine is skipping on more than one cylinder. Often spark plugs or ignition coils. Left alone it can damage the catalytic converter.'],
+ P0171:['Engine running lean','The engine is getting too much air or too little fuel. Often a vacuum leak or a dirty air-flow sensor.'],
+ P0174:['Engine running lean','The engine is getting too much air or too little fuel. Often a vacuum leak or a dirty air-flow sensor.'],
+ P0172:['Engine running rich','The engine is getting too much fuel. Often a sensor or a leaking injector.'],
+ P0175:['Engine running rich','The engine is getting too much fuel. Often a sensor or a leaking injector.'],
+ P0128:['Engine warms up too slowly','Usually a thermostat stuck open. Weak heat in winter and worse fuel economy.'],
+ P0101:['Air-flow sensor reading off','The sensor that measures air going into the engine is reading out of range. Often it just needs cleaning or replacing.'],
+ P0401:['Exhaust gas recirculation flow too low','The EGR system is blocked or not opening. Usually carbon build-up.'],
+ P0442:['Small fuel vapour leak','A small leak in the fuel vapour system. Often the gas cap. Not a safety issue.'],
+ P0455:['Large fuel vapour leak','A leak in the fuel vapour system. Often a loose gas cap or a cracked hose. Not a safety issue.'],
+ P0456:['Very small fuel vapour leak','A tiny leak in the fuel vapour system. Often the gas cap. Not a safety issue.'],
+ P0500:['Speed sensor problem','The car is not reading its speed properly. Can affect the speedometer, shifting and ABS.'],
+ P0562:['Battery voltage low','The car saw low voltage. Often a weak battery or a charging problem.'],
+ P0563:['Battery voltage high','The car saw voltage that was too high. Usually the alternator or its regulator.'],
+ P0700:['Transmission computer has a fault','The transmission computer stored a problem. Its own code says what.'],
+ P0217:['Engine overheated','The engine ran too hot at some point. Ask about the cooling system and any repairs.'],
+ P0335:['Crankshaft sensor problem','The sensor that tracks engine rotation had a fault. Can cause stalling or no-start.'],
+ P0340:['Camshaft sensor problem','The sensor that tracks engine timing had a fault. Can cause rough running or no-start.'],
+ P0520:['Oil pressure sensor problem','The oil pressure sensor or its wiring had a fault. Check the oil level and pressure.'],
+ P0606:['Engine computer fault','The engine computer reported an internal problem.'],
+ U0100:['Lost contact with the engine computer','Two of the car\'s computers lost contact for a moment. Very common after the battery was disconnected or went flat.'],
+ U0101:['Lost contact with the transmission computer','Two of the car\'s computers lost contact for a moment. Very common after the battery was disconnected or went flat.'],
+ U0121:['Lost contact with the ABS computer','Two of the car\'s computers lost contact for a moment. Very common after the battery was disconnected or went flat.'],
+ U0140:['Lost contact with the body computer','Two of the car\'s computers lost contact for a moment. Very common after the battery was disconnected or went flat.'],
+ U0151:['Lost contact with the airbag computer','The airbag computer stopped talking to the rest of the car for a moment. Common after a flat battery, but also after airbag work.'],
+ U0155:['Lost contact with the dashboard','The gauge cluster lost contact for a moment. Very common after the battery was disconnected or went flat.']};
+const CRASH_RE=/crash|collision|deploy|impact|pretension|squib|occupant classification|air ?bag|\bSRS\b|restraint|seat ?belt/i;
+const CRASH_HARD_RE=/crash (data|record|event|recorded|stored)|collision (data|detected|event)|deployment (event|commanded|occurred|recorded)|\bdeployed\b|event data/i;
+function codeFamily(c){const k=String(c.code||'').toUpperCase(),m=(c.module||'')+' '+(c.desc||'');
+  if(CRASH_RE.test(m)||/^B00[0-9A-F]{2}/.test(k))return ['Airbag system','A code from the airbag and seatbelt system.'];
+  if(/^P07|^P08|^P09|^P17|trans|gear|shift|clutch|TCM/i.test(k+' '+m))return ['Transmission','A code from the transmission.'];
+  if(/^P04[4-5]/.test(k))return ['Fuel vapour system','A code from the fuel vapour system. Usually not a safety issue.'];
+  if(/^P013|^P014|^P015|^P016|oxygen|O2 sensor|A\/F sensor/i.test(k+' '+m))return ['Oxygen sensor','A code from an oxygen sensor, which helps fuel economy and emissions. Usually a sensor replacement.'];
+  if(/^P030[1-9]|^P031[0-2]/.test(k))return ['Engine misfire, cylinder '+(+k.slice(3)),'The engine is skipping on one cylinder. Often a spark plug or ignition coil.'];
+  if(/^P0[01]/.test(k))return ['Engine fuel and air','A code about the engine\'s fuel or air mix.'];
+  if(/^P0[23]/.test(k))return ['Engine','A code about the engine\'s fuel injection or ignition.'];
+  if(/^P/.test(k))return ['Engine and emissions','A code from the engine or emissions system.'];
+  if(/^U/.test(k))return ['Computer communication','Two of the car\'s computers lost contact. Often after a weak or disconnected battery.'];
+  if(/^C/.test(k)||/abs|brake|stability|steer|wheel speed/i.test(m))return ['Brakes, ABS or steering','A code from the brakes, ABS, stability control or steering.'];
+  if(/^B/.test(k))return ['Body electrical','A code from body electrics: lights, doors, windows, climate or similar.'];
+  return [(c.module||'Vehicle')+' system','A manufacturer code from the '+(c.module||'vehicle')+' computer.'];
+}
+function plainDesc(d){let s=String(d||'').replace(/\s+/g,' ').trim();if(!s)return '';
+  s=s.replace(/\bcircuit\s*\/?\s*open\b/gi,'wiring open').replace(/\bcircuit low( input)?\b/gi,'signal too low').replace(/\bcircuit high( input)?\b/gi,'signal too high').replace(/\brange\s*\/\s*performance\b/gi,'reading out of range').replace(/\bmalfunction\b/gi,'fault').replace(/\bbank 1\b/gi,'(side 1)').replace(/\bbank 2\b/gi,'(side 2)').replace(/\bECM\/PCM\b/g,'engine computer').replace(/\bECM\b/g,'engine computer').replace(/\bTCM\b/g,'transmission computer').replace(/\bBCM\b/g,'body computer');
+  if(s===s.toUpperCase())s=s.toLowerCase();else s=s.replace(/\b([A-Z])([a-z]+)\b/g,(m,a,b)=>a.toLowerCase()+b);return s.charAt(0).toUpperCase()+s.slice(1)}
+function codePlain(c){const k=String(c.code||'').toUpperCase().split(/[-:]/)[0];const ex=CODE_PLAIN[k];const fam=codeFamily(c);
+  const crash=CRASH_RE.test((c.module||'')+' '+(c.desc||''))||/^B00[0-9A-F]{2}/.test(k),hard=CRASH_HARD_RE.test(c.desc||'');
+  let title=ex?ex[0]:(fam[0].startsWith('Engine misfire')?fam[0]:plainDesc(c.desc)||fam[0]);let what=ex?ex[1]:fam[1];
+  if(!ex&&crash&&/stage|deploy|squib|initiator|pretension/i.test(c.desc||''))what='A code from an airbag or seatbelt circuit. These are often left behind after a crash or airbag work.';
+  if(hard){title='Crash record: airbags fired';what='The airbag computer recorded a deployment. The car was in a crash hard enough to fire an airbag or seatbelt tensioner.'}
+  return {title,what,crash,hard,fam:fam[0]}}
+/* where a code sits in the report: fix now / watch / old */
+function codeLevel(c){return FLAG_STATUS.includes(c.status)?'now':c.status==='pending'?'watch':'old'}
+
+/* ---------- does the Carfax match the car? ---------- */
+/* One card per Carfax damage record, plus anything we found that the Carfax doesn't explain. Paint, scan and odometer all count. */
+function carfaxMatch(x,codesAll,noCF,km,kmNow,sa){
+  const out=[];const P=r=>(r.label||PL(r.panel));const um=r=>r.max>=9999?'off the scale':r.max.toLocaleString()+' µm';
+  const times=r=>x.median&&r.max<9999&&r.max/x.median>=1.8?`, about ${Math.round(r.max/x.median)}× factory`:'';
+  const kind=r=>r.status==='filler'?(r.level==='heavy'?'heavy body filler':'body filler'):'repainted';
+  const fmt=a=>{const n=num(a);return n?'$'+n.toLocaleString('en-CA'):''};
+  const size=n=>n>=5000?'large':n>=2000?'medium':n>0?'small':'';
+  const crash=codesAll.filter(c=>c.code&&codePlain(c).crash);const crashTxt=crash.length?`Airbag codes in the scan (${crash.map(c=>c.code).join(', ')}).`:'';
+  if(noCF){const f=x.rows.filter(r=>r.status!=='ok');
+    out.push({st:'info',pill:'No Carfax',when:'Vehicle history',cf:'Not provided.',found:f.length?f.map(r=>`${P(r)}: ${kind(r)} (${um(r)})`).join('. ')+'.':'Paint is factory on every panel we measured.',mean:'Without a Carfax we can\'t check the history. Get one with the VIN before you pay.'});
+    if(crash.length)out.push({st:'warn',pill:'Ask',when:'Airbag codes',cf:'No Carfax to compare.',found:crashTxt,mean:'Airbag codes are often left after a crash. Ask if the car has been in an accident.'});
+    return out}
+  /* pick the record the airbag codes most likely belong to */
+  let crashRec=null;if(crash.length&&x.recs.length)crashRec=x.recs.find(a=>/air ?bag|deploy/i.test(a.desc||''))||x.recs.find(a=>a.z.pos.has('F'))||[...x.recs].sort((a,b)=>(num(b.amount)||0)-(num(a.amount)||0))[0];
+  x.recs.forEach(a=>{const n=num(a.amount)||0,sz=size(n);const hits=x.rows.filter(r=>r.status!=='ok'&&r.matches.some(m=>m.i===a.i));
+    const where=a.loc?a.loc.replace(/\b\w/g,c=>c.toUpperCase()):'Location not given';
+    const cf=[a.desc?a.desc.replace(/\s*(damage )?estimate\s*$/i,'').replace(/\.$/,'')+'.':'Damage reported.',n?`Estimate ${fmt(n)} (${sz} claim).`:'',a.structural?'Mentions structural damage.':''].filter(Boolean).join(' ');
+    const scanBit=crashRec===a?' '+crashTxt:'';
+    let c;
+    if(a.verdict==='confirmed'){const fill=hits.filter(r=>r.status==='filler');
+      const found=hits.map((r,k)=>`${k?P(r).toLowerCase():P(r)} ${kind(r)}${times(r)}`).join(', ')+'.'+scanBit;
+      if(n&&n<1500&&(fill.length||hits.length>=3))c={st:'warn',pill:'Doesn\'t add up',found,mean:'We found more repair work than a small claim like this usually covers. The Carfax may not show all the damage. Ask for the repair invoice.'};
+      else c={st:'ok',pill:'Matches',found,mean:'The repair is on record and the car shows it. That\'s what an honest history looks like.'+(a.structural?' Structural damage still has to be written on the bill of sale.':'')}}
+    else if(a.verdict==='not-found'){const found=`Paint in that area reads factory.${scanBit}`;
+      if(n>=3000||a.structural||/air ?bag|deploy/i.test(a.desc||'')||scanBit)c={st:'warn',pill:'Doesn\'t add up',found,mean:'A claim this size usually leaves paint work. New panels can read like factory paint, so parts were likely replaced. Ask for the repair invoice to see what was replaced and who did it.'};
+      else c={st:'ok',pill:'Minor',found,mean:'A small claim with no paint work found. Likely light damage or a part swapped. Nothing to worry about.'}}
+    else{const poss=x.rows.filter(r=>r.verdict==='possible');
+      const found=(poss.length?poss.map(r=>`${P(r)} ${kind(r)}${times(r)}`).join(', ')+'.':'Nothing we can tie to it.')+scanBit;
+      const big=poss.some(r=>r.status==='filler');
+      c={st:big&&n&&n<1500?'warn':'info',pill:big&&n&&n<1500?'Doesn\'t add up':'Can\'t place it',found,mean:poss.length?(big&&n&&n<1500?`The Carfax doesn't say where. It may be the ${poss.map(r=>P(r).toLowerCase()).join(', ')} repair, but body filler usually means more than a small claim. Ask for the repair invoice.`:`The Carfax doesn't say where. It may be the ${poss.map(r=>P(r).toLowerCase()).join(', ')} work we found. Ask the ${v('seller')==='private'?'seller':'dealer'} to confirm.`):'The Carfax doesn\'t say where the car was hit, so we can\'t check it against the paint.'}}
+    out.push({...c,when:(a.date?a.date+' · ':'')+where,cf})});
+  /* repairs with no Carfax record */
+  x.rows.filter(r=>r.verdict==='undisclosed').forEach(r=>out.push({st:r.status==='filler'?'bad':'warn',pill:'Not on Carfax',when:P(r),cf:'Nothing reported for this area.',found:`${kind(r).charAt(0).toUpperCase()+kind(r).slice(1)} (${um(r)}${times(r)}).`,mean:r.status==='filler'?'Someone repaired damage here off the record. Ask who did the work and for the invoice.':'Repainted with no record. It could be cosmetic or a hidden repair. Ask why it was painted.'}));
+  if(crash.length&&!x.recs.length)out.push({st:'bad',pill:'Not on Carfax',when:crash.some(c=>codePlain(c).hard)?'Crash record':'Airbag codes',cf:'No accidents reported.',found:crashTxt,mean:crash.some(c=>codePlain(c).hard)?'The car\'s airbag computer recorded a crash, but the Carfax shows no accident. Ask the '+(v('seller')==='private'?'seller':'dealer')+' about it in writing.':'Airbag codes are often left behind after a crash, but the Carfax shows no accident. Ask if the car has been hit.'});
+  if(!x.recs.length&&!x.rows.some(r=>r.verdict==='undisclosed')&&!crash.length)out.push({st:'ok',pill:'Matches',when:'Accident history',cf:'No accidents reported.',found:x.rows.length?`All ${x.rows.length} panels read factory paint.`:'Paint was not measured.',mean:x.rows.length?'The history and the car agree.':'Nothing to compare yet.'});
+  /* odometer */
+  if(km&&kmNow){const odo=sa.issues.find(i=>i.type==='odo');
+    out.push(odo||kmNow<km-100?{st:'bad',pill:'Doesn\'t add up',when:'Odometer',cf:`Last reported ${km.toLocaleString('en-CA')} km.`,found:`Car shows ${kmNow.toLocaleString('en-CA')} km.`,mean:'The distance went down. Ask the dealer to explain it in writing.'}
+      :{st:'ok',pill:'Matches',when:'Odometer',cf:`Last reported ${km.toLocaleString('en-CA')} km.`,found:`Car shows ${kmNow.toLocaleString('en-CA')} km.`,mean:'The distance adds up.'})}
+  return out;
+}
+const MATCH_PILL={ok:'ok',warn:'warn',bad:'bad',info:'info'};
+function matchHTML(m){return `<div class="mcards">${m.map(c=>`<div class="mc k-${c.st}"><div class="mhd"><b>${esc(c.when)}</b><span class="mp ${MATCH_PILL[c.st]}">${c.st==='ok'?'✓ ':c.st==='bad'?'✕ ':c.st==='warn'?'⚠ ':''}${esc(c.pill)}</span></div><div class="mvs"><div><i>Carfax says</i>${esc(c.cf)}</div><div><i>We found</i>${esc(c.found)}</div></div><p>${esc(c.mean)}</p></div>`).join('')}</div>`}
+
+/* ---------- battery + scan together, in plain words ---------- */
+function scanPlainHTML(codesAll,bat,bst,anyAcc,scanLoaded,noCF){
+  const L={now:['Fix before you buy','bad'],watch:['Keep an eye on','warn'],old:['Old, not active','ok']};
+  const weak=bst==='fail'||bst==='charge'||(num(bat.soc)!=null&&num(bat.soc)<60);
+  const cs=codesAll.filter(c=>c.code).map(c=>({c,p:codePlain(c),lv:codeLevel(c)}));
+  const rank={now:0,watch:1,old:2};cs.sort((a,b)=>(rank[a.lv]-rank[b.lv])||((b.p.crash?1:0)-(a.p.crash?1:0)));
+  let h='';
+  if(bst){const chg=num(bat.charging);const chgOK=chg&&chg>=13.2&&chg<=14.9;
+    h+=`<div class="sc k-${bst==='fail'?'bad':'ok'}"><div class="shd"><span class="sco">Battery test</span><span class="mp ${bst==='fail'?'bad':'ok'}">${bst==='fail'?'Replace':'Good'}</span></div><b>${bst==='fail'?'Battery is worn out':bst==='charge'?'Battery is healthy but low on charge':'Battery is healthy'}</b><p>${bat.soh!=null&&bat.soh!==''?`It has ${esc(bat.soh)}% of its original strength left. `:''}${bst==='fail'?'It may not start the car on a cold morning.':bst==='charge'?'It just needs a full charge, not a new battery.':''}${chg?` The alternator charges at ${esc(bat.charging)} V${chgOK?', which is normal.':', which is outside the normal 13.5 to 14.8 V.'}`:''}</p></div>`}
+  if(!cs.length)h+=`<div class="sc k-ok"><div class="shd"><span class="sco">Computer scan</span><span class="mp ok">Clean</span></div><b>${scanLoaded?'No fault codes':'Scan not loaded'}</b><p>${scanLoaded?'None of the car\'s computers reported a problem.':''}</p></div>`;
+  cs.forEach(({c,p,lv})=>{let pill=L[lv],note='';
+    if(p.crash){if(anyAcc){pill=['Likely from the accident','warn'];note='Matches the accident on the Carfax. See "Does the Carfax match?".'}else if(noCF){pill=lv==='now'?L.now:['Ask about this','bad'];note='There was no Carfax to check it against. Ask if the car has been in an accident.'}else{pill=lv==='now'?L.now:['Ask about this','bad'];note='Nothing on the Carfax explains it. Ask if the car has been in an accident.'}}
+    else if(/^U/i.test(c.code)&&weak&&lv!=='now')note='Likely from the low battery, not a real problem.';
+    const stx=STATUS_NAME[c.status]||c.status;
+    h+=`<div class="sc k-${pill[1]}"><div class="shd"><span class="sco">${esc(c.code)}${c.module?' · '+esc(c.module):''}</span><span class="mp ${pill[1]}">${esc(pill[0])}</span></div><b>${esc(p.title)}</b><p>${esc(p.what)} ${lv==='now'?'This fault is active right now.':lv==='watch'?'The car has seen it once and is waiting to confirm it.':`It's in the car's memory (${esc(String(stx).toLowerCase())}), not failing now.`}</p>${note?`<div class="slink">↳ ${esc(note)}</div>`:''}</div>`});
+  return `<div class="scards">${h}</div>`}
+
+/* ---------- one numbered negotiation list ---------- */
+function listItems(neg){
+  const tag=(i,g)=>g==='walk'?['Walk-away reason','bad']:g==='fix'?(i.how==='money'?['Ask for money off','off']:['Ask to fix','fix']):(i.say?['Get it in writing','wr']:['Good to know','info']);
+  const mo=i=>({...i,say:`I noticed this: ${String(i.why).replace(/\.$/,'').replace(/^\w/,c=>c.toLowerCase())}. It can't really be undone, so I'd like it reflected in the price.`});
+  return [...neg.walk.map(i=>[i,'walk']),...neg.fix.filter(i=>i.how!=='money').map(i=>[i,'fix']),...neg.fix.filter(i=>i.how==='money').map(i=>[mo(i),'fix']),...neg.aware.map(i=>[i,'aware'])].map(([i,g])=>({i,g,t:tag(i,g)}))}
+function listHTML(neg,who){const L=listItems(neg);
+  if(!L.length)return `<p class="empty">Nothing to negotiate. We didn't find anything that needs fixing.</p>`;
+  return `<ol class="nlist2">${L.map(({i,t},n)=>`<li class="ni ${t[1]}"><span class="nn">${n+1}</span><div><b class="nt">${esc(i.title)}</b><p class="nw">${esc(i.why)}</p><span class="ntag ${t[1]}">${esc(t[0])}</span>${i.say?`<div class="nsay"><i>Say this</i><span>"${esc(i.say)}"</span></div>`:''}</div></li>`).join('')}</ol>
+  ${L.some(({t})=>t[1]==='off')?`<p class="hmuch"><b>How much off?</b> We don't quote amounts. Repair and market prices vary by shop and by car. For a number, get a written repair quote from a shop you trust.</p>`:''}
+  <button type="button" class="ncopy wonly" data-nlist>Copy this list to send to the ${who}</button>`}
 function dealRating(price,market){
   if(!price||!market)return null;const d=(price-market)/market;
   const r=d<=-0.10?['Great deal','great']:d<=-0.05?['Good deal','good']:d<0.05?['Fair deal','fair']:d<0.10?['High price','high']:['Overpriced','over'];
@@ -1455,6 +1623,11 @@ function dealRating(price,market){
 }
 
 /* ---------- report ---------- */
+/* tire DOT: one box for all four, or one per tire when the box is unticked (Dec 15, 2026) */
+function dotFor(k){return $('dSame').checked?v('dAll').trim():(v('d'+k).trim()||v('dAll').trim())}
+function syncDots(){const same=$('dSame').checked;$('dotsEach').hidden=same;$('dEachHint').hidden=same}
+function dotsFromBoxes(){const key=x=>(dotCode(x)||{}).code||x;const f=['FL','FR','RL','RR'].map(k=>v('d'+k).trim()).filter(Boolean);const u=[...new Set(f.map(key))];const all=v('dAll').trim();
+  if(u.length>1||(u.length===1&&all&&key(all)!==u[0]))$('dSame').checked=false;else{$('dSame').checked=true;if(!all&&f.length)$('dAll').value=f[0]}syncDots()}
 let tmr;function schedule(redraw){clearTimeout(tmr);tmr=setTimeout(()=>{if(redraw)drawDocs();render()},250)}
 function render(){
   const x=crossRef(paint.filter(p=>p.panel&&p.max).map(p=>({...p})),accidents,T());
@@ -1470,10 +1643,10 @@ function render(){
   const date=v('date')?new Date(v('date')+'T12:00').toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'}):'';
   const titleV=v('cfTitle'),brandBad=/rebuilt|salvage|irreparable|non-repairable|flood|total|junk|stolen/i.test(titleV);
   const TN={FL:'Left front',FR:'Right front',RR:'Right rear',RL:'Left rear'};
-  const tr=['FL','FR','RR','RL'].map(k=>({k,name:TN[k],mm:num(v('t'+k)),dot:v('d'+k),age:tireAge(v('d'+k),v('date'))}));
+  const tr=['FL','FR','RR','RL'].map(k=>({k,name:TN[k],mm:num(v('t'+k)),dot:dotFor(k),age:tireAge(dotFor(k),v('date'))}));
   tr.forEach(t=>$('mm'+t.k).textContent=t.mm!=null?`· ${t.mm} mm`:'');
   const sumDots=[...sumBody().matchAll(/\bDOT\s*(\d{4})\b/gi)].map(m=>m[1]);
-  if(sumDots.length&&tr.every(t=>!t.dot)){['FL','FR','RL','RR'].forEach(k=>$('d'+k).value=sumDots[0]);tr.forEach(t=>{t.dot=sumDots[0];t.age=tireAge(sumDots[0],v('date'))})}
+  if(sumDots.length&&tr.every(t=>!t.dot)){$('dAll').value=sumDots[0];tr.forEach(t=>{t.dot=sumDots[0];t.age=tireAge(sumDots[0],v('date'))})}
   const boxDots=tr.map(t=>dotCode(t.dot)).filter(Boolean).map(c=>c.code);
   const dotWarn=sumDots.length&&boxDots.length&&sumDots.some(d=>!boxDots.includes(d));
   $('dotWarn').textContent=dotWarn?`Your summary says DOT ${sumDots.join(', ')} but the boxes say ${[...new Set(boxDots)].join(', ')}. Check which is right.`:'';
@@ -1507,13 +1680,9 @@ function render(){
     ${tile('Title',noCF?'No Carfax':titleV?esc(titleV):'—',noCF?'o':brandBad?'r':titleV?'g':'',noCF?'Ask the seller for one':brandBad?'Branded title':'')}
   </div></div>
   <div class="sec"><h2 class="rs">Inspector's summary</h2>${neg.notes.length?`<div class="summary">${notesHTML(neg.notes)}</div>`:'<p class="empty">Write your summary in step 4.</p>'}</div>
-  ${neg.walk.length?`<div class="sec" id="s-major"><h2 class="rs">Major findings</h2><p class="legend" style="margin:-4px 0 10px">Accident or body repair that isn't explained by the Carfax or repair records. Read these before you decide.</p><div class="fcards">${neg.walk.map((i,n)=>negCard(i,n,'walk')).join('')}</div></div>`:''}
-  ${neg.fix.length?(()=>{const fx=neg.fix.filter(i=>i.how!=='money'),mo=neg.fix.filter(i=>i.how==='money');return `<div class="sec" id="s-neg"><h2 class="rs">Not normal at the time of inspection</h2><p class="legend" style="margin:-4px 0 10px">These were found on the day of the inspection. Each one is marked with the fair way to handle it with the ${who}.</p>
-    ${fx.length?`<h3 class="hgrp fixg">Ask the ${who} to fix</h3><p class="legend" style="margin:0 0 10px">These can be repaired. Ask for them to be fixed properly before you buy, with itemized invoices.</p><div class="fcards">${fx.map((i,n)=>negCard(i,n,'fix')).join('')}</div>`:''}
-    ${mo.length?`<h3 class="hgrp mong">Ask for money off</h3><p class="legend" style="margin:0 0 10px">These most likely can't be fixed or undone, so a lower price is the fair way to account for them.</p><div class="fcards">${mo.map((i,n)=>negCard(i,n,'fix')).join('')}</div>`:''}
-    <p class="hmuch"><b>How much off?</b> We don't quote amounts. Repair and market prices vary by shop and by car, and a guess could mislead you. For a number, get a written repair quote from a shop you trust.</p></div>`})():''}
-  ${neg.aware.length?`<div class="sec" id="s-aware"><h2 class="rs">Know before you buy</h2>
-    <div class="fcards">${neg.aware.map((i,n)=>negCard(i,n,'aware')).join('')}</div></div>`:''}
+  <div class="sec" id="s-list"><h2 class="rs">Your negotiation list</h2><p class="legend" style="margin:-4px 0 10px">${listItems(neg).length?`Bring this to the ${who}. Go top to bottom, and get every answer in writing before you sign.`:''}</p>${listHTML(neg,who)}</div>
+  ${docs.carfax||accidents.length||paint.length?`<div class="sec" id="s-match"><h2 class="rs">Does the Carfax match?</h2><p class="legend" style="margin:-4px 0 10px">We checked the Carfax against the paint readings, the computer scan and the odometer.</p>${matchHTML(carfaxMatch(x,codes,noCF,km,kmNow,sa))}</div>`:''}
+  ${bst||docs.scan||codes.length?`<div class="sec" id="s-scan"><h2 class="rs">Battery and computer scan, in plain words</h2><p class="legend" style="margin:-4px 0 10px">What the battery test and the car's computers told us, and whether it matters.${scx.systems?` ${scx.systems} systems scanned.`:''}${scx.mil?` Check engine light ${esc(scx.mil)}.`:''}</p>${scanPlainHTML(codes,{...bat,soc:batx.soc},bst,accidents.length>0,!!(docs.scan||codes.length),noCF)}</div>`:''}
   ${v('seller')==='private'?`<div class="sec" id="s-rights"><h2 class="rs">Buying privately in Ontario</h2><div class="rights">
       <div><b>No OMVIC protection</b>Dealer disclosure rules and the 90-day right to cancel only apply to OMVIC-registered dealers.</div>
       <div><b>Get the UVIP</b>By law the seller must give you a Used Vehicle Information Package, with all pages: ownership history, liens and past odometer readings.</div>
@@ -1662,6 +1831,7 @@ function initWheels(root){
 /* interactive bits for the web report (also used in the app preview) */
 function initWeb(root){
   const doc=root.ownerDocument||document;
+  root.querySelectorAll('[data-nlist]').forEach(b=>b.onclick=()=>{const it=[...root.querySelectorAll('.nlist2 .ni')].map((li,n)=>{const t=li.querySelector('.nt'),w=li.querySelector('.nw'),g=li.querySelector('.ntag'),y=li.querySelector('.nsay span');return (n+1)+'. '+(t?t.textContent:'')+(g?' ('+g.textContent+')':'')+'\n   '+(w?w.textContent:'')+(y?'\n   '+y.textContent:'')});const tx='Items from my pre-purchase inspection:\n\n'+it.join('\n\n');const lab=b.textContent;const done=()=>{b.textContent='Copied. Paste it in a text or email.';b.classList.add('ok');setTimeout(()=>{b.textContent=lab;b.classList.remove('ok')},2200)};try{navigator.clipboard.writeText(tx).then(done,done)}catch(e){done()}});
   root.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const t=b.previousElementSibling.textContent;const done=()=>{b.textContent='Copied';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1600)};try{navigator.clipboard.writeText(t).then(done,done)}catch(e){done()}});
   const tap=root.querySelector('#ptap');root.querySelectorAll('rect[data-p]').forEach(r=>{r.style.cursor='pointer';r.addEventListener('click',()=>{if(tap)tap.textContent=r.getAttribute('data-p');root.querySelectorAll('rect[data-p]').forEach(o=>o.style.opacity=o===r?1:.55)})});
   const nav=root.querySelector('.wnav');if(nav&&'IntersectionObserver' in window){const links=[...nav.querySelectorAll('a')];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const on=nav.querySelector('.on');if(on)nav.scrollTo({left:on.offsetLeft-20,behavior:'smooth'})}}),{rootMargin:'-45% 0px -50% 0px'});links.forEach(a=>{const t=root.querySelector(a.getAttribute('href'));if(t)io.observe(t)})}
@@ -1824,36 +1994,35 @@ body.web .revbtn{background:var(--gold)!important;color:#16110a!important;border
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;filter:none;transition:none}body.web .rhead,body.web .vtitle,body.web .vline,body.web .rhead::after,body.web .verdict.in .vl i{animation:none}}
 @media print{body.web .report{background:#08090b}.rv{filter:none!important}body.web .verdict,body.web .fc,body.web .wsteps li,body.web .t2{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}}`;
 /* web report: minimal layout. Findings and education first, technical readings folded away. The app preview and the PDF keep everything open. */
-const TECH_INFO=[[/at a glance/i,'At a glance','A quick score for each thing we checked.'],[/inspector'?s summary/i,"Inspector's full notes",'Everything I noted on the day, in my own words.'],[/rights|privately/i,null,'What the law says the seller has to tell you.'],[/paint/i,'Paint and accident check','Factory paint is thin. Thicker paint means a panel was repainted, which can point to a repair that isn\'t on record.'],[/carfax/i,'Carfax history','Accidents, owners, odometer readings and service records on file.'],[/fault codes/i,'Computer fault codes',"Messages saved by the car's computers. Active codes mean something is wrong right now."],[/battery/i,'Battery and charging','How healthy the battery is, and whether the car charges it properly.'],[/^tires/i,'Tires','Tread left and age. Tires should be replaced at 10 years old, even with tread left.'],[/what this report covers/i,'What this report covers','What we checked, what we can\'t see, and the limits of an inspection. Please read.'],[/appendix/i,null,'The original report, page by page.']];
+const TECH_INFO=[[/appendix/i,null,'The original report, page by page.'],[/good deal/i,'What makes a good deal','Five things to get before you sign.'],[/at a glance/i,'At a glance','A quick score for each thing we checked.'],[/inspector'?s summary/i,"Inspector's full notes",'Everything I noted on the day, in my own words.'],[/rights|privately/i,null,'What the law says the seller has to tell you.'],[/paint/i,'Paint and accident check','Factory paint is thin. Thicker paint means a panel was repainted, which can point to a repair that isn\'t on record.'],[/carfax/i,'Carfax history','Accidents, owners, odometer readings and service records on file.'],[/fault codes/i,'Computer fault codes',"Messages saved by the car's computers. Active codes mean something is wrong right now."],[/battery/i,'Battery and charging','How healthy the battery is, and whether the car charges it properly.'],[/^tires/i,'Tires','Tread left and age. Tires should be replaced at 10 years old, even with tread left.'],[/what this report covers/i,'What this report covers','What we checked, what we can\'t see, and the limits of an inspection. Please read.']];
 function webSimplify(r,private_){
   const D=r.ownerDocument;const mk=(t,c,html)=>{const e=D.createElement(t);if(c)e.className=c;if(html!=null)e.innerHTML=html;return e};
   const who=private_?'seller':'dealer';
   const first=r.querySelector('section.rp');if(!first)return;
   const byHead=re=>[...r.querySelectorAll('.sec,section.rp')].find(e=>{const h=e.querySelector(':scope>h2.rs');return h&&re.test(h.textContent)});
-  /* what we found */
-  const found=['s-major','s-neg','s-aware'].map(id=>r.querySelector('#'+id)).filter(Boolean);
+  /* negotiation list, Carfax match, battery + scan come right after the verdict (already in that order) */
+  const found=['s-list','s-match','s-scan'].map(id=>r.querySelector('#'+id)).filter(Boolean);
   const verdict=r.querySelector('#s-verdict');
-  const fh=mk('div','sec wfound');fh.id='s-found';fh.innerHTML=`<h2 class="rs">What we found</h2><p class="wlead">${found.length?'In plain words. The readings behind each point are under Technical details.':'Nothing out of the ordinary turned up. The readings are under Technical details.'}</p>`;
-  (found[0]||null)?found[0].before(fh):verdict&&verdict.after(fh);
   /* education */
   const edu=mk('div','sec wedu');edu.id='s-deal';
   edu.innerHTML=`<h2 class="rs">What makes a good deal</h2><p class="wlead">A good deal isn't only about the price. It's a car with no surprises after you sign.</p><ol class="wsteps">
-<li><b>Problems fixed before you sign</b><span>Everything under "Not normal" repaired properly, with itemized invoices you can keep.</span></li>
+<li><b>Problems fixed before you sign</b><span>Everything on the negotiation list handled, with itemized invoices you can keep.</span></li>
 <li><b>A Safety Standards Certificate</b><span>${private_?"You need one to plate the car in Ontario. Ask the seller to provide one, or budget to have it certified.":"The car met Ontario's minimum standard on the day it was certified. Don't buy a car sold as-is."}</span></li>
 <li><b>${private_?'Protection after the sale':'An extended warranty'}</b><span>${private_?"Private sales rarely include a warranty, so what you know before you buy matters even more.":"Covering at least the engine, transmission and electrical systems."}</span></li>
 <li><b>Everything in writing</b><span>Repairs, promises and disclosures go on the ${private_?'bill of sale':'bill of sale'}. Spoken promises don't count.</span></li>
 <li><b>A history that adds up</b><span>The Carfax, the service records and what we found should tell the same story.</span></li></ol>
-<div class="whow"><b>How to use this report</b><span>Share it with the ${who}. Go through the "Not normal" list together and agree how each item will be handled before you sign. If anything is listed under "Major findings", that is the reason to walk away.</span></div>`;
-  const lastFound=found[found.length-1]||fh;lastFound.after(edu);
+<div class="whow"><b>How to use this report</b><span>Share it with the ${who}. Go through the negotiation list together and agree how each item will be handled before you sign. Anything marked "Walk-away reason" is the reason to walk away.</span></div>`;
+
   /* technical details */
   const tech=mk('section','rp wtech');tech.id='s-tech';tech.innerHTML='<h2 class="rs">Technical details</h2><p class="wlead">The readings behind this report. Tap a topic to open it.</p>';
   const wrap=(node)=>{if(!node)return;const h=node.querySelector(':scope>h2.rs');const txt=h?h.textContent.replace(/\s+/g,' ').trim():'Details';const info=TECH_INFO.find(([re])=>re.test(txt));
     const d=mk('details','tsec');if(node.id){d.id=node.id;node.removeAttribute('id')}
-    const title=(info&&info[1])||(h?h.childNodes[0].textContent.trim():txt);
+    const title=/appendix/i.test(txt)&&h&&h.querySelector('.k')?'Original: '+h.querySelector('.k').textContent.trim():(info&&info[1])||(h?h.childNodes[0].textContent.trim():txt);
     d.appendChild(mk('summary','',`<span class="tt">${title.replace(/</g,'&lt;')}</span>${info&&info[2]?`<span class="ti">${info[2].replace(/</g,'&lt;')}</span>`:''}`));
     if(h&&!/appendix/i.test(txt))h.remove();else if(h){h.classList.add('tsub')}
     const body=mk('div','tbody');while(node.firstChild)body.appendChild(node.firstChild);d.appendChild(body);node.remove();tech.appendChild(d)};
-  const order=[byHead(/at a glance/i),byHead(/inspector'?s summary/i),r.querySelector('#s-rights'),r.querySelector('#s-paint')];
+  r.appendChild(edu);
+  const order=[edu,byHead(/at a glance/i),byHead(/inspector'?s summary/i),r.querySelector('#s-rights'),r.querySelector('#s-paint')];
   const hist=r.querySelector('#s-history');
   order.forEach(wrap);
   if(hist){const subs=[...hist.querySelectorAll(':scope>.sec[id]')];wrap(hist);subs.forEach(x=>{x.remove();wrap(x)})}
@@ -1873,7 +2042,7 @@ async function buildWebHTML(){
   webSimplify(r,v('seller')==='private');
   r.querySelectorAll('section.appx').forEach(sec=>{const pgs=[...sec.querySelectorAll('.pg')];if(!pgs.length)return;const d=document.createElement('details');d.className='appd';d.innerHTML=`<summary>Show the original (${pgs.length} page${pgs.length>1?'s':''})</summary>`;pgs.forEach(p=>d.appendChild(p));sec.appendChild(d)});
   const vk=(r.querySelector('.verdict')||{}).className||'';const vcls=/\bno\b/.test(vk)?'v-no':/\bfix\b/.test(vk)?'v-fix':'v-yes';
-  const links=[['s-verdict','Verdict',vcls],['s-photos','Photos'],['s-found','What we found'],['s-deal','Good deal'],['s-tech','Details'],['s-thanks','Your discount']].filter(([id])=>r.querySelector('#'+id));
+  const links=[['s-verdict','Verdict',vcls],['s-photos','Photos'],['s-list','Negotiation list'],['s-match','Carfax match'],['s-scan','Battery & scan'],['s-tech','Details'],['s-thanks','Your discount']].filter(([id])=>r.querySelector('#'+id));
   const nav=`<nav class="wnav">${links.map(([id,l,c])=>`<a href="#${id}"${c?` class="${c}"`:''}>${l}</a>`).join('')}</nav>`;
   const wa=String(v('bizPhone')).replace(/\D/g,'');const waN=wa.length===10?'1'+wa:wa;
   const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
@@ -2073,7 +2242,7 @@ function notesHTML(notes){let h='',list=[];const flush=()=>{if(list.length){h+='
 
 /* ---------- save / load ---------- */
 function snapshot(media){const o={v:7,fields:{},paint,codes,accidents,services,cf,batx,pub,scx};FIELDS.forEach(f=>o.fields[f]=v(f));if(media){o.docs=docs;o.msgs=msgs;o.photos=photos;o.under=under;o.extras=extras}return o}
-function load(o){FIELDS.forEach(f=>{if(o.fields&&f in o.fields)$(f).value=o.fields[f]});paint=o.paint||[];codes=o.codes||[];accidents=o.accidents||[];services=o.services||[];costs=o.costs||{};cf=o.cf||cf;batx=o.batx||{};scx=o.scx||{};pub=o.pub||{};if((o.v||0)<7){if(v('tRepaint')==='220')$('tRepaint').value='200';if(v('tFiller')==='600')$('tFiller').value='350'}if(o.v<6&&!o.fields.verdict)$('verdict').value='auto';if(o.photos)photos=o.photos;if(o.under)under=o.under;if(o.extras)extras=o.extras;paintSlots();if(o.docs)docs=o.docs;if(o.msgs)msgs=o.msgs;drawDocs();render()}
+function load(o){FIELDS.forEach(f=>{if(o.fields&&f in o.fields)$(f).value=o.fields[f]});paint=o.paint||[];codes=o.codes||[];accidents=o.accidents||[];services=o.services||[];costs=o.costs||{};cf=o.cf||cf;batx=o.batx||{};scx=o.scx||{};pub=o.pub||{};dotsFromBoxes();if((o.v||0)<7){if(v('tRepaint')==='220')$('tRepaint').value='200';if(v('tFiller')==='600')$('tFiller').value='350'}if(o.v<6&&!o.fields.verdict)$('verdict').value='auto';if(o.photos)photos=o.photos;if(o.under)under=o.under;if(o.extras)extras=o.extras;paintSlots();if(o.docs)docs=o.docs;if(o.msgs)msgs=o.msgs;drawDocs();render()}
 function saveLocal(){try{localStorage.setItem('onsite310s-draft-v4',JSON.stringify(snapshot(false)))}catch(e){}}
 $('saveJob').onclick=()=>{const name=(['OnSite',v('year'),v('make'),v('model'),v('date')].filter(Boolean).join('-')||'OnSite-job').replace(/\s+/g,'-');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot(true))],{type:'application/json'}));a.download=name+'.json';a.click()};
 $('openJobBtn').onclick=()=>$('openJob').click();
@@ -2081,12 +2250,13 @@ $('openJob').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{load(
 let armed=false;
 $('newJob').onclick=()=>{if(!armed){armed=true;$('newJob').textContent='Tap again to clear';setTimeout(()=>{armed=false;$('newJob').textContent='New'},2500);return}
   armed=false;$('newJob').textContent='New';const keep=KEEP.map(k=>[k,v(k)]);pub={};
-  FIELDS.forEach(f=>{const el=$(f);el.value=el.tagName==='SELECT'?el.options[0].value:''});keep.forEach(([k,x])=>$(k).value=x);$('date').value=new Date().toLocaleDateString('en-CA');
+  FIELDS.forEach(f=>{const el=$(f);el.value=el.tagName==='SELECT'?el.options[0].value:''});keep.forEach(([k,x])=>$(k).value=x);$('dSame').checked=true;syncDots();$('date').value=new Date().toLocaleDateString('en-CA');
   photos={};under=[];extras=[];paintSlots();docs={};rawDocs={};msgs={};paint=[];codes=[];accidents=[];services=[];costs={};cf={odo:[],provinces:[],lastOdo:null,stolen:''};batx={};scx={};drawDocs();render()};
 $('webBtn').onclick=async()=>{const {html,title}=await buildWebHTML();
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=(title.replace(/[^\w -]+/g,'').replace(/\s+/g,'-')||'OnSite-report')+'.html';document.body.appendChild(a);a.click();a.remove();
 };
 $('printBtn').onclick=()=>{const standalone=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(standalone&&pub.url){window.open(pdfHref(pub.url),'_blank');return}const veh=[v('year'),v('make'),v('model')].filter(Boolean).join(' ');const old=document.title;document.title=('OnSite 310S Inc. Inspection - '+veh+(v('client')?' - '+v('client'):'')).trim();window.print();setTimeout(()=>document.title=old,500)};
+$('dSame').addEventListener('change',()=>{if(!$('dSame').checked)['FL','FR','RL','RR'].forEach(k=>{if(!v('d'+k))$('d'+k).value=v('dAll')});syncDots();schedule()});
 document.querySelectorAll('.editor input:not([type=file]),.editor select,.editor textarea').forEach(el=>{if(!el.closest('.rt,.extras'))el.addEventListener('input',()=>schedule(el.id==='tRepaint'||el.id==='tFiller'))});
 
 buildSlots();paintSlots();
