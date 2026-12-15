@@ -221,7 +221,7 @@ ol.next li::before{content:counter(n);font:800 15pt/1 var(--display);color:var(-
 details.chk>summary{cursor:pointer;font:600 12.5px/1.2 var(--body);color:var(--e-muted);padding:4px 0}
 details.chk[open]>summary{margin-bottom:6px}
 .dots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.dots[hidden]{display:none}.bk{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}.bk .hint{flex:1 1 100%;margin:0}#bkList[hidden]{display:none}#bkList{display:grid;gap:6px;margin-bottom:10px}#bkList button{display:grid;gap:2px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #c9d2d6;background:#fff;font:inherit;cursor:pointer}#bkList button b{font-size:15px}#bkList button small{color:#5d6b72}#bkList button.done{opacity:.55}#bkList .bkx{font-size:13px;color:#5d6b72}.bk button{flex:none;padding:10px 14px;border-radius:10px;font-weight:600}#bkTxt[hidden]{display:none}.dsame{display:flex!important;align-items:center;gap:8px;margin:8px 0;font-size:14px;flex-direction:row!important}.dsame input{width:22px;height:22px;margin:0;flex:none}
+.dots[hidden]{display:none}.gem{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.gem button{padding:9px 12px;border-radius:10px;font-weight:600}.gem span{flex:1 1 100%;font-size:12.5px;color:#5d6b72}.bk{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}.bk .hint{flex:1 1 100%;margin:0}#bkList[hidden]{display:none}#bkList{display:grid;gap:6px;margin-bottom:10px}#bkList button{display:grid;gap:2px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #c9d2d6;background:#fff;font:inherit;cursor:pointer}#bkList button b{font-size:15px}#bkList button small{color:#5d6b72}#bkList button.done{opacity:.55}#bkList .bkx{font-size:13px;color:#5d6b72}.bk button{flex:none;padding:10px 14px;border-radius:10px;font-weight:600}#bkTxt[hidden]{display:none}.dsame{display:flex!important;align-items:center;gap:8px;margin:8px 0;font-size:14px;flex-direction:row!important}.dsame input{width:22px;height:22px;margin:0;flex:none}
 .dots label small{font:500 11px/1 var(--mono);color:var(--e-muted)}
 .big{font:600 18px/1.3 var(--body)!important;padding:10px 12px!important}
 .flow{display:grid;gap:8px}
@@ -513,8 +513,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <button id="saveJob" type="button">Save job</button>
     <button id="openJobBtn" type="button">Open job</button>
     <input type="file" id="openJob" accept=".json,application/json" hidden>
-    <button id="newJob" type="button">New</button>
-    <button id="freshBtn" type="button" title="Loads the newest app and clears the current job. Keeps your settings, PIN and sent reports.">Fresh start</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v46</span>
+    <button id="freshBtn" class="go" type="button" title="Clears this job and loads the newest app. Keeps your settings, PIN and sent reports.">New customer</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v47</span>
   </div>
   <nav id="flowNav" aria-label="Steps"></nav>
   <div class="panels">
@@ -567,8 +566,9 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
 
     <details class="p" id="st4" open><summary>4 · Notes &amp; summary</summary><div class="pb">
       <textarea id="nOverall" class="dnote" rows="3" placeholder="Overall and negotiation points: what should be fixed, what is money off, test drive, anything else. Tap the mic and talk."></textarea>
-      <div class="ai"><button type="button" id="aiBtn">Write summary with Claude</button><span id="aiMsg">Claude reads your PDFs and your notes, follows your rules, and fills in the box below. Takes about 1 to 2 minutes.</span></div>
-      <textarea id="summary" style="min-height:260px" placeholder="Claude's summary appears here. You can edit it before sending. Layout:
+      <div class="ai"><button type="button" id="aiBtn">Write summary with Gemini</button><span id="aiMsg">Gemini reads your 4 PDFs and your notes, and writes a short summary built around negotiation points. Takes about 10 to 30 seconds.</span></div>
+      <div class="gem"><button type="button" id="gemCopy" class="alt">Copy prompt &amp; open Gemini</button><button type="button" id="gemPaste" class="alt">Paste Gemini's answer</button><span>Or do it in the Gemini app: tap Copy, paste in Gemini, attach your 4 PDFs, send. Copy Gemini's answer, come back and tap Paste.</span></div>
+      <textarea id="summary" style="min-height:260px" placeholder="The summary appears here. You can edit it before sending. Layout:
 SUMMARY:
 - Overall picture of the car
 MAJOR FINDINGS:
@@ -1704,7 +1704,7 @@ function render(){try{updateFlow()}catch(e){}
   const said=(sumParts().rec.match(/^(not recommended|recommended if fixed|recommended)/i)||[])[1];const saidK=said?{'not recommended':'no','recommended if fixed':'fix','recommended':'yes'}[said.toLowerCase()]:null;
   $('verdictWhy').textContent=`Auto verdict: ${{yes:'Recommended',fix:'Recommended if fixed',no:'Not recommended'}[rec.auto]}.`+(v('verdict')!=='auto'&&v('verdict')!==rec.auto?' You have overridden it.':'')+(saidK&&saidK!==rec.k?` Your summary says "${said}". Change the setting above if that's the one you want.`:'');
   const lowCodes=codes.filter(c=>c.code&&!c.include);
-  $('negPreview').innerHTML=(neg.checks.length?`<p class="res warn"><b>Claude wants you to confirm:</b><br>${neg.checks.map(c=>'• '+esc(c)).join('<br>')}<br><small>These don't go in the report. Fix the summary, then delete the CHECK lines.</small></p>`:'')+(listItems(neg).length||neg.good.length?`<div class="hint" style="margin-top:4px"><b>Negotiation list the customer will see:</b>${listItems(neg).length?`<ol style="margin:4px 0 6px 18px;padding:0">${listItems(neg).map(({i,t})=>`<li>${esc(i.title)} <small>(${esc(t[0])})</small></li>`).join('')}</ol>`:' nothing to negotiate.<br>'}<b>The good:</b> ${neg.good.map(g=>esc(g.title||g.text)).join(' · ')||'none'}</div>`:'');
+  $('negPreview').innerHTML=(neg.checks.length?`<p class="res warn"><b>Please confirm (not shown to the customer):</b><br>${neg.checks.map(c=>'• '+esc(c)).join('<br>')}<br><small>These don't go in the report. Fix the summary, then delete the CHECK lines.</small></p>`:'')+(listItems(neg).length||neg.good.length?`<div class="hint" style="margin-top:4px"><b>Negotiation list the customer will see:</b>${listItems(neg).length?`<ol style="margin:4px 0 6px 18px;padding:0">${listItems(neg).map(({i,t})=>`<li>${esc(i.title)} <small>(${esc(t[0])})</small></li>`).join('')}</ol>`:' nothing to negotiate.<br>'}<b>The good:</b> ${neg.good.map(g=>esc(g.title||g.text)).join(' · ')||'none'}</div>`:'');
   $('vehline').innerHTML=veh||v('vin')?`<p class="vehline">${esc(veh||'Vehicle')}<small>${v('vin')?'VIN '+esc(v('vin').toUpperCase()):''}${km?' · '+km.toLocaleString()+' km':''}</small></p>`:'<p class="hint">The year, make, model, VIN and km fill in from the Carfax.</p>';
   if(noCF&&!v('vin'))$('vehline').innerHTML+='<p class="res warn">No Carfax loaded. Add the VIN and km under "Check what the PDFs gave me".</p>';
 
@@ -2067,7 +2067,8 @@ function webSimplify(r,private_){
     if(h&&!/appendix/i.test(txt))h.remove();else if(h){h.classList.add('tsub')}
     const body=mk('div','tbody');while(node.firstChild)body.appendChild(node.firstChild);d.appendChild(body);node.remove();tech.appendChild(d)};
   r.appendChild(edu);
-  const order=[edu,byHead(/at a glance/i),byHead(/inspector'?s summary/i),r.querySelector('#s-rights'),r.querySelector('#s-paint')];
+  const insp=byHead(/inspector'?s summary/i);
+  const order=[edu,byHead(/at a glance/i),r.querySelector('#s-rights'),r.querySelector('#s-paint')];
   const hist=r.querySelector('#s-history');
   order.forEach(wrap);
   if(hist){const subs=[...hist.querySelectorAll(':scope>.sec[id]')];wrap(hist);subs.forEach(x=>{x.remove();wrap(x)})}
@@ -2076,6 +2077,8 @@ function webSimplify(r,private_){
   /* photos right under the verdict */
   const ph=r.querySelector('#s-photos');
   if(ph&&verdict){const box=mk('div','sec wphotos');ph.removeAttribute('id');box.id='s-photos';while(ph.firstChild)box.appendChild(ph.firstChild);ph.remove();verdict.after(box);const wn=box.querySelector('.wnote');if(wn)wn.textContent=' \u00b7 tap a photo to see it full screen'}
+  /* the inspector's short summary is what customers read first: keep it open, right before the negotiation list */
+  if(insp&&!insp.querySelector('.empty')){insp.id='s-summary';const l=r.querySelector('#s-list');if(l)l.before(insp);else if(verdict)verdict.after(insp)}else if(insp)wrap(insp);
   const anchor=r.querySelector('#s-thanks')||r.querySelector('section.end');
   anchor?anchor.before(tech):r.appendChild(tech);
 }
@@ -2227,19 +2230,36 @@ async function aiRun(pin,body,fb){const ctl=new AbortController(),to=setTimeout(
     if(stop==='refusal')throw new Error('Claude declined to write this one. Write the summary by hand this time and send me a screenshot.');
     if(stop==='max_tokens')throw new Error('The answer was cut off. Tap the button again.');
     return text.trim()}finally{clearTimeout(to)}}
+/* Gemini (Dec 15, 2026, Nigel's choice: faster). The prompt is kept private on the report server. */
+const geminiParts=c=>c.map(b=>b.type==='text'?{text:b.text}:b.type==='document'||b.type==='image'?{inline_data:{mime_type:b.source.media_type,data:b.source.data}}:null).filter(Boolean);
+const sumOK=t=>/MAJOR FINDINGS:/i.test(t)&&/NOT NORMAL:/i.test(t)&&/RECOMMENDATION:/i.test(t);
+function putSummary(t){const prev=v('summary');const ta=$('summary');ta.value=t.replace(/\*\*/g,'').replace(/^```\w*\s*|\s*```$/g,'').trim();ta.dispatchEvent(new Event('input',{bubbles:true}));if(prev.trim())window._aiPrev=prev;saveLocal()}
+let gemPrompt='';async function gemPromptGet(){if(gemPrompt)return gemPrompt;const r=await bkApi('/api/gemini-prompt');if(!r.ok)throw new Error(r.status===404?'The Gemini prompt isn\'t on the report server yet.':'Server error '+r.status+'.');gemPrompt=(await r.json()).prompt||'';return gemPrompt}
+function gemNotesText(){const veh=[v('year'),v('make'),v('model')].filter(Boolean).join(' ');return (veh?`Vehicle: ${veh}${v('km')?', '+v('km')+' km':''}\n`:'')+'Inspection date: '+(v('date')||'today')+'\n\nMy notes:\n'+aiNotes()}
+setTimeout(()=>{if(srvBase()&&srvPin())gemPromptGet().catch(()=>{})},1500);
+$('gemCopy').onclick=()=>{const b=$('gemCopy'),m=$('aiMsg');
+  const txt=gemPromptGet().then(p=>p+'\n\n'+gemNotesText());
+  const done=ok=>{b.textContent=ok?'Copied ✓ Paste it in Gemini':'Copy failed. Try again';setTimeout(()=>b.textContent='Copy prompt & open Gemini',3000)};
+  let p;try{if(window.ClipboardItem&&navigator.clipboard.write)p=navigator.clipboard.write([new ClipboardItem({'text/plain':txt.then(t=>new Blob([t],{type:'text/plain'}))})]);else p=txt.then(t=>navigator.clipboard.writeText(t))}catch(e){p=txt.then(t=>navigator.clipboard.writeText(t))}
+  p.then(()=>{done(true);m.textContent='Prompt copied. In Gemini: paste, attach your 4 PDFs, send. Then copy the answer and tap Paste.';try{window.open('https://gemini.google.com/app','_blank','noopener')}catch(e){}},e=>{done(false);m.textContent=(e&&e.message)||'Could not copy the prompt.'})};
+$('gemPaste').onclick=async()=>{const m=$('aiMsg');let t='';try{t=await navigator.clipboard.readText()}catch(e){}
+  if(!t){m.textContent='Nothing to paste. In Gemini, tap Copy under the answer first.';return}
+  if(!sumOK(t)){m.textContent='That doesn\'t look like the summary (it needs SUMMARY, NOT NORMAL and RECOMMENDATION). Copy Gemini\'s whole answer and tap Paste again.';return}
+  putSummary(t);m.textContent='Pasted ✓ Read it over, check the CHECK lines, and edit anything before sending.'};
 let aiBusy=false,aiArmed=0;
 $('aiBtn').onclick=async()=>{if(aiBusy)return;const b=$('aiBtn'),m=$('aiMsg');
   if(!srvBase()){m.textContent='Set the report server address in Settings first.';return}
-  if(v('summary').trim()&&Date.now()-aiArmed>6000){aiArmed=Date.now();b.textContent='Replace your summary? Tap again';setTimeout(()=>{if(!aiBusy)b.textContent='Write summary with Claude'},6000);return}
-  let pin=srvPin();if(!pin){pin=(prompt('Enter your report PIN (asked once on this phone)')||'').trim();if(!pin)return;srvPinSet(pin)}
-  aiBusy=true;b.disabled=true;b.textContent='Working…';m.textContent='Sending your PDFs and notes…';
-  try{const body={model:AI_MODEL,max_tokens:16000,stream:true,output_config:{effort:'high'},messages:[{role:'user',content:await aiContent()}]};
-    let t;try{t=await aiRun(pin,body,true)}catch(e){if(e.status===400&&/fallback|beta/i.test(e.message))t=await aiRun(pin,body,false);else throw e}
-    if(!/MAJOR FINDINGS:/i.test(t)||!/RECOMMENDATION:/i.test(t))throw new Error('The answer came back in the wrong format. Tap the button again.');
-    const prev=v('summary');const ta=$('summary');ta.value=t;ta.dispatchEvent(new Event('input',{bubbles:true}));
-    m.textContent='Done ✓ Read it over, check the CHECK lines, and edit anything before sending.';if(prev.trim())window._aiPrev=prev;
-  }catch(e){if(e.status===401){srvPinSet('');m.textContent='Wrong PIN. Tap the button and enter it again.'}else m.textContent=(e.name==='AbortError'?'Claude took too long. Tap the button again.':(e.message||String(e)))+(e.status===401?'':' Your notes are still here. Tap the button to try again.')}
-  finally{aiBusy=false;b.disabled=false;b.textContent='Write summary with Claude'}};
+  if(v('summary').trim()&&Date.now()-aiArmed>6000){aiArmed=Date.now();b.textContent='Replace your summary? Tap again';setTimeout(()=>{if(!aiBusy)b.textContent='Write summary with Gemini'},6000);return}
+  aiBusy=true;b.disabled=true;b.textContent='Working…';m.textContent='Sending your PDFs and notes to Gemini…';const t0=Date.now();const tick=setInterval(()=>{m.textContent='Gemini is reading your PDFs and notes… '+Math.round((Date.now()-t0)/1000)+'s'},1000);
+  try{const c=await aiContent();const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),120000);
+    let r;try{r=await bkApi('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({parts:geminiParts(c)}),signal:ctl.signal})}finally{clearTimeout(to)}
+    const d=await r.json().catch(()=>({}));
+    if(r.status===404)throw new Error('Gemini isn\'t on the report server yet. Use "Copy prompt & open Gemini" below.');
+    if(!r.ok)throw new Error((d.error||('Server error '+r.status))+(r.status===503?'':' Tap the button to try again, or use the Gemini app below.'));
+    const t=String(d.text||'');if(!sumOK(t))throw new Error('Gemini answered in the wrong format. Tap the button again.');
+    putSummary(t);m.textContent='Done ✓ in '+Math.round((Date.now()-t0)/1000)+'s. Read it over, check the CHECK lines, and edit anything before sending.';
+  }catch(e){m.textContent=e.name==='AbortError'?'Gemini took too long. Tap the button again, or use the Gemini app below.':(e.message||String(e))}
+  finally{clearInterval(tick);aiBusy=false;b.disabled=false;b.textContent='Write summary with Gemini'}};
 $('pubClose').onclick=()=>$('pubm').hidden=true;
 $('pubCopy').onclick=()=>{const u=$('pubUrl').value;try{navigator.clipboard.writeText(u).then(()=>$('pubCopy').textContent='Copied',()=>{$('pubUrl').select()})}catch(e){$('pubUrl').select()}setTimeout(()=>$('pubCopy').textContent='Copy link',1600)};
 
@@ -2293,8 +2313,7 @@ $('saveJob').onclick=()=>{const name=(['OnSite',v('year'),v('make'),v('model'),v
 $('openJobBtn').onclick=()=>$('openJob').click();
 $('openJob').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{load(JSON.parse(await f.text()))}catch(err){$('openJobBtn').textContent='Not a saved job';setTimeout(()=>$('openJobBtn').textContent='Open job',2000)}e.target.value=''};
 let armed=false;
-$('newJob').onclick=()=>{if(!armed){armed=true;$('newJob').textContent='Tap again to clear';setTimeout(()=>{armed=false;$('newJob').textContent='New'},2500);return}
-  armed=false;$('newJob').textContent='New';resetJob()};
+
 function resetJob(){const keep=KEEP.map(k=>[k,v(k)]);pub={};
   FIELDS.forEach(f=>{const el=$(f);el.value=el.tagName==='SELECT'?el.options[0].value:''});keep.forEach(([k,x])=>$(k).value=x);$('dSame').checked=true;syncDots();$('date').value=new Date().toLocaleDateString('en-CA');
   photos={};under=[];extras=[];paintSlots();docs={};rawDocs={};msgs={};paint=[];codes=[];accidents=[];services=[];costs={};cf={odo:[],provinces:[],lastOdo:null,stolen:''};batx={};scx={};drawDocs();render()};
@@ -2346,18 +2365,18 @@ let restored=false;try{const d=localStorage.getItem('onsite310s-draft-v4');if(d)
 if(!restored){$('date').value=new Date().toLocaleDateString('en-CA');drawDocs()}
 if(!v('date'))$('date').value=new Date().toLocaleDateString('en-CA');
 render();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{});
 /* Fresh start: newest app + empty job. Keeps settings (KEEP fields), PIN and sent-report history. */
-let freshArmed=false;
+const APP_VER='v47';let freshArmed=false;
 $('freshBtn').onclick=async()=>{const b=$('freshBtn');
-  if(!freshArmed){freshArmed=true;b.textContent='Tap again: clears this job';setTimeout(()=>{freshArmed=false;if(b.textContent!=='Loading newest app…')b.textContent='Fresh start'},3000);return}
-  freshArmed=false;b.textContent='Loading newest app…';b.disabled=true;
-  try{armed=true;$('newJob').onclick();saveLocal()}catch(e){}
+  if(!freshArmed){freshArmed=true;b.textContent='Tap again to start fresh';setTimeout(()=>{freshArmed=false;if(b.textContent!=='Starting fresh…')b.textContent='New customer'},3000);return}
+  freshArmed=false;b.textContent='Starting fresh…';b.disabled=true;
+  try{resetJob();saveLocal()}catch(e){}
   try{localStorage.setItem('onsite310s-fresh','1')}catch(e){}
   try{if(navigator.serviceWorker){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}}catch(e){}
   try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   location.replace(location.pathname+'?fresh='+Date.now())};
-try{if(localStorage.getItem('onsite310s-fresh')){localStorage.removeItem('onsite310s-fresh');const n=$('appVer');n.textContent='v39 · Fresh start ✓';n.style.color='#2e8b57';setTimeout(()=>{n.textContent='v39';n.style.color=''},6000);if(location.search)history.replaceState(null,'',location.pathname)}}catch(e){}
+try{if(localStorage.getItem('onsite310s-fresh')){localStorage.removeItem('onsite310s-fresh');const n=$('appVer');n.textContent=APP_VER+' · Fresh ✓ Ready for a new customer';n.style.color='#2e8b57';setTimeout(()=>{n.textContent=APP_VER;n.style.color=''},6000);if(location.search)history.replaceState(null,'',location.pathname)}}catch(e){}
 window.__test={ingest,buildWebHTML};
 </script>
 </body>
