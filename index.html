@@ -513,7 +513,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <button id="saveJob" type="button">Save job</button>
     <button id="openJobBtn" type="button">Open job</button>
     <input type="file" id="openJob" accept=".json,application/json" hidden>
-    <button id="freshBtn" class="go" type="button" title="Clears this job and loads the newest app. Keeps your settings, PIN and sent reports.">New customer</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v47</span>
+    <button id="freshBtn" class="go" type="button" title="Clears this job and loads the newest app. Keeps your settings, PIN and sent reports.">New customer</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v48</span>
   </div>
   <nav id="flowNav" aria-label="Steps"></nav>
   <div class="panels">
@@ -1698,7 +1698,6 @@ function render(){try{updateFlow()}catch(e){}
   const mins=tr.filter(t=>t.mm!=null).map(t=>t.mm),minT=mins.length?Math.min(...mins):null;const ages=tr.filter(t=>t.age!=null).map(t=>t.age),oldest=ages.length?Math.max(...ages):null;
   const bat={voltage:v('bV'),cca:num(v('bCCA')),rated:num(v('bRated')),soh:num(v('bSOH')),soc:batx.soc,charging:v('bChg'),result:v('bRes')};const bst=batteryStatus(bat,FAIL_SOH());
   const svcFlags=sa.issues.filter(i=>i.sev==='flag').length,svcN=sa.issues.filter(i=>i.sev!=='info').length;
-  const omv=v('seller')==='private'?[]:omvicItems(x,sa,active);
   const neg=buildNegotiation(x,active,sa,bat,bst,tr,minT,oldest,km,noCF);const ask=num(v('asking'));
   const rec=recommend(x,neg,sa,noCF);
   const said=(sumParts().rec.match(/^(not recommended|recommended if fixed|recommended)/i)||[])[1];const saidK=said?{'not recommended':'no','recommended if fixed':'fix','recommended':'yes'}[said.toLowerCase()]:null;
@@ -1728,19 +1727,6 @@ function render(){try{updateFlow()}catch(e){}
   <div class="sec" id="s-list"><h2 class="rs">Your negotiation list</h2><p class="legend" style="margin:-4px 0 10px">${listItems(neg).length?`Bring this to the ${who}. Go top to bottom, and get every answer in writing before you sign.`:''}</p>${listHTML(neg,who)}</div>
   ${docs.carfax||accidents.length||paint.length?`<div class="sec" id="s-match"><h2 class="rs">Does the Carfax match?</h2><p class="legend" style="margin:-4px 0 10px">We checked the Carfax against the paint readings, the computer scan and the odometer.</p>${matchHTML(carfaxMatch(x,codes,noCF,km,kmNow,sa))}</div>`:''}
   ${bst||docs.scan||codes.length?`<div class="sec" id="s-scan"><h2 class="rs">Battery and computer scan, in plain words</h2><p class="legend" style="margin:-4px 0 10px">What the battery test and the car's computers told us, and whether it matters.${scx.systems?` ${scx.systems} systems scanned.`:''}${scx.mil?` Check engine light ${esc(scx.mil)}.`:''}</p>${scanPlainHTML(codes,{...bat,soc:batx.soc},bst,accidents.length>0,!!(docs.scan||codes.length),noCF)}</div>`:''}
-  ${v('seller')==='private'?`<div class="sec" id="s-rights"><h2 class="rs">Buying privately in Ontario</h2><div class="rights">
-      <div><b>No OMVIC protection</b>Dealer disclosure rules and the 90-day right to cancel only apply to OMVIC-registered dealers.</div>
-      <div><b>Get the UVIP</b>By law the seller must give you a Used Vehicle Information Package, with all pages: ownership history, liens and past odometer readings.</div>
-      <div><b>Buy it with a safety certificate</b>We only recommend buying this car once it has a Safety Standards Certificate. You also need one to put plates on it.</div>
-      <div><b>Watch for curbsiders</b>Unregistered dealers posing as private sellers. If the seller's name isn't on the ownership, ask why.</div></div></div>`
-  :`<div class="sec" id="s-rights"><h2 class="rs">Your rights with an Ontario dealer</h2><p class="legend" style="margin:-4px 0 10px">Ontario's Motor Vehicle Dealers Act (enforced by OMVIC) requires dealers to disclose certain facts in writing on the bill of sale. Telling you out loud doesn't count.</p>
-    ${omv.length?`<h3 class="rs" style="font-size:12pt">Must be written on the bill of sale, based on our findings</h3><div class="fcards">${omv.map(o=>`<div class="fc omv"><div class="fi">${ICON('doc')}</div><div class="fb"><div class="fh"><b>${esc(o.t)}</b><span class="fs">Disclose</span></div><p>${esc(o.w)}</p></div></div>`).join('')}</div>`:''}
-    <div class="callout g"><b>Buy it with a safety certificate</b>We only recommend buying this car with a Safety Standards Certificate, not as-is, and with an extended warranty. A certificate means the car met Ontario's minimum standard on the day it was inspected. It is not a warranty, and it is valid for 36 days.</div>
-    <div class="rights">
-      <div><b>90 days to cancel</b>If the dealer didn't disclose the distance driven, the make, model and year, past use as a daily rental, police, emergency, taxi or limo, a salvage / rebuilt / irreparable brand, or a total loss, you can cancel within 90 days.</div>
-      <div><b>All-in price</b>The advertised price must include every fee except HST and licensing.</div>
-      <div><b>No cooling-off period</b>Once you sign, the deal is done. Read the bill of sale and check the disclosures before you sign.</div>
-      <div><b>Check registration</b>Every dealer and salesperson must be registered with OMVIC. You can look them up at omvic.ca.</div></div></div>`}
   </section>`;
   function negCard(i,n,g){return `<div class="fc ${g}${i.how==='money'?' money':''}"><div class="fi">${ICON(i.key)}</div><div class="fb"><div class="fh"><b>${esc(i.title)}</b><span class="fs">${g==='walk'?'Major':g==='fix'?(i.how==='money'?'Money off':'Ask to fix'):'Know'}</span></div><p>${esc(i.why)}</p>${i.chips&&i.chips.length?`<div class="chips">${i.chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}</div></div>`}
 
@@ -2066,9 +2052,8 @@ function webSimplify(r,private_){
     d.appendChild(mk('summary','',`<span class="tt">${title.replace(/</g,'&lt;')}</span>${info&&info[2]?`<span class="ti">${info[2].replace(/</g,'&lt;')}</span>`:''}`));
     if(h&&!/appendix/i.test(txt))h.remove();else if(h){h.classList.add('tsub')}
     const body=mk('div','tbody');while(node.firstChild)body.appendChild(node.firstChild);d.appendChild(body);node.remove();tech.appendChild(d)};
-  r.appendChild(edu);
   const insp=byHead(/inspector'?s summary/i);
-  const order=[edu,byHead(/at a glance/i),r.querySelector('#s-rights'),r.querySelector('#s-paint')];
+  const order=[byHead(/at a glance/i),r.querySelector('#s-paint')];
   const hist=r.querySelector('#s-history');
   order.forEach(wrap);
   if(hist){const subs=[...hist.querySelectorAll(':scope>.sec[id]')];wrap(hist);subs.forEach(x=>{x.remove();wrap(x)})}
@@ -2367,7 +2352,7 @@ if(!v('date'))$('date').value=new Date().toLocaleDateString('en-CA');
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{});
 /* Fresh start: newest app + empty job. Keeps settings (KEEP fields), PIN and sent-report history. */
-const APP_VER='v47';let freshArmed=false;
+const APP_VER='v48';let freshArmed=false;
 $('freshBtn').onclick=async()=>{const b=$('freshBtn');
   if(!freshArmed){freshArmed=true;b.textContent='Tap again to start fresh';setTimeout(()=>{freshArmed=false;if(b.textContent!=='Starting fresh…')b.textContent='New customer'},3000);return}
   freshArmed=false;b.textContent='Starting fresh…';b.disabled=true;
