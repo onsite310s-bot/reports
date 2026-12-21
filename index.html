@@ -514,7 +514,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <button id="saveJob" type="button">Save job</button>
     <button id="openJobBtn" type="button">Open job</button>
     <input type="file" id="openJob" accept=".json,application/json" hidden>
-    <button id="freshBtn" class="go" type="button" title="Clears this job and loads the newest app. Keeps your settings, PIN and sent reports.">New customer</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v53</span>
+    <button id="freshBtn" class="go" type="button" title="Clears this job and loads the newest app. Keeps your settings, PIN and sent reports.">New customer</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v54</span>
   </div>
   <nav id="flowNav" aria-label="Steps"></nav>
   <div class="panels">
@@ -1885,7 +1885,50 @@ function initWeb(root){
   if(root.classList&&root.classList.contains('web')&&'IntersectionObserver' in window){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});root.querySelectorAll('h2.rs').forEach(h=>{if(h.querySelector('em'))return;const t=h.lastChild;if(!t||t.nodeType!==3)return;const m=t.textContent.match(/^(.*\s)(\S+)\s*$/);if(!m)return;const em=doc.createElement('em');em.textContent=m[2];t.textContent=m[1];h.insertBefore(em,t.nextSibling)});root.querySelectorAll('.sec,.verdict,.t2,ol.neg li,.diag,.bands,.fc,.wsteps li,.whow,details.tsec,.heroimg,.thx>div').forEach(el=>{el.classList.add('rv');const sib=[...el.parentNode.children].filter(c=>c.classList.contains('rv'));el.style.setProperty('--rd',Math.min(sib.indexOf(el),5)*0.08+'s');io2.observe(el)});
     const pb=doc.createElement('div');pb.className='wprog';doc.body.appendChild(pb);const upd=()=>{const h=doc.documentElement;const m=h.scrollHeight-h.clientHeight;pb.style.transform='scaleX('+(m>0?Math.min(1,h.scrollTop/m):0)+')'};doc.addEventListener('scroll',upd,{passive:true});upd()}
 }
-const WEB_CSS=`/* short report (Dec 21 2026): compact talk-about list */
+const WEB_CSS=`/* story mode (Dec 21 2026): tap-through quick version */
+html.sy-lock,html.sy-lock body{overflow:hidden}
+.sy{position:fixed;inset:0;z-index:1000;background:#08090b;color:#f1efe9;font-family:Inter,system-ui,-apple-system,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.sy[hidden]{display:none}
+.sy::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 50% at 85% 0%,rgba(201,163,91,.18),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(80,100,135,.16),transparent 70%);pointer-events:none}
+.sy-bars{position:absolute;top:calc(12px + env(safe-area-inset-top));left:14px;right:14px;display:flex;gap:4px;z-index:3}
+.sy-bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}.sy-bars b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.sy-top{position:absolute;top:calc(24px + env(safe-area-inset-top));left:16px;right:8px;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.sy-lab{font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.72)}
+.sy-x{background:none;border:0;color:#fff;font-size:20px;width:44px;height:44px;cursor:pointer;opacity:.85}
+.sy-card{position:absolute;inset:0;max-width:520px;margin:0 auto;padding:calc(78px + env(safe-area-inset-top)) 24px calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:scale(.985);transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1),visibility 0s .45s;overflow:hidden}
+.sy-card.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.sy-card>*{opacity:0;transform:translateY(18px)}
+.sy-card.on>*{animation:syIn .7s cubic-bezier(.16,1,.3,1) forwards}
+.sy-card.on>*:nth-child(2){animation-delay:.07s}.sy-card.on>*:nth-child(3){animation-delay:.14s}.sy-card.on>*:nth-child(4){animation-delay:.21s}.sy-card.on>*:nth-child(5){animation-delay:.28s}.sy-card.on>*:nth-child(6){animation-delay:.35s}.sy-card.on>*:nth-child(7){animation-delay:.42s}
+@keyframes syIn{to{opacity:1;transform:none}}
+.sy-k{font:600 11px/1.3 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.sy-h{font:600 40px/1.02 "Inter Tight",Inter,sans-serif;letter-spacing:-.04em;margin:8px 0 0}.sy-h.sm{font-size:32px;line-height:1.08}
+.sy-h em,.sy-res b span{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:transparent;background:var(--gold,linear-gradient(135deg,#ecd49c,#cfa961 48%,#a88140));-webkit-background-clip:text;background-clip:text;padding-right:.08em}
+.sy-res b span{font-family:"Inter Tight",Inter,sans-serif;font-style:normal;font-weight:600;letter-spacing:-.03em}
+.sy-hero{height:38vh;max-height:300px;margin:calc(-78px - env(safe-area-inset-top)) -24px 22px;display:flex;align-items:flex-end;justify-content:center;font-size:110px;padding-bottom:18px;background:radial-gradient(120% 80% at 70% 20%,rgba(201,163,91,.32),transparent 60%),linear-gradient(180deg,#2a2d33,#08090b);position:relative}
+.sy-hero.img{padding:0}.sy-hero img{width:100%;height:100%;object-fit:cover;display:block}.sy-hero.img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,11,.55),transparent 35%,transparent 55%,#08090b)}
+.sy-res{margin-top:18px;padding:16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.sy-res b{display:flex;align-items:center;gap:10px;font:600 24px/1.1 "Inter Tight",Inter,sans-serif}
+.sy-res b i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold,#cfa961);color:#16110a;font:700 16px Inter,sans-serif}
+.sy-res.bad b i{background:#e5484d;color:#fff}.sy-res.ok b i{background:#3fb871;color:#06120b}
+.sy-res p{margin:8px 0 0;font-size:15px;line-height:1.5;color:rgba(241,239,233,.82)}
+.sy-card>.sy-num{position:absolute;right:20px;top:calc(206px + env(safe-area-inset-top));font:600 96px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.06em;opacity:0;transform:none;animation:none;pointer-events:none}
+.sy-card.on>.sy-num{animation:syNum .9s cubic-bezier(.16,1,.3,1) .2s forwards}@keyframes syNum{from{opacity:0;transform:translateY(30px)}to{opacity:.12;transform:none}}
+.sy-ic{height:140px;flex:none;border-radius:22px;margin-bottom:18px;display:grid;place-items:center;font-size:70px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08)}
+.sy-tag{align-self:flex-start;font:700 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:8px;margin:14px 0 10px;border:1px solid}
+.sy-tag.fix{background:rgba(240,178,50,.14);color:#f0b232;border-color:rgba(240,178,50,.4)}.sy-tag.off{background:rgba(111,179,224,.14);color:#6fb3e0;border-color:rgba(111,179,224,.4)}.sy-tag.wr{background:rgba(176,140,240,.14);color:#c0a4f5;border-color:rgba(176,140,240,.4)}.sy-tag.bad{background:rgba(229,72,77,.16);color:#ff7a7e;border-color:rgba(229,72,77,.5)}.sy-tag.info{background:rgba(255,255,255,.07);color:rgba(241,239,233,.75);border-color:rgba(255,255,255,.2)}
+.sy-why{font-size:17px;line-height:1.5;color:rgba(241,239,233,.88);margin:0}
+.sy-say{margin-top:auto;padding:16px;border-left:3px solid #cfa961;background:rgba(255,255,255,.05);border-radius:0 16px 16px 0}.sy-say .sy-k{display:block;margin-bottom:8px}.sy-say p{margin:0;font-size:17px;line-height:1.45;font-style:italic}
+.sy-ok{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}.sy-ok li{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:14px;background:rgba(79,182,124,.08);border:1px solid rgba(79,182,124,.25);font-size:15px;line-height:1.4}.sy-ok li i{font-style:normal;color:#7ee0a3;font-weight:700}.sy-ok b{font-weight:600}
+.sy-btns{margin-top:auto;display:grid;gap:10px}
+.sy-b{display:block;width:100%;text-align:center;padding:16px;border-radius:999px;font:600 16px Inter,sans-serif;border:0;cursor:pointer;text-decoration:none}
+.sy-b.b1{background:var(--gold,#cfa961);color:#16110a}.sy-b.b2{background:#1f8f55;color:#fff}.sy-b.b3{background:none;border:1px solid rgba(255,255,255,.25);color:#f1efe9}
+.sy-hint{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:11px;color:rgba(255,255,255,.42);transition:opacity .4s;pointer-events:none}.sy-hint.gone{opacity:0}
+.sy-quick{position:fixed;z-index:60;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(20,21,24,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#f1efe9;font:600 13px Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer}
+.sy-quick[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.sy-card,.sy-card>*,.sy-card.on>*{transition:none!important;animation:none!important;opacity:1;transform:none}.sy-card:not(.on){opacity:0}.sy-card.on>.sy-num{animation:none!important;opacity:.12}}
+@media print{#story,.sy-quick{display:none!important}}
+/* short report (Dec 21 2026): compact talk-about list */
 body.web .nlist2{gap:8px}body.web .nlist2 .ni{padding:12px;gap:10px;border-radius:14px}body.web .nlist2 .nt{font-size:12.5pt}body.web .nlist2 .nw{font-size:10.5pt;line-height:1.5}body.web .ntag{margin-top:6px}body.web .nsay{margin-top:7px;font-size:10.5pt;line-height:1.45;padding:5px 9px}
 body.web #s-verdict{padding:18px 18px}body.web .verdict .vdisc{font-size:9.5pt!important;margin:6px 0 0}
 html,body{height:auto}body.web{background:#0f1417;margin:0}body.web .report{box-shadow:none;margin:0 auto}
@@ -2080,6 +2123,49 @@ function webSimplify(r,private_){
   const anchor=r.querySelector('#s-thanks')||r.querySelector('section.end');
   anchor?anchor.before(tech):r.appendChild(tech);
 }
+/* Story mode (Nigel, Dec 21 2026): a short tap-through version at the top of the web report, like a phone story.
+   One card per thing to talk about, then the good, then the next step. Plain HTML and CSS built from the report data: no video, no AI. */
+function storyIcon(i){const t=(i.title||'')+' '+(i.why||''),k=String(i.key||'');
+  const T=[[/seat|interior|upholster|carpet|headliner/i,'💺'],[/\bkey|fob/i,'🔑'],[/light|lamp|bulb/i,'💡'],[/paper|title|lien|ownership|registration/i,'📄'],[/body|paint|bumper|filler|dent|scratch|panel/i,'🎨'],[/windshield|glass|window/i,'🪟']];
+  for(const [re,ic] of T)if(re.test(i.title||''))return ic;
+  const K=[[/^battery/,'🔋'],[/^charg/,'⚡'],[/^tire/,'🛞'],[/^brake/,'🛑'],[/^codes?\b|^code:/,'⚙️'],[/^leak/,'💧'],[/^susp|^steer/,'🔧'],[/^service|^maint/,'🧾'],[/^rust/,'🟤'],[/^glass/,'🪟'],[/^ac\b|^a\/c|^hvac/,'❄️'],[/^engine|^trans/,'⚙️'],[/^body|^paint|^accident|^repaint/,'🎨'],[/^title|^lien|^odo/,'📄']];
+  for(const [re,ic] of K)if(re.test(k))return ic;
+  for(const [re,ic] of T)if(re.test(t))return ic;
+  return '🔎'}
+function storyHTML(neg,o){
+  const L=listItems(neg||{walk:[],fix:[],aware:[],good:[]}),n=L.length,bad=L.some(x=>x.t[1]==='bad'),good=((neg&&neg.good)||[]).slice(0,5);
+  const words=String(o.veh||'Your car').trim().split(/\s+/),last=words.pop(),vh=(words.length?esc(words.join(' '))+' ':'')+`<em>${esc(last)}</em>`;
+  const meta=[o.date,o.km?Number(o.km).toLocaleString('en-CA')+' km':''].filter(Boolean).map(esc).join(' · ');
+  const cards=[];
+  cards.push([5500,'ONSITE 310S',`<div class="sy-hero${o.img?' img':''}">${o.img?`<img src="${o.img}" alt="">`:'<span>🚙</span>'}</div>${meta?`<span class="sy-k">${meta}</span>`:''}<h1 class="sy-h">${vh}</h1>
+    <div class="sy-res${bad?' bad':n?'':' ok'}"><b><i>${n?'!':'✓'}</i><span>${n?`${n} thing${n>1?'s':''} to talk about`:'Nothing major to talk about'}</span></b><p>${n?`${bad?'Including a serious concern. ':''}Tap through. Each card shows what we found and what to say to the ${o.who}.`:`We didn't find anything that needs fixing. Tap to see what checked out.`}</p></div>`]);
+  L.forEach(({i,t},k)=>{const len=String(i.why||'').length+String(i.say||'').length;
+    cards.push([Math.min(11000,5000+len*30),`${k+1} OF ${n}`,`<div class="sy-num">${k+1}</div><div class="sy-ic">${storyIcon(i)}</div><span class="sy-k">Talk about</span><h1 class="sy-h sm">${esc(i.title)}</h1><span class="sy-tag ${t[1]}">${esc(t[0])}</span>${i.why?`<p class="sy-why">${esc(i.why)}</p>`:''}${i.say?`<div class="sy-say"><span class="sy-k">Say this</span><p>"${esc(i.say)}"</p></div>`:''}`])});
+  if(good.length)cards.push([6000,'THE GOOD',`<span class="sy-k">What checked out</span><h1 class="sy-h">The <em>good</em></h1><ul class="sy-ok">${good.map(g=>{const t=String(g.title||''),x=String(g.text||''),dup=t&&x.toLowerCase().startsWith(t.toLowerCase());return `<li><i>✓</i><span>${t&&!dup?`<b>${esc(t)}</b> `:''}${esc(x)}</span></li>`}).join('')}</ul>`]);
+  cards.push([60000,'NEXT',`<span class="sy-k">You're ready</span><h1 class="sy-h">Bring this to the <em>${o.who}</em></h1><p class="sy-why">${n?`Go through the ${n>1?n+' points':'point'}, and get every answer in writing before you sign.`:'Get every promise in writing before you sign.'} The decision is yours.</p>
+    <div class="sy-btns"><button type="button" class="sy-b b1" data-sy="close">See the full report</button>${o.waN?`<a class="sy-b b2" href="https://wa.me/${o.waN}?text=${encodeURIComponent('Hi Nigel, I have a question about my inspection report'+(o.veh?' for the '+o.veh:''))}">Questions? WhatsApp Nigel</a>`:''}<button type="button" class="sy-b b3" data-sy="again">↻ Watch again</button></div>`]);
+  return `<div id="story" class="sy" hidden role="dialog" aria-modal="true" aria-label="Quick version of your report"><div class="sy-bars">${cards.map(()=>'<i><b></b></i>').join('')}</div><div class="sy-top"><span class="sy-lab">ONSITE 310S</span><button type="button" class="sy-x" data-sy="close" aria-label="Close">✕</button></div>${cards.map(([ms,lab,h])=>`<section class="sy-card" data-t="${ms}" data-lab="${esc(lab)}">${h}</section>`).join('')}<div class="sy-hint">Tap to continue · hold to pause</div></div><button type="button" class="sy-quick" hidden>▶ Quick version</button>`}
+/* runs inside the customer's page (stringified into the web report) */
+function initStory(doc){
+  var S=doc.getElementById('story'),Q=doc.querySelector('.sy-quick');if(!S)return;
+  var cards=[].slice.call(S.querySelectorAll('.sy-card')),bars=[].slice.call(S.querySelectorAll('.sy-bars b')),lab=S.querySelector('.sy-lab'),hint=S.querySelector('.sy-hint');
+  var i=0,el=0,dur=5000,t0=0,held=false,open=false,raf=0,down=0,dx=0,dy=0,key='st:'+location.pathname;
+  function bar(k,p){if(bars[k])bars[k].style.transform='scaleX('+p+')'}
+  function show(n){if(n<0)n=0;if(n>cards.length-1)n=cards.length-1;i=n;cards.forEach(function(c,k){c.classList.toggle('on',k===i)});bars.forEach(function(b,k){bar(k,k<i?1:0)});lab.textContent=cards[i].getAttribute('data-lab');dur=+cards[i].getAttribute('data-t')||5000;el=0;t0=performance.now();if(i>0&&hint)hint.classList.add('gone')}
+  function tick(now){if(!open)return;if(!held&&!doc.hidden)el+=now-t0;t0=now;var p=Math.min(1,el/dur);bar(i,p);if(p>=1&&i<cards.length-1)show(i+1);raf=requestAnimationFrame(tick)}
+  function openS(){open=true;S.hidden=false;if(Q)Q.hidden=true;doc.documentElement.classList.add('sy-lock');show(0);cancelAnimationFrame(raf);raf=requestAnimationFrame(function(n){t0=n;tick(n)});try{localStorage.setItem(key,'1')}catch(e){}}
+  function closeS(){open=false;S.hidden=true;cancelAnimationFrame(raf);doc.documentElement.classList.remove('sy-lock');if(Q)Q.hidden=false}
+  S.addEventListener('click',function(e){var b=e.target.closest('[data-sy]');if(!b)return;e.stopPropagation();if(b.getAttribute('data-sy')==='close')closeS();else show(0)});
+  S.addEventListener('pointerdown',function(e){if(e.target.closest('a,button'))return;down=Date.now();dx=e.clientX;dy=e.clientY;held=true});
+  S.addEventListener('pointerup',function(e){if(!down)return;var t=Date.now()-down;down=0;held=false;if(e.clientY-dy>90&&Math.abs(e.clientX-dx)<80){closeS();return}if(t>350)return;if(e.clientX<innerWidth/3)show(i-1);else if(i===cards.length-1)return;else show(i+1)});
+  S.addEventListener('pointercancel',function(){down=0;held=false});
+  S.addEventListener('contextmenu',function(e){e.preventDefault()});
+  doc.addEventListener('keydown',function(e){if(!open)return;if(e.key==='Escape')closeS();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+  if(Q)Q.onclick=openS;
+  window.addEventListener('beforeprint',closeS);
+  var seen=false;try{seen=!!localStorage.getItem(key)}catch(e){}
+  if(/[?&]print=1/.test(location.search)||/[?&]story=0/.test(location.search)){if(Q)Q.hidden=false;return}
+  if(!seen||/[?&]story=1/.test(location.search))openS();else if(Q)Q.hidden=false}
 async function buildWebHTML(){
   render();const veh=[v('year'),v('make'),v('model')].filter(Boolean).join(' ');const title=('OnSite 310S Inspection: '+veh).trim();
   const r=$('report').cloneNode(true);r.removeAttribute('id');r.classList.add('web');
@@ -2092,7 +2178,8 @@ async function buildWebHTML(){
   const nav=`<nav class="wnav">${links.map(([id,l,c])=>`<a href="#${id}"${c?` class="${c}"`:''}>${l}</a>`).join('')}</nav>`;
   const wa=String(v('bizPhone')).replace(/\D/g,'');const waN=wa.length===10?'1'+wa:wa;
   const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
-  const html=`<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)}</title><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="Pre-purchase inspection report by OnSite 310S Inc."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap"><style>${css}\n${WEB_CSS}</style></head><body class="web">${nav}${r.outerHTML}<div class="wcta">${waN?`<a class="wa" href="https://wa.me/${waN}?text=${encodeURIComponent('Hi Nigel, I have a question about my inspection report for the '+veh)}">WhatsApp me</a>`:''}<button type="button" id="wPdf">Save PDF</button><a href="https://${esc(v('bizWeb'))}">Book again</a></div><script>${initWheels.toString()};${initWeb.toString()};var R=document.querySelector('.report');initWheels(R);initWeb(document.body);function prep(){document.querySelectorAll('details').forEach(function(d){d.open=true});document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})}window.addEventListener('beforeprint',prep);document.getElementById('wPdf').onclick=function(){prep();setTimeout(function(){window.print()},300)};if(/[?&]print=1/.test(location.search)){var go=function(){prep();setTimeout(function(){window.print()},700)};if(document.readyState==='complete')go();else window.addEventListener('load',go)}<\/script></body></html>`;
+  const himg=r.querySelector('img.heroimg');const story=storyHTML(window._neg,{veh,date:v('date')?new Date(v('date')+'T12:00').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'}):'',km:num(v('kmNow'))||num(v('km')),img:himg?himg.getAttribute('src'):'',who:v('seller')==='private'?'seller':'dealer',waN});
+  const html=`<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)}</title><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="Pre-purchase inspection report by OnSite 310S Inc."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap"><style>${css}\n${WEB_CSS}</style></head><body class="web">${story}${nav}${r.outerHTML}<div class="wcta">${waN?`<a class="wa" href="https://wa.me/${waN}?text=${encodeURIComponent('Hi Nigel, I have a question about my inspection report for the '+veh)}">WhatsApp me</a>`:''}<button type="button" id="wPdf">Save PDF</button><a href="https://${esc(v('bizWeb'))}">Book again</a></div><script>${initWheels.toString()};${initWeb.toString()};${initStory.toString()};var R=document.querySelector('.report');initWheels(R);initWeb(document.body);initStory(document);function prep(){document.querySelectorAll('details').forEach(function(d){d.open=true});document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})}window.addEventListener('beforeprint',prep);document.getElementById('wPdf').onclick=function(){prep();setTimeout(function(){window.print()},300)};if(/[?&]print=1/.test(location.search)){var go=function(){prep();setTimeout(function(){window.print()},700)};if(document.readyState==='complete')go();else window.addEventListener('load',go)}<\/script></body></html>`;
   return {html,title,veh};
 }
 function slugify(t){return String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)}
@@ -2387,7 +2474,7 @@ if(!v('date'))$('date').value=new Date().toLocaleDateString('en-CA');
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{});
 /* Fresh start: newest app + empty job. Keeps settings (KEEP fields), PIN and sent-report history. */
-const APP_VER='v53';let freshArmed=false;
+const APP_VER='v54';let freshArmed=false;
 $('freshBtn').onclick=async()=>{const b=$('freshBtn');
   if(!freshArmed){freshArmed=true;b.textContent='Tap again to start fresh';setTimeout(()=>{freshArmed=false;if(b.textContent!=='Starting fresh…')b.textContent='New customer'},3000);return}
   freshArmed=false;b.textContent='Starting fresh…';b.disabled=true;
