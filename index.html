@@ -514,7 +514,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <button id="saveJob" type="button">Save job</button>
     <button id="openJobBtn" type="button">Open job</button>
     <input type="file" id="openJob" accept=".json,application/json" hidden>
-    <button id="freshBtn" class="go" type="button" title="Clears this job and loads the newest app. Keeps your settings, PIN and sent reports.">New customer</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v52</span>
+    <button id="freshBtn" class="go" type="button" title="Clears this job and loads the newest app. Keeps your settings, PIN and sent reports.">New customer</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v53</span>
   </div>
   <nav id="flowNav" aria-label="Steps"></nav>
   <div class="panels">
@@ -579,6 +579,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
       <button type="button" id="cAdd" class="alt">+ Add another</button>
       <label style="margin-top:12px">The car overall, in one sentence <small>(optional)</small><textarea id="cOverall" class="dnote" rows="2" placeholder="e.g. Clean CX-5. The front accident on the Carfax matches the paint."></textarea></label>
       <label>The good <small>(optional)</small><textarea id="cGood" class="dnote" rows="2" placeholder="e.g. Engine runs smooth, new tires"></textarea></label>
+      <div class="ai"><button type="button" id="aiWrite">Write it with AI</button><span id="aiMsg">Optional. Rewrites your boxes and the PDF readings into clear points for the customer. Takes a few seconds, and no PDFs are uploaded again.</span></div>
       <div id="negPreview"></div>
       <label style="margin-top:10px">Top of the report<select id="verdict"><option value="auto">Auto (from the findings)</option><option value="yes">No major concerns found</option><option value="fix">Things to negotiate</option><option value="no">Serious concerns found</option></select></label>
       <p class="hint" id="verdictWhy"></p>
@@ -1714,7 +1715,7 @@ function render(){try{updateFlow()}catch(e){}
   const mins=tr.filter(t=>t.mm!=null).map(t=>t.mm),minT=mins.length?Math.min(...mins):null;const ages=tr.filter(t=>t.age!=null).map(t=>t.age),oldest=ages.length?Math.max(...ages):null;
   const bat={voltage:v('bV'),cca:num(v('bCCA')),rated:num(v('bRated')),soh:num(v('bSOH')),soc:batx.soc,charging:v('bChg'),result:v('bRes')};const bst=batteryStatus(bat,FAIL_SOH());
   const svcFlags=sa.issues.filter(i=>i.sev==='flag').length,svcN=sa.issues.filter(i=>i.sev!=='info').length;
-  const neg=buildNegotiation(x,active,sa,bat,bst,tr,minT,oldest,km,noCF);const ask=num(v('asking'));
+  const neg=buildNegotiation(x,active,sa,bat,bst,tr,minT,oldest,km,noCF);window._neg=neg;const ask=num(v('asking'));
   const rec=recommend(x,neg,sa,noCF);
   $('verdictWhy').textContent=`Auto: ${VERDICT_LABEL[rec.auto]}.`+(v('verdict')&&v('verdict')!=='auto'&&v('verdict')!==rec.auto?' You have changed it.':'')+' The report never tells the customer to buy or not buy.';
   const lowCodes=codes.filter(c=>c.code&&!c.include);
@@ -2252,6 +2253,32 @@ function cSync(){document.querySelectorAll('.cseg').forEach(seg=>{const k=v(seg.
   const ca=v('nOverall').trim();$('custAsk').hidden=!ca;$('custAsk').textContent=ca}
 document.querySelectorAll('.cseg button').forEach(b=>b.onclick=()=>{$(b.parentNode.dataset.for).value=b.dataset.k;cSync();cBuild();schedule()});
 ['c1','c2','c3','c4','c5','cOverall','cGood'].forEach(id=>$(id).addEventListener('input',()=>{cBuild();schedule()}));
+/* Optional AI write-up (Dec 21 2026): sends only the boxes and what the app already read from the PDFs (text, no files). The report server picks the AI and keeps the instructions private. */
+function aiFacts(){const neg=window._neg||{},KIND={fix:'Ask to fix',money:'Money off',major:'Serious',aware:'Good to know'};
+  const L=neg.items?listItems(neg).filter(({i})=>i.src!=='you'):[];const mine=[];
+  for(let i=1;i<=C_N;i++){const t=v('c'+i).replace(/\s+/g,' ').trim();if(t)mine.push(`${mine.length+1}. [${KIND[v('c'+i+'k')||'fix']}] ${t}`)}
+  const good=(neg.good||[]).map(g=>g.title||g.text).filter(Boolean);
+  return [`Vehicle: ${vehName()||'unknown'}${v('kmNow')?', '+v('kmNow')+' km at inspection':v('km')?', '+v('km')+' km on the Carfax':''}. Sold by a ${v('seller')==='private'?'private seller':'dealer'}.`,
+    v('nOverall').trim()?"Customer's note at booking: "+v('nOverall').trim():'',
+    'MY FINDINGS (voice-to-text, with how I want each one handled):',mine.length?mine.join('\n'):'None',
+    v('cOverall').trim()?'My overall take: '+v('cOverall').trim():'',
+    v('cGood').trim()?'The good, in my words: '+v('cGood').trim():'',
+    'FROM MY TEST REPORTS (the app already read the PDFs):',L.length?L.map(({i,t})=>`- [${t[0]}] ${i.title}: ${i.why}`).join('\n'):'Nothing flagged.',
+    good.length?'Checked and fine: '+good.join('; '):''].filter(Boolean).join('\n')}
+let aiBusy=false;
+$('aiWrite').onclick=async()=>{if(aiBusy)return;const b=$('aiWrite'),m=$('aiMsg');
+  let any=false;for(let i=1;i<=C_N;i++)if(v('c'+i).trim())any=true;
+  if(!any){m.textContent='Fill in at least one box first.';return}
+  aiBusy=true;b.disabled=true;b.textContent='Writing…';const t0=Date.now();const tick=setInterval(()=>{m.textContent='Writing… '+Math.round((Date.now()-t0)/1000)+'s'},1000);
+  try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),90000);let r;
+    try{r=await bkApi('/api/write',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:aiFacts()}),signal:ctl.signal})}finally{clearTimeout(to)}
+    const d=await r.json().catch(()=>({}));
+    if(r.status===404)throw new Error('The report server needs an update first. Your boxes still work without it.');
+    if(!r.ok)throw new Error(d.error||('Server error '+r.status+'. Tap again.'));
+    const t=String(d.text||'');if(!sumOK(t))throw new Error('The answer came back in the wrong format. Tap again.');
+    putSummary(t);m.textContent=`Done ✓ ${d.by==='gemini'?'Gemini':'Claude'} wrote it in ${Math.round((Date.now()-t0)/1000)}s. Check the list below. Changing a box puts your own words back; tap again to redo.`;
+  }catch(e){m.textContent=e.name==='AbortError'?'That took too long. Tap again.':(e.message||String(e))}
+  finally{clearInterval(tick);aiBusy=false;b.disabled=false;b.textContent='Write it with AI'}};
 $('cAdd').onclick=()=>{for(let i=4;i<=C_N;i++){const r=$('cr'+i);if(r.hidden){r.dataset.open=1;r.hidden=false;$('c'+i).focus();break}}cSync()};
 $('pubClose').onclick=()=>$('pubm').hidden=true;
 $('pubCopy').onclick=()=>{const u=$('pubUrl').value;try{navigator.clipboard.writeText(u).then(()=>$('pubCopy').textContent='Copied',()=>{$('pubUrl').select()})}catch(e){$('pubUrl').select()}setTimeout(()=>$('pubCopy').textContent='Copy link',1600)};
@@ -2360,7 +2387,7 @@ if(!v('date'))$('date').value=new Date().toLocaleDateString('en-CA');
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{});
 /* Fresh start: newest app + empty job. Keeps settings (KEEP fields), PIN and sent-report history. */
-const APP_VER='v52';let freshArmed=false;
+const APP_VER='v53';let freshArmed=false;
 $('freshBtn').onclick=async()=>{const b=$('freshBtn');
   if(!freshArmed){freshArmed=true;b.textContent='Tap again to start fresh';setTimeout(()=>{freshArmed=false;if(b.textContent!=='Starting fresh…')b.textContent='New customer'},3000);return}
   freshArmed=false;b.textContent='Starting fresh…';b.disabled=true;
