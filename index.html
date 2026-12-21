@@ -221,7 +221,7 @@ ol.next li::before{content:counter(n);font:800 15pt/1 var(--display);color:var(-
 details.chk>summary{cursor:pointer;font:600 12.5px/1.2 var(--body);color:var(--e-muted);padding:4px 0}
 details.chk[open]>summary{margin-bottom:6px}
 .dots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.dots[hidden]{display:none}.gem{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.gem button{padding:9px 12px;border-radius:10px;font-weight:600}.gem span{flex:1 1 100%;font-size:12.5px;color:#5d6b72}.bk{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}.bk .hint{flex:1 1 100%;margin:0}#bkList[hidden]{display:none}#bkList{display:grid;gap:6px;margin-bottom:10px}#bkList button{display:grid;gap:2px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #c9d2d6;background:#fff;font:inherit;cursor:pointer}#bkList button b{font-size:15px}#bkList button small{color:#5d6b72}#bkList button.done{opacity:.55}#bkList .bkx{font-size:13px;color:#5d6b72}.bk button{flex:none;padding:10px 14px;border-radius:10px;font-weight:600}#bkTxt[hidden]{display:none}.dsame{display:flex!important;align-items:center;gap:8px;margin:8px 0;font-size:14px;flex-direction:row!important}.dsame input{width:22px;height:22px;margin:0;flex:none}
+.dots[hidden]{display:none}.gem{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.gem button{padding:9px 12px;border-radius:10px;font-weight:600}.gem.main button{flex:1 1 220px;font:700 15px/1.2 var(--body);padding:14px 16px;border-radius:10px;border:0;background:#c96442;color:#fff;cursor:pointer}.gem.main button+button{background:#1f2a30}.gem span{flex:1 1 100%;font-size:12.5px;color:#5d6b72}.bk{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}.bk .hint{flex:1 1 100%;margin:0}#bkList[hidden]{display:none}#bkList{display:grid;gap:6px;margin-bottom:10px}#bkList button{display:grid;gap:2px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #c9d2d6;background:#fff;font:inherit;cursor:pointer}#bkList button b{font-size:15px}#bkList button small{color:#5d6b72}#bkList button.done{opacity:.55}#bkList .bkx{font-size:13px;color:#5d6b72}.bk button{flex:none;padding:10px 14px;border-radius:10px;font-weight:600}#bkTxt[hidden]{display:none}.dsame{display:flex!important;align-items:center;gap:8px;margin:8px 0;font-size:14px;flex-direction:row!important}.dsame input{width:22px;height:22px;margin:0;flex:none}
 .dots label small{font:500 11px/1 var(--mono);color:var(--e-muted)}
 .big{font:600 18px/1.3 var(--body)!important;padding:10px 12px!important}
 .flow{display:grid;gap:8px}
@@ -513,7 +513,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <button id="saveJob" type="button">Save job</button>
     <button id="openJobBtn" type="button">Open job</button>
     <input type="file" id="openJob" accept=".json,application/json" hidden>
-    <button id="freshBtn" class="go" type="button" title="Clears this job and loads the newest app. Keeps your settings, PIN and sent reports.">New customer</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v49</span>
+    <button id="freshBtn" class="go" type="button" title="Clears this job and loads the newest app. Keeps your settings, PIN and sent reports.">New customer</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v50</span>
   </div>
   <nav id="flowNav" aria-label="Steps"></nav>
   <div class="panels">
@@ -566,8 +566,8 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
 
     <details class="p" id="st4" open><summary>4 · Notes &amp; summary</summary><div class="pb">
       <textarea id="nOverall" class="dnote" rows="3" placeholder="Overall and negotiation points: what should be fixed, what is money off, test drive, anything else. Tap the mic and talk."></textarea>
-      <div class="ai"><button type="button" id="aiBtn">Write summary with Gemini</button><span id="aiMsg">Gemini reads your 4 PDFs and your notes, and writes a short summary built around negotiation points. Takes about 10 to 30 seconds.</span></div>
-      <div class="gem"><button type="button" id="gemCopy" class="alt">Copy prompt &amp; open Gemini</button><button type="button" id="gemPaste" class="alt">Paste Gemini's answer</button><span>Or do it in the Gemini app: tap Copy, paste in Gemini, attach your 4 PDFs, send. Copy Gemini's answer, come back and tap Paste.</span></div>
+      <div class="gem main"><button type="button" id="gemCopy">1 · Copy prompt &amp; open Gemini</button><button type="button" id="gemPaste">2 · Paste Gemini's answer</button></div>
+      <div class="ai"><button type="button" id="aiBtn" hidden>Write summary with Gemini</button><span id="aiMsg">Tap 1. In Gemini, paste, attach your 4 PDFs and send. Copy Gemini's whole answer, come back and tap 2. Your negotiation list builds from it.</span></div>
       <textarea id="summary" style="min-height:260px" placeholder="The summary appears here. You can edit it before sending. Layout:
 SUMMARY:
 - Overall picture of the car
@@ -2215,12 +2215,12 @@ function gemNotesText(){const veh=[v('year'),v('make'),v('model')].filter(Boolea
 setTimeout(()=>{if(srvBase()&&srvPin())gemPromptGet().catch(()=>{})},1500);
 $('gemCopy').onclick=()=>{const b=$('gemCopy'),m=$('aiMsg');
   const txt=gemPromptGet().then(p=>p+'\n\n'+gemNotesText());
-  const done=ok=>{b.textContent=ok?'Copied ✓ Paste it in Gemini':'Copy failed. Try again';setTimeout(()=>b.textContent='Copy prompt & open Gemini',3000)};
+  const done=ok=>{b.textContent=ok?'Copied ✓ Paste it in Gemini':'Copy failed. Try again';setTimeout(()=>b.textContent='1 · Copy prompt & open Gemini',3000)};
   let p;try{if(window.ClipboardItem&&navigator.clipboard.write)p=navigator.clipboard.write([new ClipboardItem({'text/plain':txt.then(t=>new Blob([t],{type:'text/plain'}))})]);else p=txt.then(t=>navigator.clipboard.writeText(t))}catch(e){p=txt.then(t=>navigator.clipboard.writeText(t))}
-  p.then(()=>{done(true);m.textContent='Prompt copied. In Gemini: paste, attach your 4 PDFs, send. Then copy the answer and tap Paste.';try{window.open('https://gemini.google.com/app','_blank','noopener')}catch(e){}},e=>{done(false);m.textContent=(e&&e.message)||'Could not copy the prompt.'})};
+  p.then(()=>{done(true);m.textContent='Prompt copied ✓ In Gemini: paste, attach your 4 PDFs, send. Then copy the whole answer, come back and tap 2.';try{window.open('https://gemini.google.com/app','_blank','noopener')}catch(e){}},e=>{done(false);m.textContent=(e&&e.message)||'Could not copy the prompt.'})};
 $('gemPaste').onclick=async()=>{const m=$('aiMsg');let t='';try{t=await navigator.clipboard.readText()}catch(e){}
   if(!t){m.textContent='Nothing to paste. In Gemini, tap Copy under the answer first.';return}
-  if(!sumOK(t)){m.textContent='That doesn\'t look like the summary (it needs SUMMARY and NOT NORMAL). Copy Gemini\'s whole answer and tap Paste again.';return}
+  if(!sumOK(t)){m.textContent='That doesn\'t look like the summary (it needs SUMMARY and NOT NORMAL). Copy Gemini\'s whole answer and tap 2 again.';return}
   putSummary(t);m.textContent='Pasted ✓ Read it over, check the CHECK lines, and edit anything before sending.'};
 let aiBusy=false,aiArmed=0;
 $('aiBtn').onclick=async()=>{if(aiBusy)return;const b=$('aiBtn'),m=$('aiMsg');
@@ -2343,7 +2343,7 @@ if(!v('date'))$('date').value=new Date().toLocaleDateString('en-CA');
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{});
 /* Fresh start: newest app + empty job. Keeps settings (KEEP fields), PIN and sent-report history. */
-const APP_VER='v49';let freshArmed=false;
+const APP_VER='v50';let freshArmed=false;
 $('freshBtn').onclick=async()=>{const b=$('freshBtn');
   if(!freshArmed){freshArmed=true;b.textContent='Tap again to start fresh';setTimeout(()=>{freshArmed=false;if(b.textContent!=='Starting fresh…')b.textContent='New customer'},3000);return}
   freshArmed=false;b.textContent='Starting fresh…';b.disabled=true;
