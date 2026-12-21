@@ -118,6 +118,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .verdict p{margin:0}
 h2.rs{font:800 18pt/1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .sec{margin-top:24px;break-inside:avoid-page}
+.crow{display:grid;grid-template-columns:26px 1fr;gap:8px;margin-top:10px}.crow .cn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#1d2a31;color:#fff;font:700 13px/1 var(--body);margin-top:8px}.cseg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.cseg button{flex:1 1 auto;padding:8px 10px;border-radius:999px;border:1px solid #cfd6da;background:#fff;color:#33424a;font:600 13px/1 var(--body);cursor:pointer}.cseg button.on{background:#1d2a31;border-color:#1d2a31;color:#fff}.cseg button.on[data-k=money]{background:#2c6e98;border-color:#2c6e98}.cseg button.on[data-k=major]{background:#c0392b;border-color:#c0392b}.cseg button.on[data-k=aware]{background:#6b7780;border-color:#6b7780}.crow[hidden],#cAdd[hidden]{display:none}#cAdd{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px dashed #9aa6ad;background:transparent;color:#33424a;font:600 14px/1 var(--body);cursor:pointer}details.sadv{margin-top:12px}details.sadv>summary{cursor:pointer;font:600 13px/1.4 var(--body);color:#5a666e}
 .dnote{width:100%;box-sizing:border-box;margin-top:6px;font:400 14px/1.4 var(--body,system-ui);padding:9px 10px;border:1px solid #cfd6da;border-radius:6px;resize:vertical;min-height:44px}
 .hgrp{font:700 12pt/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 4px;color:var(--r-accent)}.hgrp.mong{color:#7fc4e8}
 .fc.money .fs{background:#7fc4e8!important;color:#111!important}
@@ -513,7 +514,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <button id="saveJob" type="button">Save job</button>
     <button id="openJobBtn" type="button">Open job</button>
     <input type="file" id="openJob" accept=".json,application/json" hidden>
-    <button id="freshBtn" class="go" type="button" title="Clears this job and loads the newest app. Keeps your settings, PIN and sent reports.">New customer</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v51</span>
+    <button id="freshBtn" class="go" type="button" title="Clears this job and loads the newest app. Keeps your settings, PIN and sent reports.">New customer</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v52</span>
   </div>
   <nav id="flowNav" aria-label="Steps"></nav>
   <div class="panels">
@@ -530,22 +531,22 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
       <div class="doc">
         <div class="drop" data-doc="carfax"><b>Carfax</b><span class="st">Vehicle history PDF</span><input type="file" accept="application/pdf,image/*" hidden></div>
         <p class="res" id="carfaxMsg"></p>
-        <textarea id="nCarfax" class="dnote" rows="2" placeholder="Your take on the Carfax: tap the mic on your keyboard and explain what you see."></textarea>
+        <textarea id="nCarfax" class="dnote" hidden rows="2" placeholder="Your take on the Carfax: tap the mic on your keyboard and explain what you see."></textarea>
       </div>
       <div class="doc">
         <div class="drop" data-doc="paint"><b>Paint + tires</b><span class="st">Paint thickness PDF with tread mm</span><input type="file" accept="application/pdf,image/*" hidden></div>
         <p class="res" id="paintMsg"></p>
-        <textarea id="nPaint" class="dnote" rows="2" placeholder="Your take on the paint and tires: tap the mic on your keyboard and explain what you see."></textarea>
+        <textarea id="nPaint" class="dnote" hidden rows="2" placeholder="Your take on the paint and tires: tap the mic on your keyboard and explain what you see."></textarea>
       </div>
       <div class="doc">
         <div class="drop" data-doc="scan"><b>System scan</b><span class="st">Full system scan PDF</span><input type="file" accept="application/pdf,image/*" hidden></div>
         <p class="res" id="scanMsg"></p>
-        <textarea id="nScan" class="dnote" rows="2" placeholder="Your take on the system scan: tap the mic on your keyboard and explain what you see."></textarea>
+        <textarea id="nScan" class="dnote" hidden rows="2" placeholder="Your take on the system scan: tap the mic on your keyboard and explain what you see."></textarea>
       </div>
       <div class="doc">
         <div class="drop" data-doc="battery"><b>Battery test</b><span class="st">Battery and charging PDF</span><input type="file" accept="application/pdf,image/*" hidden></div>
         <p class="res" id="batteryMsg"></p>
-        <textarea id="nBatt" class="dnote" rows="2" placeholder="Your take on the battery and charging: tap the mic on your keyboard and explain what you see."></textarea>
+        <textarea id="nBatt" class="dnote" hidden rows="2" placeholder="Your take on the battery and charging: tap the mic on your keyboard and explain what you see."></textarea>
       </div>
       <div id="vehline"></div>
     </div></details>
@@ -564,10 +565,24 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
       </div>
     </div></details>
 
-    <details class="p" id="st4" open><summary>4 · Notes &amp; summary</summary><div class="pb">
-      <textarea id="nOverall" class="dnote" rows="3" placeholder="Overall and negotiation points: what should be fixed, what is money off, test drive, anything else. Tap the mic and talk."></textarea>
-      <div class="gem main"><button type="button" id="gemCopy">1 · Copy prompt &amp; open Gemini</button><button type="button" id="gemPaste">2 · Paste Gemini's answer</button></div>
-      <div class="ai"><button type="button" id="aiBtn" hidden>Write summary with Gemini</button><span id="aiMsg">Tap 1. In Gemini, paste, attach your 4 PDFs and send. Copy Gemini's whole answer, come back and tap 2. Your negotiation list builds from it.</span></div>
+    <details class="p" id="st4" open><summary>4 · What to talk about</summary><div class="pb">
+      <p class="res warn" id="custAsk" hidden></p>
+      <textarea id="nOverall" hidden></textarea>
+      <p class="hint" style="margin-top:0">One thing per box, usually 3. Tap the mic on your keyboard and say what you found, then pick how the customer should handle it. Active codes, a bad battery and repaint that isn't on the Carfax are added from the PDFs for you.</p>
+      <div id="cRows">
+        <div class="crow" id="cr1"><span class="cn">1</span><div><textarea id="c1" class="dnote" rows="2" placeholder="What did you find? e.g. Front brake pads at 3 mm"></textarea><input type="hidden" id="c1k"><div class="cseg" data-for="c1k"><button type="button" data-k="fix">Ask to fix</button><button type="button" data-k="money">Money off</button><button type="button" data-k="major">Serious</button><button type="button" data-k="aware">Good to know</button></div></div></div>
+        <div class="crow" id="cr2"><span class="cn">2</span><div><textarea id="c2" class="dnote" rows="2" placeholder="Next thing, or leave blank"></textarea><input type="hidden" id="c2k"><div class="cseg" data-for="c2k"><button type="button" data-k="fix">Ask to fix</button><button type="button" data-k="money">Money off</button><button type="button" data-k="major">Serious</button><button type="button" data-k="aware">Good to know</button></div></div></div>
+        <div class="crow" id="cr3"><span class="cn">3</span><div><textarea id="c3" class="dnote" rows="2" placeholder="Next thing, or leave blank"></textarea><input type="hidden" id="c3k"><div class="cseg" data-for="c3k"><button type="button" data-k="fix">Ask to fix</button><button type="button" data-k="money">Money off</button><button type="button" data-k="major">Serious</button><button type="button" data-k="aware">Good to know</button></div></div></div>
+        <div class="crow" id="cr4" hidden><span class="cn">4</span><div><textarea id="c4" class="dnote" rows="2" placeholder="Next thing, or leave blank"></textarea><input type="hidden" id="c4k"><div class="cseg" data-for="c4k"><button type="button" data-k="fix">Ask to fix</button><button type="button" data-k="money">Money off</button><button type="button" data-k="major">Serious</button><button type="button" data-k="aware">Good to know</button></div></div></div>
+        <div class="crow" id="cr5" hidden><span class="cn">5</span><div><textarea id="c5" class="dnote" rows="2" placeholder="Next thing, or leave blank"></textarea><input type="hidden" id="c5k"><div class="cseg" data-for="c5k"><button type="button" data-k="fix">Ask to fix</button><button type="button" data-k="money">Money off</button><button type="button" data-k="major">Serious</button><button type="button" data-k="aware">Good to know</button></div></div></div>
+      </div>
+      <button type="button" id="cAdd" class="alt">+ Add another</button>
+      <label style="margin-top:12px">The car overall, in one sentence <small>(optional)</small><textarea id="cOverall" class="dnote" rows="2" placeholder="e.g. Clean CX-5. The front accident on the Carfax matches the paint."></textarea></label>
+      <label>The good <small>(optional)</small><textarea id="cGood" class="dnote" rows="2" placeholder="e.g. Engine runs smooth, new tires"></textarea></label>
+      <div id="negPreview"></div>
+      <label style="margin-top:10px">Top of the report<select id="verdict"><option value="auto">Auto (from the findings)</option><option value="yes">No major concerns found</option><option value="fix">Things to negotiate</option><option value="no">Serious concerns found</option></select></label>
+      <p class="hint" id="verdictWhy"></p>
+      <details class="sadv"><summary>Edit the summary text yourself</summary>
       <textarea id="summary" style="min-height:260px" placeholder="The summary appears here. You can edit it before sending. Layout:
 SUMMARY:
 - Overall picture of the car
@@ -581,11 +596,8 @@ THE GOOD:
 - Paint: All factory, matches the Carfax
 CHECK:
 - None"></textarea>
-      <p class="hint">MAJOR FINDINGS, NOT NORMAL and GOOD TO KNOW become one numbered negotiation list (in that order). Tag a NOT NORMAL line [FIX] or [MONEY OFF]. THE GOOD shows as positives. CHECK lines are only for you and never reach the customer. You can still type your own bullets the old way.</p>
-      <div id="negPreview"></div>
-      <label style="margin-top:10px">Top of the report<select id="verdict"><option value="auto">Auto (from the findings)</option><option value="yes">No major concerns found</option><option value="fix">Things to negotiate</option><option value="no">Serious concerns found</option></select></label>
-
-      <p class="hint" id="verdictWhy"></p>
+      <p class="hint">This fills in from the boxes above. Edit it only if you need to. CHECK lines are only for you and never reach the customer.</p>
+      </details>
     </div></details>
 
     <details class="p" id="st5" open><summary>5 · Photos <small id="phCount"></small></summary><div class="pb">
@@ -1149,8 +1161,11 @@ function negotiation(summary){
       let how=null;const tg=/\s*[\[(]\s*(fix|ask to fix|money off|price|discount)\s*[\])]\s*\.?\s*$/i;const tm=body.match(tg);if(tm)how=/fix/i.test(tm[1])?'fix':'money';
       const full=expandShorthand(body.replace(tg,'').trim());const lab=full.match(/^([^:]{2,45}):\s+(.+)$/);const label=lab?lab[1].trim():null;const sentence=lab?lab[2].trim():full;
       if(sec==='good'){positives.push({title:label,text:sentence});return}
-      const r=(label&&NEG_RULES.find(r=>r.re.test(label)))||NEG_RULES.find(r=>r.re.test(full)&&(!r.test||r.test(full)))||NEG_RULES.find(r=>r.key==='engine');
-      items.push({key:r.key+(label?':'+label:':'+items.length),grp:sec,title:label||r.title,why:sentence,ask:r.ask,say:SAY[r.key]||'',src:'you',how})});
+      const real=(label&&NEG_RULES.find(r=>r.re.test(label)))||NEG_RULES.find(r=>r.re.test(full)&&(!r.test||r.test(full)));const r=real||NEG_RULES.find(r=>r.key==='engine');
+      /* no matching topic (e.g. a torn seat or a missing key): a plain "say this" built from the inspector's own words */
+      const own=String(sentence).replace(/\.$/,'').replace(/^\w/,c=>c.toLowerCase());
+      const say=real?SAY[r.key]||'':sec==='walk'?`I noticed ${own}. Can you explain this, and put it in writing?`:sec==='aware'?'':`I noticed ${own}. Please take care of it before delivery and put it on the bill of sale.`;
+      items.push({key:r.key+(label?':'+label:':'+items.length),grp:sec,title:label||r.title,why:sentence,ask:r.ask,say,src:'you',how})});
     return {notes,items,positives,checks,bulleted:true,structured:true};
   }
   const lines=raw;
@@ -1214,7 +1229,7 @@ if(typeof module!=='undefined')module.exports={scanInfo,MILS,statusFromByte,ocrC
 </script>
 <script>
 const MTO=[['pt','Powertrain',1,'code'],['susp','Suspension',2,'repair'],['brk','Brakes',3,'brakes'],['str','Steering',4,'repair'],['inst','Instruments & auxiliary',5,'code'],['lamp','Lamps',6,'charging'],['elec','Electrical',7,'battery'],['body','Body, glass & restraints',8,'body'],['tire','Tires & wheels',9,'tires']];
-const FIELDS=['clientPhone','nextCode','nextOff','reviewUrl','asking','seller','dAll','dFL','dFR','dRL','dRR','summary','year','make','model','vin','km','kmNow','tFL','tFR','tRL','tRR','cfTitle','bV','bCCA','bRated','bSOH','bChg','bRes','date','client','tRepaint','tFiller','failSoh','verdict','inspector','licence','bizPhone','bizWeb','ghUser','ghRepo','ghDomain','srvUrl','nCarfax','nPaint','nScan','nBatt','nOverall'];
+const FIELDS=['clientPhone','nextCode','nextOff','reviewUrl','asking','seller','dAll','dFL','dFR','dRL','dRR','summary','year','make','model','vin','km','kmNow','tFL','tFR','tRL','tRR','cfTitle','bV','bCCA','bRated','bSOH','bChg','bRes','date','client','tRepaint','tFiller','failSoh','verdict','inspector','licence','bizPhone','bizWeb','ghUser','ghRepo','ghDomain','srvUrl','nCarfax','nPaint','nScan','nBatt','nOverall','c1','c2','c3','c4','c5','c1k','c2k','c3k','c4k','c5k','cOverall','cGood'];
 const KEEP=['nextCode','nextOff','reviewUrl','inspector','licence','bizPhone','bizWeb','tRepaint','tFiller','failSoh','ghUser','ghRepo','ghDomain','srvUrl'];
 let pub={};
 const DOCS={carfax:'Carfax vehicle history report',paint:'Paint thickness and tire report',scan:'System scan',battery:'Battery and charging test'};
@@ -1669,8 +1684,8 @@ function syncDots(){const same=$('dSame').checked;$('dotsEach').hidden=same;$('d
 function dotsFromBoxes(){const key=x=>(dotCode(x)||{}).code||x;const f=['FL','FR','RL','RR'].map(k=>v('d'+k).trim()).filter(Boolean);const u=[...new Set(f.map(key))];const all=v('dAll').trim();
   if(u.length>1||(u.length===1&&all&&key(all)!==u[0]))$('dSame').checked=false;else{$('dSame').checked=true;if(!all&&f.length)$('dAll').value=f[0]}syncDots()}
 /* step strip under the top bar: shows what's done and jumps to a step (Dec 15, 2026) */
-function updateFlow(){const el=$('flowNav');if(!el)return;const nd=Object.keys(docs).length,ph=SLOTS.filter(x=>photos[x[0]]).length+under.length+extras.length;
-  const st=[['st1','Booking',v('client')&&v('clientPhone')?'ok':v('client')||v('clientPhone')?'part':''],['st2','PDFs '+nd+'/4',nd>=4?'ok':nd?'part':''],['st3','Tires',dotFor('FL')?'ok':''],['st4','Summary',v('summary').trim()?'ok':v('nOverall').trim()||v('nCarfax').trim()?'part':''],['st5','Photos'+(ph?' '+ph:''),ph>=8?'ok':ph?'part':'']];
+function updateFlow(){try{cSync()}catch(e){}const el=$('flowNav');if(!el)return;const nd=Object.keys(docs).length,ph=SLOTS.filter(x=>photos[x[0]]).length+under.length+extras.length;
+  const st=[['st1','Booking',v('client')&&v('clientPhone')?'ok':v('client')||v('clientPhone')?'part':''],['st2','PDFs '+nd+'/4',nd>=4?'ok':nd?'part':''],['st3','Tires',dotFor('FL')?'ok':''],['st4','Talk about',v('summary').trim()?'ok':''],['st5','Photos'+(ph?' '+ph:''),ph>=8?'ok':ph?'part':'']];
   el.innerHTML=st.map(([id,l,c],i)=>`<a data-go="${id}" class="${c}"><i>${c==='ok'?'✓':i+1}</i>${l}</a>`).join('')+`<a data-go="send" class="send${pub.url?' ok':''}">${pub.url?'Sent ✓':'Then: Send report'}</a>`;
   el.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>{const id=a.dataset.go;if(id==='send'){$('pubBtn').scrollIntoView({behavior:'smooth'});$('pubBtn').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:500});return}const d=$(id);d.open=true;const y=d.getBoundingClientRect().top+scrollY-(document.querySelector('.bar').offsetHeight+el.offsetHeight+8);scrollTo({top:y,behavior:'smooth'})})}
 function barH(){const b=document.querySelector('.bar');if(b)document.documentElement.style.setProperty('--barH',b.offsetHeight+'px')}addEventListener('resize',barH);setTimeout(barH,0);
@@ -2218,30 +2233,26 @@ const sumOK=t=>/(MAJOR FINDINGS|SUMMARY):/i.test(t)&&/NOT NORMAL:/i.test(t);
 function putSummary(t){const prev=v('summary');const ta=$('summary');ta.value=t.replace(/\*\*/g,'').replace(/^```\w*\s*|\s*```$/g,'').trim();ta.dispatchEvent(new Event('input',{bubbles:true}));if(prev.trim())window._aiPrev=prev;saveLocal()}
 let gemPrompt='';async function gemPromptGet(){if(gemPrompt)return gemPrompt;const r=await bkApi('/api/gemini-prompt');if(!r.ok)throw new Error(r.status===404?'The Gemini prompt isn\'t on the report server yet.':'Server error '+r.status+'.');gemPrompt=(await r.json()).prompt||'';return gemPrompt}
 function gemNotesText(){const veh=[v('year'),v('make'),v('model')].filter(Boolean).join(' ');return (veh?`Vehicle: ${veh}${v('km')?', '+v('km')+' km':''}\n`:'')+'Inspection date: '+(v('date')||'today')+'\n\nMy notes:\n'+aiNotes()}
-setTimeout(()=>{if(srvBase()&&srvPin())gemPromptGet().catch(()=>{})},1500);
-$('gemCopy').onclick=()=>{const b=$('gemCopy'),m=$('aiMsg');
-  const txt=gemPromptGet().then(p=>p+'\n\n'+gemNotesText());
-  const done=ok=>{b.textContent=ok?'Copied ✓ Paste it in Gemini':'Copy failed. Try again';setTimeout(()=>b.textContent='1 · Copy prompt & open Gemini',3000)};
-  let p;try{if(window.ClipboardItem&&navigator.clipboard.write)p=navigator.clipboard.write([new ClipboardItem({'text/plain':txt.then(t=>new Blob([t],{type:'text/plain'}))})]);else p=txt.then(t=>navigator.clipboard.writeText(t))}catch(e){p=txt.then(t=>navigator.clipboard.writeText(t))}
-  p.then(()=>{done(true);m.textContent='Prompt copied ✓ In Gemini: paste, attach your 4 PDFs, send. Then copy the whole answer, come back and tap 2.';try{window.open('https://gemini.google.com/app','_blank','noopener')}catch(e){}},e=>{done(false);m.textContent=(e&&e.message)||'Could not copy the prompt.'})};
-$('gemPaste').onclick=async()=>{const m=$('aiMsg');let t='';try{t=await navigator.clipboard.readText()}catch(e){}
-  if(!t){m.textContent='Nothing to paste. In Gemini, tap Copy under the answer first.';return}
-  if(!sumOK(t)){m.textContent='That doesn\'t look like the summary (it needs SUMMARY and NOT NORMAL). Copy Gemini\'s whole answer and tap 2 again.';return}
-  putSummary(t);m.textContent='Pasted ✓ Read it over, check the CHECK lines, and edit anything before sending.'};
-let aiBusy=false,aiArmed=0;
-$('aiBtn').onclick=async()=>{if(aiBusy)return;const b=$('aiBtn'),m=$('aiMsg');
-  if(!srvBase()){m.textContent='Set the report server address in Settings first.';return}
-  if(v('summary').trim()&&Date.now()-aiArmed>6000){aiArmed=Date.now();b.textContent='Replace your summary? Tap again';setTimeout(()=>{if(!aiBusy)b.textContent='Write summary with Gemini'},6000);return}
-  aiBusy=true;b.disabled=true;b.textContent='Working…';m.textContent='Sending your PDFs and notes to Gemini…';const t0=Date.now();const tick=setInterval(()=>{m.textContent='Gemini is reading your PDFs and notes… '+Math.round((Date.now()-t0)/1000)+'s'},1000);
-  try{const c=await aiContent();const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),120000);
-    let r;try{r=await bkApi('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({parts:geminiParts(c)}),signal:ctl.signal})}finally{clearTimeout(to)}
-    const d=await r.json().catch(()=>({}));
-    if(r.status===404)throw new Error('Gemini isn\'t on the report server yet. Use "Copy prompt & open Gemini" below.');
-    if(!r.ok)throw new Error((d.error||('Server error '+r.status))+(r.status===503?'':' Tap the button to try again, or use the Gemini app below.'));
-    const t=String(d.text||'');if(!sumOK(t))throw new Error('Gemini answered in the wrong format. Tap the button again.');
-    putSummary(t);m.textContent='Done ✓ in '+Math.round((Date.now()-t0)/1000)+'s. Read it over, check the CHECK lines, and edit anything before sending.';
-  }catch(e){m.textContent=e.name==='AbortError'?'Gemini took too long. Tap the button again, or use the Gemini app below.':(e.message||String(e))}
-  finally{clearInterval(tick);aiBusy=false;b.disabled=false;b.textContent='Write summary with Gemini'}};
+/* Step 4 (Dec 21 2026, Nigel): one box per thing to talk about, no AI. The boxes write the summary text, which builds the customer's list. */
+const C_N=5;
+const C_AREAS=[[/seat|bolster|upholster|carpet|headliner|dash|interior|stain|smell|odou?r|console|trim/i,'Interior'],[/\bkeys?\b|fob/i,'Keys'],[/light|bulb|lamp/i,'Lights'],[/bumper|door|hood|trunk|fender|quarter|panel|scratch|dent|paint|scuff/i,'Body'],[/manual|ownership|paper|receipt|records?\b|safety|certificate/i,'Paperwork'],[/mirror|wiper/i,'Exterior']];
+function cTitle(t){const r=NEG_RULES.find(r=>r.re.test(t)&&(!r.test||r.test(t)));if(r)return null;const a=C_AREAS.find(([re])=>re.test(t));return a?a[1]:'Other'}
+function cLine(t){t=t.replace(/\s+/g,' ').trim();t=t.charAt(0).toUpperCase()+t.slice(1);if(/^[^:]{2,45}:\s/.test(t))return '- '+t;const l=cTitle(t);return '- '+(l?l+': ':'')+t}
+function cBuild(){const rows=[];for(let i=1;i<=C_N;i++){const t=v('c'+i).trim();if(t)rows.push([t,v('c'+i+'k')||'fix'])}
+  const ov=v('cOverall').replace(/\s+/g,' ').trim(),gd=v('cGood').trim();
+  if(!rows.length&&!ov&&!gd)return;
+  const g=k=>rows.filter(r=>r[1]===k),sec=(h,a)=>h+':\n'+(a.length?a.join('\n'):'- None');
+  const good=gd.split(/\n|,|;/).map(x=>x.trim()).filter(Boolean).map(cLine);
+  $('summary').value=[sec('SUMMARY',ov?['- '+ov.charAt(0).toUpperCase()+ov.slice(1)]:[]),sec('MAJOR FINDINGS',g('major').map(r=>cLine(r[0]))),sec('NOT NORMAL',[...g('fix').map(r=>cLine(r[0])+' [FIX]'),...g('money').map(r=>cLine(r[0])+' [MONEY OFF]')]),sec('GOOD TO KNOW',g('aware').map(r=>cLine(r[0]))),sec('THE GOOD',good),'CHECK:\n- None'].join('\n');
+  saveLocal()}
+function cSync(){document.querySelectorAll('.cseg').forEach(seg=>{const k=v(seg.dataset.for)||'fix';seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))});
+  let any=false;for(let i=1;i<=C_N;i++)if(v('c'+i).trim())any=true;
+  for(let i=4;i<=C_N;i++){const r=$('cr'+i);if(!any)delete r.dataset.open;r.hidden=!(v('c'+i).trim()||r.dataset.open)}
+  $('cAdd').hidden=[...Array(C_N)].every((_,j)=>!$('cr'+(j+1)).hidden);
+  const ca=v('nOverall').trim();$('custAsk').hidden=!ca;$('custAsk').textContent=ca}
+document.querySelectorAll('.cseg button').forEach(b=>b.onclick=()=>{$(b.parentNode.dataset.for).value=b.dataset.k;cSync();cBuild();schedule()});
+['c1','c2','c3','c4','c5','cOverall','cGood'].forEach(id=>$(id).addEventListener('input',()=>{cBuild();schedule()}));
+$('cAdd').onclick=()=>{for(let i=4;i<=C_N;i++){const r=$('cr'+i);if(r.hidden){r.dataset.open=1;r.hidden=false;$('c'+i).focus();break}}cSync()};
 $('pubClose').onclick=()=>$('pubm').hidden=true;
 $('pubCopy').onclick=()=>{const u=$('pubUrl').value;try{navigator.clipboard.writeText(u).then(()=>$('pubCopy').textContent='Copied',()=>{$('pubUrl').select()})}catch(e){$('pubUrl').select()}setTimeout(()=>$('pubCopy').textContent='Copy link',1600)};
 
@@ -2349,7 +2360,7 @@ if(!v('date'))$('date').value=new Date().toLocaleDateString('en-CA');
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{});
 /* Fresh start: newest app + empty job. Keeps settings (KEEP fields), PIN and sent-report history. */
-const APP_VER='v51';let freshArmed=false;
+const APP_VER='v52';let freshArmed=false;
 $('freshBtn').onclick=async()=>{const b=$('freshBtn');
   if(!freshArmed){freshArmed=true;b.textContent='Tap again to start fresh';setTimeout(()=>{freshArmed=false;if(b.textContent!=='Starting fresh…')b.textContent='New customer'},3000);return}
   freshArmed=false;b.textContent='Starting fresh…';b.disabled=true;
