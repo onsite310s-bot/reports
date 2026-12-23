@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en-CA">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>You're booked | OnSite 310S Inc.</title>
 <meta name="robots" content="noindex,nofollow">
@@ -170,6 +170,6 @@ var GOOGLE_TAG="", GOOGLE_PAID="", META_PIXEL="";
 })();
 </script>
 <script>try{var r=sessionStorage.getItem('os_ref');if(r&&/^OS-[0-9A-Z-]+$/.test(r)){document.querySelectorAll('.js-refline').forEach(function(e){e.textContent=' (booking '+r+')'})}}catch(e){}</script>
-<script>document.addEventListener("submit",e=>{e.preventDefault();e.stopImmediatePropagation();alert("Preview only: booking is switched off here.")},true)</script>
+<script>document.addEventListener("submit",e=>{if(e.target.closest&&e.target.closest(".chat-form"))return;e.preventDefault();e.stopImmediatePropagation();alert("Preview only: booking is switched off here.")},true)</script>
 </body>
 </html>
