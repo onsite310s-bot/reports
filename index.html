@@ -575,6 +575,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <details class="p" id="st4" open><summary>3 · What to talk about</summary><div class="pb">
       <p class="res warn" id="custAsk" hidden></p>
       <textarea id="nOverall" hidden></textarea>
+      <label class="dsame" style="margin:0 0 8px"><input type="checkbox" id="cDrive" checked> I test drove it first</label>
       <p class="hint" style="margin-top:0">One thing per box, usually 3. Tap the mic on your keyboard and say what you found, then pick how the customer should handle it. Active codes, a bad battery and repaint that isn't on the Carfax are added from the PDFs for you.</p>
       <div id="cRows">
         <div class="crow" id="cr1"><span class="cn">1</span><div><textarea id="c1" class="dnote" rows="2" placeholder="What did you find? e.g. Front brake pads at 3 mm"></textarea><input type="hidden" id="c1k"><div class="cseg" data-for="c1k"><button type="button" data-k="fix">Ask to fix</button><button type="button" data-k="money">Money off</button><button type="button" data-k="major">Serious</button><button type="button" data-k="aware">Good to know</button></div></div></div>
@@ -584,7 +585,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
         <div class="crow" id="cr5" hidden><span class="cn">5</span><div><textarea id="c5" class="dnote" rows="2" placeholder="Next thing, or leave blank"></textarea><input type="hidden" id="c5k"><div class="cseg" data-for="c5k"><button type="button" data-k="fix">Ask to fix</button><button type="button" data-k="money">Money off</button><button type="button" data-k="major">Serious</button><button type="button" data-k="aware">Good to know</button></div></div></div>
       </div>
       <button type="button" id="cAdd" class="alt">+ Add another</button>
-      <label style="margin-top:12px">The car overall, in one sentence <small>(optional)</small><textarea id="cOverall" class="dnote" rows="2" placeholder="e.g. Clean CX-5. The front accident on the Carfax matches the paint."></textarea></label>
+      <label style="margin-top:12px">Anything to add to the summary? One sentence <small>(optional)</small><textarea id="cOverall" class="dnote" rows="2" placeholder="e.g. Clean CX-5. The front accident on the Carfax matches the paint."></textarea></label>
       <label>The good <small>(optional)</small><textarea id="cGood" class="dnote" rows="2" placeholder="e.g. Engine runs smooth, new tires"></textarea></label>
       <div id="negPreview"></div>
       <details class="sadv more"><summary>More: AI, result box, summary text</summary>
@@ -1783,7 +1784,7 @@ function render(){try{updateFlow()}catch(e){}
   const rec=recommend(x,neg,sa,noCF);
   $('verdictWhy').textContent=`Auto: ${VERDICT_LABEL[rec.auto]}.`+(v('verdict')&&v('verdict')!=='auto'&&v('verdict')!==rec.auto?' You have changed it.':'')+' The report never tells the customer to buy or not buy.';
   const lowCodes=codes.filter(c=>c.code&&!c.include);
-  $('negPreview').innerHTML=(neg.checks.length?`<p class="res warn"><b>Please confirm (not shown to the customer):</b><br>${neg.checks.map(c=>'• '+esc(c)).join('<br>')}<br><small>These don't go in the report. Fix the summary, then delete the CHECK lines.</small></p>`:'')+(listItems(neg).length||neg.good.length?`<div class="hint" style="margin-top:4px"><b>Negotiation list the customer will see:</b>${listItems(neg).length?`<ol style="margin:4px 0 6px 18px;padding:0">${listItems(neg).map(({i,t})=>`<li>${esc(i.title)} <small>(${esc(t[0])})</small></li>`).join('')}</ol>`:' nothing to negotiate.<br>'}<b>The good:</b> ${neg.good.map(g=>esc(g.title||g.text)).join(' · ')||'none'}</div>`:'');
+  $('negPreview').innerHTML=`<div class="hint" style="margin:4px 0 8px"><b>Summary the customer will see:</b><br>${esc(inspPara(neg))}</div>`+(neg.checks.length?`<p class="res warn"><b>Please confirm (not shown to the customer):</b><br>${neg.checks.map(c=>'• '+esc(c)).join('<br>')}<br><small>These don't go in the report. Fix the summary, then delete the CHECK lines.</small></p>`:'')+(listItems(neg).length||neg.good.length?`<div class="hint" style="margin-top:4px"><b>Negotiation list the customer will see:</b>${listItems(neg).length?`<ol style="margin:4px 0 6px 18px;padding:0">${listItems(neg).map(({i,t})=>`<li>${esc(i.title)} <small>(${esc(t[0])})</small></li>`).join('')}</ol>`:' nothing to negotiate.<br>'}<b>The good:</b> ${neg.good.map(g=>esc(g.title||g.text)).join(' · ')||'none'}</div>`:'');
   $('vehline').innerHTML=veh||v('vin')?`<p class="vehline">${esc(veh||'Vehicle')}<small>${v('vin')?'VIN '+esc(v('vin').toUpperCase()):''}${km?' · '+km.toLocaleString()+' km':''}</small></p>`:'<p class="hint">The year, make, model, VIN and km fill in from the Carfax.</p>';
   if(noCF&&!v('vin'))$('vehline').innerHTML+='<p class="res warn">No Carfax loaded. Add the VIN and km under "Check what the PDFs gave me".</p>';
 
@@ -1803,7 +1804,7 @@ function render(){try{updateFlow()}catch(e){}
     ${tile('Tires',minT!=null||oldest!=null?[minT!=null?`Lowest ${minT.toFixed(1)} mm`:'',oldest!=null?`oldest ${ageText(oldest)}`:''].filter(Boolean).join(', '):'—',minT==null&&oldest==null?'':(minT!=null&&minT<3)||(oldest||0)>=8?'r':(minT!=null&&minT<5)||(oldest||0)>=6?'y':'g',oldest!=null?'Limit: 10 years from the DOT date':'')}
     ${tile('Title',noCF?'No Carfax':titleV?esc(titleV):'—',noCF?'o':brandBad?'r':titleV?'g':'',noCF?'Ask the seller for one':brandBad?'Branded title':'')}
   </div></div>
-  <div class="sec"><h2 class="rs">Inspector's summary</h2>${neg.notes.length?`<div class="summary">${notesHTML(neg.notes)}</div>`:'<p class="empty">Write your summary in step 4.</p>'}</div>
+  <div class="sec"><h2 class="rs">Inspector's summary</h2><div class="summary"><p class="para">${esc(inspPara(neg))}</p></div></div>
   <div class="sec" id="s-list"><h2 class="rs">What to talk about</h2><p class="legend" style="margin:-4px 0 10px">${listItems(neg).length?`Bring this to the ${who}. Go top to bottom, and get every answer in writing before you sign.`:''}</p>${listHTML(neg,who)}</div>
   ${docs.carfax||accidents.length||paint.length?`<div class="sec" id="s-match"><h2 class="rs">Does the Carfax match?</h2><p class="legend" style="margin:-4px 0 10px">We checked the Carfax against the paint readings, the computer scan and the odometer.</p>${matchHTML(carfaxMatch(x,codes,noCF,km,kmNow,sa))}</div>`:''}
   ${bst||docs.scan||codes.length?`<div class="sec" id="s-scan"><h2 class="rs">Battery and computer scan, in plain words</h2><p class="legend" style="margin:-4px 0 10px">What the battery test and the car's computers told us, and whether it matters.${scx.systems?` ${scx.systems} systems scanned.`:''}${scx.mil?` Check engine light ${esc(scx.mil)}.`:''}</p>${scanPlainHTML(codes,{...bat,soc:batx.soc},bst,accidents.length>0,!!(docs.scan||codes.length),noCF)}</div>`:''}
@@ -2411,6 +2412,7 @@ function cSync(){document.querySelectorAll('.cseg').forEach(seg=>{const k=v(seg.
   const ca=v('nOverall').trim();$('custAsk').hidden=!ca;$('custAsk').textContent=ca}
 document.querySelectorAll('.cseg button').forEach(b=>b.onclick=()=>{$(b.parentNode.dataset.for).value=b.dataset.k;cSync();cBuild();schedule()});
 ['c1','c2','c3','c4','c5','cOverall','cGood'].forEach(id=>$(id).addEventListener('input',()=>{cBuild();schedule()}));
+$('cDrive').addEventListener('change',()=>schedule());
 /* Optional AI write-up (Dec 21 2026): sends only the boxes and what the app already read from the PDFs (text, no files). The report server picks the AI and keeps the instructions private. */
 function aiFacts(){const neg=window._neg||{},KIND={fix:'Ask to fix',money:'Money off',major:'Serious',aware:'Good to know'};
   const L=neg.items?listItems(neg).filter(({i})=>i.src!=='you'):[];const mine=[];
@@ -2480,6 +2482,30 @@ function dealHTML(ask,mkt,deal){
   ${deal?`<div class="dbar">${bands.map(([c,l])=>`<span class="${c}${deal.cls===c?' on':''}">${l}</span>`).join('')}<i style="left:${pos}%"></i></div><p class="legend">Price rating compares the asking price with the market value of comparable listings: 10%+ below is a great deal, 5–10% below good, within 5% fair, 5–10% above high, 10%+ above overpriced. It does not account for the issues in this report.</p>`:''}`;
 }
 const labelled=t=>{const m=String(t).match(/^([^:]{2,45}):\s+(.+)$/);return m?`<b>${esc(m[1])}</b> ${esc(m[2])}`:esc(t)};
+/* One-paragraph summary (Nigel, Dec 27 2026): what was checked on this car, what we found, what checked out. Built from the boxes and the PDFs, no AI.
+   Only checks that were actually done on this car are named (from the PDFs loaded and the test drive tick). */
+function inspPara(neg){
+  const lc=t=>String(t||'').replace(/\s*\([PBCU][0-9A-F]{4,6}[^)]*\)\s*/g,' ').replace(/[.\s]+$/,'').trim().replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase());
+  const own=(neg.notes||[]).map(n=>n.text.replace(/^[-*•·–>]\s*/,'').trim()).filter(Boolean).map(t=>/[.!?]$/.test(t)?t:t+'.').join(' ');
+  const did=[];const drove=!$('cDrive')||$('cDrive').checked;
+  if(docs.scan)did.push('a full system scan (body and safety systems too)');
+  if(docs.battery)did.push('a battery and charging system test');
+  if(docs.paint)did.push('a paint check on every metal panel');
+  if(docs.carfax)did.push('a Carfax review for accidents and missing service');
+  if(v('vin')&&(num(v('kmNow'))||num(v('km'))))did.push('a VIN and odometer check');
+  const join=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+  let p=own?own+' ':'';
+  if(drove)p+='We test drove the car first so every module was running. ';
+  if(did.length)p+=(drove?'Then we did ':'We did ')+join(did)+'. ';
+  const L=listItems(neg);
+  const names=L.map(({i})=>lc(String(i.src==='you'&&i.why&&i.why.length<70?i.why:i.title).split(/,\s|;\s|\.\s/)[0]));
+  if(L.length){const show=names.slice(0,4);if(names.length>4)show.push(`${names.length-4} more`);
+    p+=`We found ${L.length===1?'one thing':L.length+' things'} to talk about with the ${v('seller')==='private'?'seller':'dealer'}: ${join(show)}. `}
+  else p+='We didn\'t find anything that needs fixing at the time of the inspection. ';
+  const G=neg.good||[],g=G.filter(x=>x.title).map(x=>lc(x.title)).slice(0,4),gt=G.filter(x=>!x.title&&x.text).map(x=>String(x.text).trim().replace(/([^.!?])$/,'$1.')).slice(0,2);
+  if(gt.length)p+=gt.join(' ')+' ';
+  if(g.length)p+=`${join(g).replace(/^./,c=>c.toUpperCase())} checked out fine.`;
+  return p.trim()}
 function notesHTML(notes){let h='',list=[];const flush=()=>{if(list.length){h+='<ul class="nlist">'+list.map(t=>`<li>${labelled(t)}</li>`).join('')+'</ul>';list=[]}};
   notes.forEach(n=>{if(n.bullet)list.push(n.text);else{flush();h+=`<p>${esc(n.text)}</p>`}});flush();return h}
 
