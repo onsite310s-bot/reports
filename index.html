@@ -34,6 +34,10 @@ body{font:400 14px/1.5 var(--body);background:var(--e-bg);color:var(--e-ink)}
 .bar b{font:800 20px/1 var(--display);letter-spacing:.03em;margin-right:auto}
 .bar button{font:600 13px/1 var(--body);padding:9px 12px;border-radius:4px;border:1px solid #4a555c;background:transparent;color:#fff;cursor:pointer}
 .bar button.go{background:var(--e-accent);border-color:var(--e-accent);color:#1b1400}
+#barMore{display:flex;gap:8px;flex-wrap:wrap;width:100%;justify-content:flex-end}#barMore[hidden]{display:none}
+.drop.all{border:2px solid var(--e-accent);background:#fffaf0;padding:16px}.drop.all b{font-size:17px}
+#st2 .doc .drop{padding:8px 12px}#st2 .doc{padding-top:6px;gap:4px}
+details.more{margin-top:12px}
 .panels{padding:14px;display:grid;gap:12px}
 #flowNav{position:sticky;top:var(--barH,52px);z-index:4;display:flex;gap:6px;overflow-x:auto;padding:8px 14px;background:#eef2f3;border-bottom:1px solid #d6dde0;scrollbar-width:none}#flowNav::-webkit-scrollbar{display:none}#flowNav a{flex:none;display:flex;align-items:center;gap:6px;font:600 13px/1 var(--body);color:#33424a;text-decoration:none;padding:8px 11px;border-radius:999px;background:#fff;border:1px solid #d0d8dc;cursor:pointer}#flowNav a i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#dfe5e8;color:#33424a}#flowNav a.ok i{background:#2f9e63;color:#fff}#flowNav a.part i{background:#f0b232;color:#111}#flowNav a.send{background:#1d2a31;color:#fff;border-color:#1d2a31}#flowNav a.send.ok{background:#2f9e63;border-color:#2f9e63}
 details.p{background:var(--e-card);border:1px solid var(--e-line);border-radius:6px}
@@ -506,15 +510,18 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
 <aside class="editor">
   <div class="bar">
     <b>ONSITE REPORTS</b>
-    <button class="go" id="printBtn" type="button">Export PDF</button>
     <button class="go" id="pubBtn" type="button">Send report</button>
     <button id="histBtn" type="button">My reports</button>
-    <button id="cmpBtn" type="button" onclick="location.href='compare.html'">Compare 2 cars</button>
-    <button id="webBtn" type="button">Web file</button>
-    <button id="saveJob" type="button">Save job</button>
-    <button id="openJobBtn" type="button">Open job</button>
-    <input type="file" id="openJob" accept=".json,application/json" hidden>
-    <button id="freshBtn" class="go" type="button" title="Clears this job and loads the newest app. Keeps your settings, PIN and sent reports.">New customer</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v54</span>
+    <button id="freshBtn" type="button" title="Clears this job and loads the newest app. Keeps your settings, PIN and sent reports.">New customer</button>
+    <button id="moreBtn" type="button" aria-expanded="false">More</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v55</span>
+    <div id="barMore" hidden>
+      <button id="printBtn" type="button">Export PDF</button>
+      <button id="cmpBtn" type="button" onclick="location.href='compare.html'">Compare 2 cars</button>
+      <button id="webBtn" type="button">Web file</button>
+      <button id="saveJob" type="button">Save job</button>
+      <button id="openJobBtn" type="button">Open job</button>
+      <input type="file" id="openJob" accept=".json,application/json" hidden>
+    </div>
   </div>
   <nav id="flowNav" aria-label="Steps"></nav>
   <div class="panels">
@@ -527,7 +534,9 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
       <div class="g2"><input id="asking" class="big" inputmode="numeric" placeholder="$ Asking price" aria-label="Asking price"><select id="seller" class="big" aria-label="Seller"><option value="dealer">Dealer sale</option><option value="private">Private sale</option></select></div>
     </div></details>
 
-    <details class="p" id="st2" open><summary>2 · PDFs <small id="docCount"></small></summary><div class="pb">
+    <details class="p" id="st2" open><summary>2 · PDFs and tire DOT <small id="docCount"></small></summary><div class="pb">
+      <div class="drop all" id="pdfAll"><b>Add all PDFs</b><span class="st">Pick them all at once. The app sorts out which is the Carfax, paint, scan and battery.</span><input type="file" accept="application/pdf,image/*" multiple hidden></div>
+      <p class="res" id="pdfAllMsg" hidden></p>
       <div class="doc">
         <div class="drop" data-doc="carfax"><b>Carfax</b><span class="st">Vehicle history PDF</span><input type="file" accept="application/pdf,image/*" hidden></div>
         <p class="res" id="carfaxMsg"></p>
@@ -549,10 +558,8 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
         <textarea id="nBatt" class="dnote" hidden rows="2" placeholder="Your take on the battery and charging: tap the mic on your keyboard and explain what you see."></textarea>
       </div>
       <div id="vehline"></div>
-    </div></details>
-
-    <details class="p" id="st3" open><summary>3 · Tire DOT</summary><div class="pb">
-      <p class="hint">Type the last 4 digits (week + year, e.g. 1721) or the whole DOT code. Tread is filled in from the paint PDF. Age limits: 6 yrs check closely · 8 yrs replace soon · 10 yrs replace.</p>
+      <span class="grp" id="st3">Tire DOT</span>
+      <p class="hint" style="margin:0">Last 4 digits, e.g. 1721. Tread comes from the paint PDF.</p>
       <p class="warn" id="dotWarn" style="margin:0"></p>
       <label>Tire DOT<input id="dAll" maxlength="24" autocapitalize="characters" placeholder="e.g. 1721"></label>
       <label class="dsame"><input type="checkbox" id="dSame" checked> All 4 tires have the same DOT</label>
@@ -565,7 +572,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
       </div>
     </div></details>
 
-    <details class="p" id="st4" open><summary>4 · What to talk about</summary><div class="pb">
+    <details class="p" id="st4" open><summary>3 · What to talk about</summary><div class="pb">
       <p class="res warn" id="custAsk" hidden></p>
       <textarea id="nOverall" hidden></textarea>
       <p class="hint" style="margin-top:0">One thing per box, usually 3. Tap the mic on your keyboard and say what you found, then pick how the customer should handle it. Active codes, a bad battery and repaint that isn't on the Carfax are added from the PDFs for you.</p>
@@ -579,8 +586,9 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
       <button type="button" id="cAdd" class="alt">+ Add another</button>
       <label style="margin-top:12px">The car overall, in one sentence <small>(optional)</small><textarea id="cOverall" class="dnote" rows="2" placeholder="e.g. Clean CX-5. The front accident on the Carfax matches the paint."></textarea></label>
       <label>The good <small>(optional)</small><textarea id="cGood" class="dnote" rows="2" placeholder="e.g. Engine runs smooth, new tires"></textarea></label>
-      <div class="ai"><button type="button" id="aiWrite">Write it with AI</button><span id="aiMsg">Optional. Rewrites your boxes and the PDF readings into clear points for the customer. Takes a few seconds, and no PDFs are uploaded again.</span></div>
       <div id="negPreview"></div>
+      <details class="sadv more"><summary>More: AI, result box, summary text</summary>
+      <div class="ai"><button type="button" id="aiWrite">Write it with AI</button><span id="aiMsg">Optional. Rewrites your boxes and the PDF readings into clear points for the customer. Takes a few seconds, and no PDFs are uploaded again.</span></div>
       <label style="margin-top:10px">Top of the report<select id="verdict"><option value="auto">Auto (from the findings)</option><option value="yes">No major concerns found</option><option value="fix">Things to negotiate</option><option value="no">Serious concerns found</option></select></label>
       <p class="hint" id="verdictWhy"></p>
       <details class="sadv"><summary>Edit the summary text yourself</summary>
@@ -599,9 +607,10 @@ CHECK:
 - None"></textarea>
       <p class="hint">This fills in from the boxes above. Edit it only if you need to. CHECK lines are only for you and never reach the customer.</p>
       </details>
+      </details>
     </div></details>
 
-    <details class="p" id="st5" open><summary>5 · Photos <small id="phCount"></small></summary><div class="pb">
+    <details class="p" id="st5" open><summary>4 · Photos <small id="phCount"></small></summary><div class="pb">
       <div class="drop" id="bulk"><b>Add all photos</b><span class="st">Pick them in this order: front, rear, left, right, 4 underbody, engine bay, VIN, odometer, 2 front seats, 2 rear seats, trunk. Anything after goes to additional.</span><input type="file" accept="image/*" multiple hidden></div>
       <div class="slots" id="slots"></div>
       <span class="grp">Underbody</span>
@@ -783,8 +792,8 @@ function parseTires(lines){
     if(header){const n=(raw.match(/\b\d{1,2}(?:[.,]\d{1,2})?\b/g)||[]).map(x=>Number(x.replace(',','.'))).filter(x=>x>0&&x<=16);
       if(n.length>=header.length){header.forEach((k,j)=>{if(t[k]==null)t[k]=n[j]});header=null;continue}header=null}
     const k=hits.length===1?tposOf(hits[0][0]):null;
-    if(k){const x=treadVal(raw.slice(hits[0].index+hits[0][0].length),sec);if(x!=null){if(t[k]==null)t[k]=x;pending=null}else pending=k;if(dot)t['DOT'+k]=dot[1];continue}
-    if(pending){const x=treadVal(raw,true);if(x!=null&&t[pending]==null)t[pending]=x;pending=null}
+    if(k){const seg=raw.slice(hits[0].index+hits[0][0].length),x=treadVal(seg,sec);if(x!=null){if(t[k]==null)t[k]=x;pending=null}else pending=/-\s*mm\b/i.test(seg)?null:k;if(dot)t['DOT'+k]=dot[1];continue}
+    if(pending&&!/[a-z]{4,}/i.test(raw.replace(/\bmm\b/gi,''))){const x=treadVal(raw,true);if(x!=null&&t[pending]==null)t[pending]=x;pending=null}
   }
   return t;
 }
@@ -837,8 +846,38 @@ function scanInfo(lines){const t=lines.join('\n');const o={};
   const sy=t.match(/systems?\s+scanned\s*\(?\s*(\d+)\s*\)?/i);if(sy)o.systems=+sy[1];
   if(/\bMIL\b[^A-Za-z\n]*(status)?[^A-Za-z\n]*\bOFF\b/i.test(t))o.mil='off';else if(/\bMIL\b[^A-Za-z\n]*(status)?[^A-Za-z\n]*\bON\b/i.test(t))o.mil='on';
   return o}
+/* Autel MaxiCOM / MaxiSys scan PDF (Nigel's MK808S, Dec 27 2026). Codes are 7 characters (B185A00 = code + failure byte).
+   Long descriptions and statuses wrap above and below the code line, centred on it, so a code takes as many lines after it as it had before it. */
+const AUTEL_CODE=/^([PBCU][0-9A-F]{4})([0-9A-F]{2})?(?:\s{2,}(.*))?$/;
+const AUTEL_ST=/^(active|stored|pending|history|historic|permanent|intermittent|current|passive|confirmed)\b|^\(?event\b|^codes?\)/i;
+function autelStatus(t){t=t.toLowerCase();if(/permanent/.test(t))return 'permanent';if(/active|current|present/.test(t))return 'active';if(/pending/.test(t))return 'pending';if(/intermittent/.test(t))return 'intermittent';if(/history|historic|passive/.test(t))return 'history';if(/stored|confirmed/.test(t))return 'stored';return 'unknown'}
+function parseScanAutel(lines){
+  const rows=[];let mod='';
+  for(const raw of lines){const t=raw.trim();
+    if(!t||/www\.autel\.com|^\/?[^\s]*\/.*test time:|report id:|^page \d+/i.test(t))continue;
+    if(/^technician notes|^disclaimer|^note: please save/i.test(t))break;
+    const h=t.match(/^([A-Z0-9][A-Z0-9_\-\/ ]{0,20})\(([^)]{2,80})\)\s*\(\s*\d+\s*DTCs?\s*\)\s*$/i);
+    if(h){mod=h[2].trim();rows.push({hdr:1});continue}
+    if(/^DTC\s{2,}Description/i.test(t)){continue}
+    const m=t.match(AUTEL_CODE);
+    if(m){rows.push({code:m[1]+(m[2]||''),mod,parts:(m[3]||'').split(/\s{2,}/).filter(Boolean)});continue}
+    if(mod)rows.push({text:t.split(/\s{2,}/).filter(Boolean)});
+  }
+  const codes=[];
+  for(let i=0;i<rows.length;i++){const r=rows[i];if(!r.code)continue;
+    const pre=[];for(let j=i-1;j>=0&&rows[j].text&&!rows[j].used;j--)pre.unshift(rows[j]);
+    const post=[];for(let j=i+1;j<rows.length&&rows[j].text&&post.length<pre.length;j++)post.push(rows[j]);
+    [...pre,...post].forEach(x=>x.used=1);
+    const desc=[],st=[];const put=p=>(AUTEL_ST.test(p)?st:desc).push(p);
+    pre.forEach(x=>x.text.forEach(put));r.parts.forEach(put);post.forEach(x=>x.text.forEach(put));
+    /* keep the order: pre lines, code line, post lines */
+    const status=autelStatus(st.join(' '));
+    codes.push({code:r.code,module:r.mod,desc:desc.join(' ').replace(/\s+/g,' ').trim(),status,statusText:st.join(' ').replace(/\s+/g,' ').replace(/\(\s*/,' (').trim(),include:FLAG_STATUS.includes(status)&&!/\bis deactivated\b|not coded|coding/i.test(desc.join(' '))})}
+  return {codes,format:'autel'};
+}
 function parseScan(lines){const r=parseScan0(lines);r.info=scanInfo(lines);return r}
 function parseScan0(lines){
+  if(lines.some(l=>/autel|maxicom|maxisys|maxidiag|maxicheck/i.test(l))&&lines.some(l=>AUTEL_CODE.test(l.trim()))){const r=parseScanAutel(lines);if(r.codes.length)return r}
   if(lines.some(l=>/bluedriver/i.test(l))||lines.filter(l=>/^\s*\d+\s+.+\s+Codes?\s*$/i.test(l)).length>=2)return parseScanBlueDriver(lines);
   const codes=[]; let mod='', sec=null;
   const milOff=lines.some(l=>/\bMIL\b[^A-Za-z]*(status)?[^A-Za-z]*\bOFF\b/i.test(l));
@@ -1309,6 +1348,28 @@ document.querySelectorAll('.drop[data-doc]').forEach(z=>{const inp=z.querySelect
   const handle=async f=>{if(!f)return;rawDocs[kind]=f;try{ingest(kind,await readDoc(f,t=>st.textContent=t),f.name)}catch(e){st.textContent=e.message||'Could not read this file';console.error(e)}};
   z._handle=handle;z.addEventListener('click',e=>{if(!e.target.closest('button'))inp.click()});inp.addEventListener('change',()=>{handle(inp.files[0]);inp.value=''});dragify(z,fs=>handle(fs[0]))});
 
+
+/* one picker for all PDFs (Nigel, Dec 27 2026): read each file and put it in the right box */
+function detectDoc(lines){const t=lines.join('\n');
+  if(/carfax|vehicle history report/i.test(t)&&!/nexptg|nexdiag/i.test(t))return 'carfax';
+  if(/nexptg|nexdiag|paint (thickness|depth)|\bcoating\b/i.test(t)&&/µm|μm|\bmils?\b|\b(Al|Fe)\s+\d/i.test(t))return 'paint';
+  if(/battery (test|analy)/i.test(t)&&/\bCCA\b|cold cranking|state of health|\bSOH\b/i.test(t)&&!/system scanned|\bDTCs?\b/i.test(t))return 'battery';
+  if(/\bDTCs?\b|system scanned|diagnostic report|fault codes?|trouble codes?|autel|maxicom|maxisys|bluedriver|scan report/i.test(t))return 'scan';
+  if(/\bCCA\b|cold cranking|state of health/i.test(t))return 'battery';
+  return null}
+$('pdfAll').addEventListener('click',e=>{if(!e.target.closest('button'))$('pdfAll').querySelector('input').click()});
+async function addAllPdfs(files){const m=$('pdfAllMsg'),st=$('pdfAll').querySelector('.st'),orig=st.textContent;m.hidden=false;m.className='res';const got=[],miss=[];
+  for(let n=0;n<files.length;n++){const f=files[n];
+    try{const res=await readDoc(f,t=>st.textContent=`File ${n+1} of ${files.length}: ${t}`);const kind=detectDoc(res.lines);
+      if(!kind){miss.push(f.name);continue}
+      rawDocs[kind]=f;ingest(kind,res,f.name);got.push(({carfax:'Carfax',paint:'paint + tires',scan:'system scan',battery:'battery test'})[kind])}
+    catch(e){miss.push(f.name+' ('+(e.message||'could not read')+')')}}
+  st.textContent=orig;
+  m.textContent=(got.length?'Added: '+got.join(', ')+'.':'')+(miss.length?` Couldn't tell what ${miss.length>1?'these are':'this is'}: ${miss.join(', ')}. Tap the right box below to add it.`:'');
+  if(miss.length)m.className='res warn';updateFlow()}
+$('pdfAll').querySelector('input').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)addAllPdfs(fs)});
+dragify($('pdfAll'),fs=>addAllPdfs(fs));
+$('moreBtn').onclick=()=>{const m=$('barMore');m.hidden=!m.hidden;$('moreBtn').setAttribute('aria-expanded',String(!m.hidden));barH()};
 /* ---------- check tables ---------- */
 function table(el,arr,cols,onEdit){
   el.innerHTML=arr.length?'<thead><tr>'+cols.map(c=>`<th>${c.h}</th>`).join('')+'<th></th></tr></thead>':'';const tb=document.createElement('tbody');
@@ -1478,7 +1539,7 @@ function buildNegotiation(x,active,sa,bat,bst,tr,minT,oldest,km,noCF){
   const gAdd=(re,title,text)=>{if(!good.some(g=>re.test((g.title||'')+' '+g.text)))good.push({title,text})};
   if(docs.carfax&&!accidents.length)gAdd(/accident|carfax/i,'Accident history','No accidents or damage reported on the Carfax.');
   if(docs.carfax&&v('cfTitle')&&/^normal$/i.test(v('cfTitle')))gAdd(/title|branding/i,'Title','Normal (clean) title'+(cf.provinces&&cf.provinces.length?' in '+cf.provinces.join(' and ').replace(' in Canada',''):'')+'.');
-  if(x.rows.length&&!x.rows.some(r=>r.status!=='ok'))gAdd(/paint/i,'Paint','All '+x.rows.length+' panels measured in the factory range (typical '+x.median+' µm). No sign of bodywork, and it matches the Carfax.');
+  if(x.rows.length&&!x.rows.some(r=>r.status!=='ok'))gAdd(/paint/i,'Paint','All '+x.rows.length+' panels measured in the factory range (typical '+x.median+' µm). No sign of bodywork'+(noCF?'.':', and it matches the Carfax.'));
   if((docs.scan||codes.length)&&!active.length)gAdd(/code|scan/i,'System scan','No active or permanent fault codes.');
   if(bst==='ok'||bst==='charge')gAdd(/battery/i,'Battery','Battery passed'+(bat.soh?' at '+bat.soh+'% health':'')+'.');
   if(batx.generator&&/normal|good|ok/i.test(batx.generator)||(chg&&chg>=13.2&&chg<=14.9))gAdd(/charg|alternator/i,'Charging system','Alternator charging normally'+(bat.charging?' at '+bat.charging+' V':'')+'.');
@@ -1560,6 +1621,8 @@ const CRASH_RE=/crash|collision|deploy|impact|pretension|squib|occupant classifi
 const CRASH_HARD_RE=/crash (data|record|event|recorded|stored)|collision (data|detected|event)|deployment (event|commanded|occurred|recorded)|\bdeployed\b|event data/i;
 function codeFamily(c){const k=String(c.code||'').toUpperCase(),m=(c.module||'')+' '+(c.desc||'');
   if(CRASH_RE.test(m)||/^B00[0-9A-F]{2}/.test(k))return ['Airbag system','A code from the airbag and seatbelt system.'];
+  if(/starter battery|battery (is )?(weak|discharged|low|faulty)|battery has a (fault|malfunction)/i.test(m))return ['Battery','The car\'s computer says the battery is weak or failing. Have it tested, and replaced if needed.'];
+  if(/camera|radar|distronic|lane keep|blind spot|driving assist|ultrasonic/i.test(m))return ['Driver-assist camera or radar','A code from the driver-assist cameras or radar (lane keeping, emergency braking, blind spot). It often needs a check or a calibration.'];
   if(/^P07|^P08|^P09|^P17|trans|gear|shift|clutch|TCM/i.test(k+' '+m))return ['Transmission','A code from the transmission.'];
   if(/^P04[4-5]/.test(k))return ['Fuel vapour system','A code from the fuel vapour system. Usually not a safety issue.'];
   if(/^P013|^P014|^P015|^P016|oxygen|O2 sensor|A\/F sensor/i.test(k+' '+m))return ['Oxygen sensor','A code from an oxygen sensor, which helps fuel economy and emissions. Usually a sensor replacement.'];
@@ -1574,8 +1637,9 @@ function codeFamily(c){const k=String(c.code||'').toUpperCase(),m=(c.module||'')
 }
 function plainDesc(d){let s=String(d||'').replace(/\s+/g,' ').trim();if(!s)return '';
   s=s.replace(/\bcircuit\s*\/?\s*open\b/gi,'wiring open').replace(/\bcircuit low( input)?\b/gi,'signal too low').replace(/\bcircuit high( input)?\b/gi,'signal too high').replace(/\brange\s*\/\s*performance\b/gi,'reading out of range').replace(/\bmalfunction\b/gi,'fault').replace(/\bbank 1\b/gi,'(side 1)').replace(/\bbank 2\b/gi,'(side 2)').replace(/\bECM\/PCM\b/g,'engine computer').replace(/\bECM\b/g,'engine computer').replace(/\bTCM\b/g,'transmission computer').replace(/\bBCM\b/g,'body computer');
+  s=s.split(/(?<=[a-z)]\.)\s+(?=[A-Z])/)[0].replace(/\.$/,'');
   if(s===s.toUpperCase())s=s.toLowerCase();else s=s.replace(/\b([A-Z])([a-z]+)\b/g,(m,a,b)=>a.toLowerCase()+b);return s.charAt(0).toUpperCase()+s.slice(1)}
-function codePlain(c){const k=String(c.code||'').toUpperCase().split(/[-:]/)[0];const ex=CODE_PLAIN[k];const fam=codeFamily(c);
+function codePlain(c){let k=String(c.code||'').toUpperCase().split(/[-:]/)[0];if(/^[PBCU][0-9A-F]{6}$/.test(k))k=k.slice(0,5);const ex=CODE_PLAIN[k];const fam=codeFamily(c);
   const crash=CRASH_RE.test((c.module||'')+' '+(c.desc||''))||/^B00[0-9A-F]{2}/.test(k),hard=CRASH_HARD_RE.test(c.desc||'');
   let title=ex?ex[0]:(fam[0].startsWith('Engine misfire')?fam[0]:plainDesc(c.desc)||fam[0]);let what=ex?ex[1]:fam[1];
   if(!ex&&crash&&/stage|deploy|squib|initiator|pretension/i.test(c.desc||''))what='A code from an airbag or seatbelt circuit. These are often left behind after a crash or airbag work.';
@@ -1686,7 +1750,7 @@ function dotsFromBoxes(){const key=x=>(dotCode(x)||{}).code||x;const f=['FL','FR
   if(u.length>1||(u.length===1&&all&&key(all)!==u[0]))$('dSame').checked=false;else{$('dSame').checked=true;if(!all&&f.length)$('dAll').value=f[0]}syncDots()}
 /* step strip under the top bar: shows what's done and jumps to a step (Dec 15, 2026) */
 function updateFlow(){try{cSync()}catch(e){}const el=$('flowNav');if(!el)return;const nd=Object.keys(docs).length,ph=SLOTS.filter(x=>photos[x[0]]).length+under.length+extras.length;
-  const st=[['st1','Booking',v('client')&&v('clientPhone')?'ok':v('client')||v('clientPhone')?'part':''],['st2','PDFs '+nd+'/4',nd>=4?'ok':nd?'part':''],['st3','Tires',dotFor('FL')?'ok':''],['st4','Talk about',v('summary').trim()?'ok':''],['st5','Photos'+(ph?' '+ph:''),ph>=8?'ok':ph?'part':'']];
+  const st=[['st1','Booking',v('client')&&v('clientPhone')?'ok':v('client')||v('clientPhone')?'part':''],['st2','PDFs '+nd+'/4',nd>=4&&dotFor('FL')?'ok':nd?'part':''],['st4','Talk about',v('summary').trim()?'ok':''],['st5','Photos'+(ph?' '+ph:''),ph>=8?'ok':ph?'part':'']];
   el.innerHTML=st.map(([id,l,c],i)=>`<a data-go="${id}" class="${c}"><i>${c==='ok'?'✓':i+1}</i>${l}</a>`).join('')+`<a data-go="send" class="send${pub.url?' ok':''}">${pub.url?'Sent ✓':'Then: Send report'}</a>`;
   el.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>{const id=a.dataset.go;if(id==='send'){$('pubBtn').scrollIntoView({behavior:'smooth'});$('pubBtn').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:500});return}const d=$(id);d.open=true;const y=d.getBoundingClientRect().top+scrollY-(document.querySelector('.bar').offsetHeight+el.offsetHeight+8);scrollTo({top:y,behavior:'smooth'})})}
 function barH(){const b=document.querySelector('.bar');if(b)document.documentElement.style.setProperty('--barH',b.offsetHeight+'px')}addEventListener('resize',barH);setTimeout(barH,0);
@@ -2211,6 +2275,8 @@ async function srvFetch(url,opt,tries=3){let last;for(let i=0;i<tries;i++){try{c
 async function srvUnlock(slug){let pin=srvPin();if(!pin){pin=(prompt('Enter your report PIN')||'').trim();if(!pin)throw new Error('PIN needed to unlock.');srvPinSet(pin)}
   const r=await srvFetch(srvBase()+'/api/unlock/'+slug,{method:'POST',headers:{'X-PIN':pin}});if(r.status===401){srvPinSet('');throw new Error('Wrong PIN. Try again.')}if(!r.ok)throw new Error('Could not unlock (server error '+r.status+'). Try again.');
   const h=histGet().map(e=>e.slug===slug?{...e,paid:true}:e);try{localStorage.setItem('onsite310s-reports',JSON.stringify(h))}catch(e){}return true}
+let retryT=null,retryN=0;const RETRY_MAX=40,RETRY_MS=15000;
+addEventListener('online',()=>{if(retryT){clearTimeout(retryT);retryT=null;if(!publishing)publishSrv()}});
 async function publishSrv(){
   const base=srvBase();let pin=srvPin();
   if(!pin){pin=(prompt('Enter your report PIN (asked once on this phone)')||'').trim();if(!pin){pubShow('PIN needed','Tap Send report and enter your PIN, or tap Send as a file.');pubBar(null);pubFallback(true);return}srvPinSet(pin)}
@@ -2228,8 +2294,13 @@ async function publishSrv(){
     if(!r.ok||!d.url)throw new Error((d.error||('Server error '+r.status+'.'))+' Tap Send report to try again.');
     pub.url=d.url;pub.sent=new Date().toISOString();pub.locked=!!d.locked;pub.paid=!!d.paid;saveLocal();try{bookingSent(d.url)}catch(e){}
     histPut({slug:pub.slug,url:pub.url,veh,client:v('client'),phone:v('clientPhone'),date:v('date'),ts:Date.now(),locked:pub.locked,paid:pub.paid});
-    pubBar(1);pubShow(wasUpdate?'Updated and live ✓':'Live ✓ Ready to send',(wasUpdate?'Same link as before, now with your changes. ':'')+(pub.locked&&!pub.paid?'Locked until paid: card payments unlock it by themselves. When an e-Transfer comes in, tap Unlock. ':'')+'Send it on WhatsApp, or copy it.',pub.url);
-  }catch(e){pubBar(null);setTimeout(()=>pubFallback(true),0);pubShow('Could not send yet',(e.message||String(e))+' Your report is still saved here.')}
+    clearTimeout(retryT);retryT=null;retryN=0;
+    pubBar(1);pubShow(wasUpdate?'Updated and live ✓':'Live ✓ Ready to send',(wasUpdate?'Same link as before, now with your changes. ':'')+(pub.locked&&!pub.paid?'Locked until paid: card payments unlock it by themselves. When an e-Transfer comes in, tap Unlock. ':'')+'Saved on the server. Send it on WhatsApp, or copy it.',pub.url);setTimeout(()=>pubFallback(true,true),0);
+  }catch(e){pubBar(null);setTimeout(()=>pubFallback(true),0);const msg=e.message||String(e);
+    /* no signal or a server hiccup: keep trying by itself (Dec 27 2026) */
+    if(/No connection|Server error 5|Failed to fetch|network/i.test(msg)&&retryN<RETRY_MAX){retryN++;clearTimeout(retryT);retryT=setTimeout(()=>{retryT=null;if(!publishing)publishSrv()},RETRY_MS);
+      pubShow('No signal right now','It will send by itself as soon as you have signal (try '+retryN+' of '+RETRY_MAX+'). Keep the app open. Your report is saved on this phone.')}
+    else pubShow('Could not send yet',msg+' Your report is still saved here.')}
   finally{publishing=false;$('pubBtn').disabled=false}
 }
 async function publishWeb(){
@@ -2288,7 +2359,7 @@ $('histGh').onclick=async()=>{if(srvBase()){let pin=srvPin();if(!pin){pin=(promp
     dirs.reverse().forEach(d=>{if(have.has(d.name))return;const veh=d.name.replace(/-[a-z0-9]{6}$/,'').replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());const h=histGet();h.push({slug:d.name,url:`${base}/${d.name}/`,veh,gh:true,ts:0});try{localStorage.setItem('onsite310s-reports',JSON.stringify(h))}catch(e){}n++});
     $('histMsg').textContent=n?`Added ${n} older report${n>1?'s':''} from GitHub.`:'Everything on GitHub is already in your list.';histRender()}
   catch(e){$('histMsg').textContent=e.message||String(e)}};
-$('pubBtn').onclick=publishWeb;
+$('pubBtn').onclick=()=>{clearTimeout(retryT);retryT=null;retryN=0;publishWeb()};
 /* ---------- Claude (through the report server) ---------- */
 const AI_MODEL='claude-opus-5-5',AI_BETA='server-side-fallback-2026-07-01';
 const fileB64=f=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=rej;fr.readAsDataURL(f)});
@@ -2370,7 +2441,7 @@ $('cAdd').onclick=()=>{for(let i=4;i<=C_N;i++){const r=$('cr'+i);if(r.hidden){r.
 $('pubClose').onclick=()=>$('pubm').hidden=true;
 $('pubCopy').onclick=()=>{const u=$('pubUrl').value;try{navigator.clipboard.writeText(u).then(()=>$('pubCopy').textContent='Copied',()=>{$('pubUrl').select()})}catch(e){$('pubUrl').select()}setTimeout(()=>$('pubCopy').textContent='Copy link',1600)};
 
-function pubFallback(on){const b=$('pubFile');if(b)b.style.display=on?'':'none'}
+function pubFallback(on,backup){const b=$('pubFile');if(!b)return;b.style.display=on?'':'none';b.textContent=backup?'Backup: send as a file':'Send as a file instead'}
 async function sendAsFile(){const b=$('pubFile');const old=b.textContent;b.disabled=true;b.textContent='Building…';
   try{const built=await buildWebHTML();const veh=built.veh||'';const name=(slugify(veh||'report')||'report')+'-inspection-report.html';
     const file=new File([built.html],name,{type:'text/html'});const who=String(v('client')||'').trim().split(/\s+/)[0];
@@ -2474,7 +2545,7 @@ if(!v('date'))$('date').value=new Date().toLocaleDateString('en-CA');
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{});
 /* Fresh start: newest app + empty job. Keeps settings (KEEP fields), PIN and sent-report history. */
-const APP_VER='v54';let freshArmed=false;
+const APP_VER='v55';let freshArmed=false;
 $('freshBtn').onclick=async()=>{const b=$('freshBtn');
   if(!freshArmed){freshArmed=true;b.textContent='Tap again to start fresh';setTimeout(()=>{freshArmed=false;if(b.textContent!=='Starting fresh…')b.textContent='New customer'},3000);return}
   freshArmed=false;b.textContent='Starting fresh…';b.disabled=true;
