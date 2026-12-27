@@ -123,7 +123,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 h2.rs{font:800 18pt/1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .sec{margin-top:24px;break-inside:avoid-page}
 .prof{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--r-line);border:1px solid var(--r-line);border-radius:6px;overflow:hidden}.prof>div{background:var(--r-panel);padding:10px 12px}.prof dt{font:500 7.5pt/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--r-muted)}.prof dd{margin:4px 0 0;font-size:10.5pt;line-height:1.35}
-.crow{display:grid;grid-template-columns:26px 1fr;gap:8px;margin-top:10px}.crow .cn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#1d2a31;color:#fff;font:700 13px/1 var(--body);margin-top:8px}.cseg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.cseg button{flex:1 1 auto;padding:8px 10px;border-radius:999px;border:1px solid #cfd6da;background:#fff;color:#33424a;font:600 13px/1 var(--body);cursor:pointer}.cseg button.on{background:#1d2a31;border-color:#1d2a31;color:#fff}.cseg button.on[data-k=money]{background:#2c6e98;border-color:#2c6e98}.cseg button.on[data-k=major]{background:#c0392b;border-color:#c0392b}.cseg button.on[data-k=aware]{background:#6b7780;border-color:#6b7780}.crow[hidden],#cAdd[hidden]{display:none}#cAdd{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px dashed #9aa6ad;background:transparent;color:#33424a;font:600 14px/1 var(--body);cursor:pointer}details.sadv{margin-top:12px}details.sadv>summary{cursor:pointer;font:600 13px/1.4 var(--body);color:#5a666e}
+.crow{display:grid;grid-template-columns:26px 1fr;gap:8px;margin-top:10px}.crow .cn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#1d2a31;color:#fff;font:700 13px/1 var(--body);margin-top:8px}.cseg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.cseg button{flex:1 1 auto;padding:8px 10px;border-radius:999px;border:1px solid #cfd6da;background:#fff;color:#33424a;font:600 13px/1 var(--body);cursor:pointer}.cseg button.on{background:#1d2a31;border-color:#1d2a31;color:#fff}.cseg button.on[data-k=money]{background:#2c6e98;border-color:#2c6e98}.cseg button.on[data-k=major]{background:#c0392b;border-color:#c0392b}.cseg button.on[data-k=aware]{background:#6b7780;border-color:#6b7780}.crow[hidden],#cAdd[hidden]{display:none}#cRows .cseg{display:none}.cg{font:700 11px/1.2 var(--body);text-transform:uppercase;letter-spacing:.06em;color:#6b7780;margin:12px 0 6px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips button{padding:9px 12px;border-radius:999px;border:1px solid #cfd6da;background:#fff;color:#33424a;font:600 13px/1.1 var(--body);cursor:pointer;text-align:left}.chips button.on{background:#2f6bf0;border-color:#2f6bf0;color:#fff}.chips button.on::before{content:"\2713  "}#cAdd{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px dashed #9aa6ad;background:transparent;color:#33424a;font:600 14px/1 var(--body);cursor:pointer}details.sadv{margin-top:12px}details.sadv>summary{cursor:pointer;font:600 13px/1.4 var(--body);color:#5a666e}
 .dnote{width:100%;box-sizing:border-box;margin-top:6px;font:400 14px/1.4 var(--body,system-ui);padding:9px 10px;border:1px solid #cfd6da;border-radius:6px;resize:vertical;min-height:44px}
 .hgrp{font:700 12pt/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 4px;color:var(--r-accent)}.hgrp.mong{color:#7fc4e8}
 .fc.money .fs{background:#7fc4e8!important;color:#111!important}
@@ -515,7 +515,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <button class="go" id="pubBtn" type="button">Send report</button>
     <button id="histBtn" type="button">My reports</button>
     <button id="freshBtn" type="button" title="Clears this job and loads the newest app. Keeps your settings, PIN and sent reports.">New customer</button>
-    <button id="moreBtn" type="button" aria-expanded="false">More</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v55</span>
+    <button id="moreBtn" type="button" aria-expanded="false">More</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v56</span>
     <div id="barMore" hidden>
       <button id="printBtn" type="button">Export PDF</button>
       <button id="cmpBtn" type="button" onclick="location.href='compare.html'">Compare 2 cars</button>
@@ -579,7 +579,8 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
       <p class="res warn" id="custAsk" hidden></p>
       <textarea id="nOverall" hidden></textarea>
       <label class="dsame" style="margin:0 0 8px"><input type="checkbox" id="cDrive" checked> I test drove it first</label>
-      <p class="hint" style="margin-top:0">One thing per box, usually 3. Tap the mic on your keyboard and say what you found, then pick how the customer should handle it. Active codes, a bad battery and repaint that isn't on the Carfax are added from the PDFs for you.</p>
+      <p class="hint" style="margin-top:0">Tap what you found. Each one goes on the list as "ask the dealer to fix it". Tap it again to take it off. You can still type in a box or add detail, e.g. "at 3 mm". Active codes, a bad battery and repaint that isn't on the Carfax are added from the PDFs for you.</p>
+      <div id="cChips"></div><p class="hint" id="cChipMsg" style="margin:6px 0 0"></p>
       <div id="cRows">
         <div class="crow" id="cr1"><span class="cn">1</span><div><textarea id="c1" class="dnote" rows="2" placeholder="What did you find? e.g. Front brake pads at 3 mm"></textarea><input type="hidden" id="c1k"><div class="cseg" data-for="c1k"><button type="button" data-k="fix">Ask to fix</button><button type="button" data-k="money">Money off</button><button type="button" data-k="major">Serious</button><button type="button" data-k="aware">Good to know</button></div></div></div>
         <div class="crow" id="cr2"><span class="cn">2</span><div><textarea id="c2" class="dnote" rows="2" placeholder="Next thing, or leave blank"></textarea><input type="hidden" id="c2k"><div class="cseg" data-for="c2k"><button type="button" data-k="fix">Ask to fix</button><button type="button" data-k="money">Money off</button><button type="button" data-k="major">Serious</button><button type="button" data-k="aware">Good to know</button></div></div></div>
@@ -588,8 +589,8 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
         <div class="crow" id="cr5" hidden><span class="cn">5</span><div><textarea id="c5" class="dnote" rows="2" placeholder="Next thing, or leave blank"></textarea><input type="hidden" id="c5k"><div class="cseg" data-for="c5k"><button type="button" data-k="fix">Ask to fix</button><button type="button" data-k="money">Money off</button><button type="button" data-k="major">Serious</button><button type="button" data-k="aware">Good to know</button></div></div></div>
       </div>
       <button type="button" id="cAdd" class="alt">+ Add another</button>
-      <label style="margin-top:12px">Anything to add to the summary? One sentence <small>(optional)</small><textarea id="cOverall" class="dnote" rows="2" placeholder="e.g. Clean CX-5. The front accident on the Carfax matches the paint."></textarea></label>
-      <label>The good <small>(optional)</small><textarea id="cGood" class="dnote" rows="2" placeholder="e.g. Engine runs smooth, new tires"></textarea></label>
+      <label style="margin-top:12px">Anything to add to the summary? One sentence <small>(optional)</small><textarea id="cOverall" class="dnote" rows="2" placeholder="e.g. Clean CX-5. The front accident on the Carfax matches the paint."></textarea></label><div class="chips" id="cChipsOv"></div>
+      <label>The good <small>(optional)</small><textarea id="cGood" class="dnote" rows="2" placeholder="e.g. Engine runs smooth, new tires"></textarea></label><div class="chips" id="cChipsGood"></div>
       <div id="negPreview"></div>
       <details class="sadv more"><summary>More: AI, result box, summary text</summary>
       <div class="ai"><button type="button" id="aiWrite">Write it with AI</button><span id="aiMsg">Optional. Rewrites your boxes and the PDF readings into clear points for the customer. Takes a few seconds, and no PDFs are uploaded again.</span></div>
@@ -1199,8 +1200,9 @@ const NEG_RULES=[
  {key:'rust',grp:'aware',re:/rust|corrosion|rot|perforat|undercoat|spray paint/i,title:'Rust / underbody',ask:'Rust gets worse over time. Ask what was done to the underbody and avoid structural rust.'},
  {key:'glass',grp:'fix',re:/windshield|glass|chip|crack/i,title:'Windshield / glass',ask:'Ask the dealer to repair or replace the glass before delivery.'},
  {key:'ac',grp:'fix',re:/A\/C|air con|climate|blower|heater core/i,title:'A/C or heating',ask:'Ask the dealer to repair it before delivery.'},
+ {key:'keys',grp:'fix',re:/\bonly one key\b|\bone key\b|second key|spare key|missing key/i,title:'Keys',ask:'Ask the dealer for a second key before delivery.'},
  {key:'interior',grp:'fix',re:/seat heater|heated seat|window|lock|mirror|sunroof|radio|screen|camera|sensor|switch|interior|power seat|key ?fob|inoperative|not working/i,title:'Features not working',ask:'Ask the dealer to repair it before delivery.'},
- {key:'engine',grp:'fix',re:/engine|misfire|noise|knock|tick|smoke|transmission|shift|slip|clunk/i,title:'Drivetrain concern',ask:'Ask the dealer to diagnose and repair it before delivery. If they won\'t, consider walking away.'}];
+ {key:'engine',grp:'fix',re:/engine|misfire|noise|knock|tick|smoke|transmission|shift|slip|clunk/i,title:'Drivetrain concern',ask:'Ask the dealer to diagnose and repair it before delivery.'}];
 const GOOD_RE=/\b(good|great|normal|ok|okay|fine|original|factory|smooth|pass(es|ed)?|surpass(es)?|within (spec|range|limits?)|healthy|clean|excellent|plenty|strong|solid|consistent|no issues?)\b/i;
 const BAD_RE=/\b(fail(s|ed|ing)?|worn|wear|low|leak(s|ing)?|seep(age|ing)?|weep(ing)?|drip(s|ping)?|replace(ment)?|needs?|due|overdue|damag(e|ed)|dent(s|ed)?|scratch(es|ed)?|rust(y|ed)?|corro(ded|sion)|crack(s|ed)?|chip(s|ped)?|body filler|filler|putty|repaint(ed)?|refinish(ed)?|resprayed|unreported|undisclosed|not working|inoperative|noise|noisy|knock(ing)?|tick(ing)?|clunk(ing)?|vibrat(es|ion|ing)|pull(s|ing)|warning|codes?|faults?|faulty|light on|missing|weak|uneven|dry rot|cupp(ed|ing)|bald|limp|stuck|broken|torn|stain(s|ed)?|smell|odou?r|smoke|slip(s|ping)?|harsh|delay(ed)?|overheat(s|ing)?|seized|play|loose|bent|curb(ed)?|rash|misfire|rough|hesitat(es|ion)|concern|issue|problem|old|aged|expired|gap)\b/i;
 function isProblem(sentence){
@@ -1224,6 +1226,7 @@ const SAY={
  service:'I don\'t see these services on record. Please show me receipts, or complete them before delivery.',
  glass:'The glass is damaged. Please repair or replace it before delivery.',
  ac:'The A/C or heat isn\'t working right. Please repair it before delivery.',
+ keys:'The car comes with only one key. Please supply a second key before delivery.',
  interior:'Some features aren\'t working. Please repair them before delivery.',
  engine:'There is a drivetrain concern. Please diagnose it and tell me in writing what you\'ll repair before delivery.',
  body:'The paint readings show repair work that isn\'t on the Carfax. What was damaged, what was replaced, and who did the work?',
@@ -2467,7 +2470,33 @@ function cSync(){document.querySelectorAll('.cseg').forEach(seg=>{const k=v(seg.
   let any=false;for(let i=1;i<=C_N;i++)if(v('c'+i).trim())any=true;
   for(let i=4;i<=C_N;i++){const r=$('cr'+i);if(!any)delete r.dataset.open;r.hidden=!(v('c'+i).trim()||r.dataset.open)}
   $('cAdd').hidden=[...Array(C_N)].every((_,j)=>!$('cr'+(j+1)).hidden);
-  const ca=v('nOverall').trim();$('custAsk').hidden=!ca;$('custAsk').textContent=ca}
+  const ca=v('nOverall').trim();$('custAsk').hidden=!ca;$('custAsk').textContent=ca;chipPaint()}
+/* Tap-to-add findings (Nigel, Dec 27 2026): "I rather click things than type them every time" and
+   "take the flagged things from the inspection and ask the dealer to address them". Every tap is an Ask to fix item. */
+const C_PRESETS=[['Paperwork and kit',['No safety standards certificate yet','Tire compressor and sealant kit missing','Spare tire missing','Only one key',"Owner's manual missing"]],
+ ['Engine and battery',['12V battery may be failing','Check engine light is on','Warning light on the dash','Oil seeping from the engine','Coolant leak','Engine noise','Transmission shifts hard']],
+ ['Brakes and tires',['Front brake pads worn','Rear brake pads worn','Brake rotors worn','Tires worn, under 4 mm','Tires over 6 years old','Tires are different brands']],
+ ['Body and glass',['Windshield chip','Windshield crack','Scratches and dents on the body','Wheels scratched (curb rash)','Rust on the underbody','Headlight or taillight out']],
+ ['Inside',['A/C not blowing cold','Heated seats not working','Backup camera not working','Power window not working','Seat wear or tears','Bad smell inside']],
+ ['Service due',['Oil change due','Brake fluid due','Coolant flush due']]];
+const C_GOOD=['Engine runs smooth','Transmission shifts smooth','Brakes good','Tires good','No warning lights','Clean interior','Everything inside works'];
+const C_OV=['Drove well on the test drive and the car is in good condition.','Nothing else was wrong with the car at the time of inspection.'];
+const cLow=t=>String(t||'').trim().toLowerCase();
+function cRowsGet(){const r=[];for(let i=1;i<=C_N;i++){const t=v('c'+i).trim();if(t)r.push([t,v('c'+i+'k')||'fix'])}return r}
+function cRowsSet(r){for(let i=1;i<=C_N;i++){const x=r[i-1];$('c'+i).value=x?x[0]:'';$('c'+i+'k').value=x?x[1]:'';if(i>=4){if(x)$('cr'+i).dataset.open=1;else delete $('cr'+i).dataset.open}}}
+function chipTalk(t){const r=cRowsGet(),k=r.findIndex(x=>cLow(x[0]).startsWith(cLow(t)));$('cChipMsg').textContent='';
+  if(k>=0)r.splice(k,1);else{if(r.length>=C_N){$('cChipMsg').textContent=C_N+' things is the most. Take one off first.';return}r.push([t,'fix'])}
+  cRowsSet(r);cSync();cBuild();schedule()}
+function chipGood(t){const a=v('cGood').split(/\n|,|;/).map(x=>x.trim()).filter(Boolean),k=a.findIndex(x=>cLow(x)===cLow(t));if(k>=0)a.splice(k,1);else a.push(t);$('cGood').value=a.join(', ');cSync();cBuild();schedule()}
+function chipOv(t){let o=v('cOverall').trim();o=o.includes(t)?o.replace(t,'').replace(/\s{2,}/g,' ').trim():(o?o.replace(/([^.!?])$/,'$1.')+' ':'')+t;$('cOverall').value=o;cSync();cBuild();schedule()}
+function chipBtn(t,fn){const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.t=t;b.onclick=()=>fn(t);return b}
+function chipBuild(){const w=$('cChips');if(!w||w.dataset.built)return;w.dataset.built=1;
+  C_PRESETS.forEach(([g,list])=>{const h=document.createElement('div');h.className='cg';h.textContent=g;w.appendChild(h);const c=document.createElement('div');c.className='chips';list.forEach(t=>c.appendChild(chipBtn(t,chipTalk)));w.appendChild(c)});
+  C_GOOD.forEach(t=>$('cChipsGood').appendChild(chipBtn(t,chipGood)));C_OV.forEach(t=>$('cChipsOv').appendChild(chipBtn(t,chipOv)))}
+function chipPaint(){if(!$('cChips'))return;chipBuild();const rows=cRowsGet().map(x=>cLow(x[0])),good=v('cGood').split(/\n|,|;/).map(cLow),ov=v('cOverall');
+  $('cChips').querySelectorAll('button').forEach(b=>b.classList.toggle('on',rows.some(x=>x.startsWith(cLow(b.dataset.t)))));
+  $('cChipsGood').querySelectorAll('button').forEach(b=>b.classList.toggle('on',good.includes(cLow(b.dataset.t))));
+  $('cChipsOv').querySelectorAll('button').forEach(b=>b.classList.toggle('on',ov.includes(b.dataset.t)))}
 document.querySelectorAll('.cseg button').forEach(b=>b.onclick=()=>{$(b.parentNode.dataset.for).value=b.dataset.k;cSync();cBuild();schedule()});
 ['c1','c2','c3','c4','c5','cOverall','cGood'].forEach(id=>$(id).addEventListener('input',()=>{cBuild();schedule()}));
 $('cDrive').addEventListener('change',()=>schedule());
@@ -2544,7 +2573,8 @@ const labelled=t=>{const m=String(t).match(/^([^:]{2,45}):\s+(.+)$/);return m?`<
    Only checks that were actually done on this car are named (from the PDFs loaded and the test drive tick). */
 function inspPara(neg){
   const lc=t=>String(t||'').replace(/\s*\([PBCU][0-9A-F]{4,6}[^)]*\)\s*/g,' ').replace(/[.\s]+$/,'').trim().replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase());
-  const own=(neg.notes||[]).map(n=>n.text.replace(/^[-*•·–>]\s*/,'').trim()).filter(Boolean).map(t=>/[.!?]$/.test(t)?t:t+'.').join(' ');
+  const ownAll=(neg.notes||[]).map(n=>n.text.replace(/^[-*•·–>]\s*/,'').trim()).filter(Boolean).map(t=>/[.!?]$/.test(t)?t:t+'.').join(' ').split(/(?<=[.!?])\s+/).filter(Boolean);
+  const isEnd=t=>/^nothing else\b/i.test(t),own=ownAll.filter(t=>!isEnd(t)).join(' '),ownEnd=ownAll.filter(isEnd).join(' ');
   const did=[];const drove=!$('cDrive')||$('cDrive').checked;
   if(docs.scan)did.push('a full system scan (body and safety systems too)');
   if(docs.battery)did.push('a battery and charging system test');
@@ -2562,7 +2592,8 @@ function inspPara(neg){
   else p+='We didn\'t find anything that needs fixing at the time of the inspection. ';
   const G=neg.good||[],g=G.filter(x=>x.title).map(x=>lc(x.title)).slice(0,4),gt=G.filter(x=>!x.title&&x.text).map(x=>String(x.text).trim().replace(/([^.!?])$/,'$1.')).slice(0,2);
   if(gt.length)p+=gt.join(' ')+' ';
-  if(g.length)p+=`${join(g).replace(/^./,c=>c.toUpperCase())} checked out fine.`;
+  if(g.length)p+=`${join(g).replace(/^./,c=>c.toUpperCase())} checked out fine. `;
+  if(ownEnd)p+=ownEnd;
   return p.trim()}
 function notesHTML(notes){let h='',list=[];const flush=()=>{if(list.length){h+='<ul class="nlist">'+list.map(t=>`<li>${labelled(t)}</li>`).join('')+'</ul>';list=[]}};
   notes.forEach(n=>{if(n.bullet)list.push(n.text);else{flush();h+=`<p>${esc(n.text)}</p>`}});flush();return h}
@@ -2656,7 +2687,7 @@ if(!v('date'))$('date').value=new Date().toLocaleDateString('en-CA');
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{});
 /* Fresh start: newest app + empty job. Keeps settings (KEEP fields), PIN and sent-report history. */
-const APP_VER='v55';let freshArmed=false;
+const APP_VER='v56';let freshArmed=false;
 $('freshBtn').onclick=async()=>{const b=$('freshBtn');
   if(!freshArmed){freshArmed=true;b.textContent='Tap again to start fresh';setTimeout(()=>{freshArmed=false;if(b.textContent!=='Starting fresh…')b.textContent='New customer'},3000);return}
   freshArmed=false;b.textContent='Starting fresh…';b.disabled=true;
