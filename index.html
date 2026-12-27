@@ -18,7 +18,7 @@
 /* Editor (left, light) + live report (right, dark OnSite template). Printing outputs the report only. */
 :root{
   --e-bg:#eef1f3; --e-card:#fff; --e-ink:#151a1e; --e-muted:#5d6970; --e-line:#d4dbdf; --e-accent:#e2a21b;
-  --r-bg:#0f1417; --r-panel:#161e23; --r-panel2:#1c262c; --r-line:#2a363d; --r-ink:#e6ecee; --r-muted:#90a0a8; --r-accent:#f0b232;
+  --r-bg:#0f1417; --r-panel:#161e23; --r-panel2:#1c262c; --r-line:#2a363d; --r-ink:#e6ecee; --r-muted:#90a0a8; --r-accent:#5b93ff;
   --flag:#e2574f; --safety:#e2574f; --soon:#e48a3c; --monitor:#d8c14a; --info:#7fa3b8; --good:#4fb67c;
   --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -34,6 +34,10 @@ body{font:400 14px/1.5 var(--body);background:var(--e-bg);color:var(--e-ink)}
 .bar b{font:800 20px/1 var(--display);letter-spacing:.03em;margin-right:auto}
 .bar button{font:600 13px/1 var(--body);padding:9px 12px;border-radius:4px;border:1px solid #4a555c;background:transparent;color:#fff;cursor:pointer}
 .bar button.go{background:var(--e-accent);border-color:var(--e-accent);color:#1b1400}
+#barMore{display:flex;gap:8px;flex-wrap:wrap;width:100%;justify-content:flex-end}#barMore[hidden]{display:none}
+.drop.all{border:2px solid var(--e-accent);background:#fffaf0;padding:16px}.drop.all b{font-size:17px}
+#st2 .doc .drop{padding:8px 12px}#st2 .doc{padding-top:6px;gap:4px}
+details.more{margin-top:12px}
 .panels{padding:14px;display:grid;gap:12px}
 #flowNav{position:sticky;top:var(--barH,52px);z-index:4;display:flex;gap:6px;overflow-x:auto;padding:8px 14px;background:#eef2f3;border-bottom:1px solid #d6dde0;scrollbar-width:none}#flowNav::-webkit-scrollbar{display:none}#flowNav a{flex:none;display:flex;align-items:center;gap:6px;font:600 13px/1 var(--body);color:#33424a;text-decoration:none;padding:8px 11px;border-radius:999px;background:#fff;border:1px solid #d0d8dc;cursor:pointer}#flowNav a i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#dfe5e8;color:#33424a}#flowNav a.ok i{background:#2f9e63;color:#fff}#flowNav a.part i{background:#f0b232;color:#111}#flowNav a.send{background:#1d2a31;color:#fff;border-color:#1d2a31}#flowNav a.send.ok{background:#2f9e63;border-color:#2f9e63}
 details.p{background:var(--e-card);border:1px solid var(--e-line);border-radius:6px}
@@ -118,6 +122,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .verdict p{margin:0}
 h2.rs{font:800 18pt/1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .sec{margin-top:24px;break-inside:avoid-page}
+.prof{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--r-line);border:1px solid var(--r-line);border-radius:6px;overflow:hidden}.prof>div{background:var(--r-panel);padding:10px 12px}.prof dt{font:500 7.5pt/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--r-muted)}.prof dd{margin:4px 0 0;font-size:10.5pt;line-height:1.35}
 .crow{display:grid;grid-template-columns:26px 1fr;gap:8px;margin-top:10px}.crow .cn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#1d2a31;color:#fff;font:700 13px/1 var(--body);margin-top:8px}.cseg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.cseg button{flex:1 1 auto;padding:8px 10px;border-radius:999px;border:1px solid #cfd6da;background:#fff;color:#33424a;font:600 13px/1 var(--body);cursor:pointer}.cseg button.on{background:#1d2a31;border-color:#1d2a31;color:#fff}.cseg button.on[data-k=money]{background:#2c6e98;border-color:#2c6e98}.cseg button.on[data-k=major]{background:#c0392b;border-color:#c0392b}.cseg button.on[data-k=aware]{background:#6b7780;border-color:#6b7780}.crow[hidden],#cAdd[hidden]{display:none}#cAdd{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px dashed #9aa6ad;background:transparent;color:#33424a;font:600 14px/1 var(--body);cursor:pointer}details.sadv{margin-top:12px}details.sadv>summary{cursor:pointer;font:600 13px/1.4 var(--body);color:#5a666e}
 .dnote{width:100%;box-sizing:border-box;margin-top:6px;font:400 14px/1.4 var(--body,system-ui);padding:9px 10px;border:1px solid #cfd6da;border-radius:6px;resize:vertical;min-height:44px}
 .hgrp{font:700 12pt/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 4px;color:var(--r-accent)}.hgrp.mong{color:#7fc4e8}
@@ -133,13 +138,13 @@ h2.rs{font:800 18pt/1 var(--display);text-transform:uppercase;letter-spacing:.02
 .ntag{margin-top:8px}
 .ntag.fix,.mp.warn{background:rgba(240,178,50,.14);color:#f0b232;border:1px solid rgba(240,178,50,.35)}
 .ntag.off{background:rgba(111,179,224,.14);color:#6fb3e0;border:1px solid rgba(111,179,224,.35)}
-.ntag.wr{background:rgba(231,203,142,.12);color:#e7cb8e;border:1px solid rgba(231,203,142,.35)}
+.ntag.wr{background:rgba(141,184,255,.12);color:#8db8ff;border:1px solid rgba(141,184,255,.35)}
 .ntag.bad,.mp.bad{background:rgba(226,87,79,.14);color:#ef6b62;border:1px solid rgba(226,87,79,.35)}
 .ntag.info,.mp.info{background:rgba(255,255,255,.06);color:var(--r-muted);border:1px solid var(--r-line)}
 .mp.ok{background:rgba(79,182,124,.14);color:#4fc386;border:1px solid rgba(79,182,124,.35)}
 .nsay{margin-top:9px;font-size:10pt;border-left:2px solid var(--r-accent);padding:6px 10px;background:rgba(0,0,0,.18);border-radius:0 8px 8px 0}
 .nsay i{display:block;font:600 7pt/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--r-muted)}
-.ncopy{display:block;width:100%;margin-top:12px;padding:13px;border-radius:12px;border:0;background:linear-gradient(135deg,#e8c983,#b8924a);color:#111;font:700 11pt/1 var(--body);cursor:pointer}
+.ncopy{display:block;width:100%;margin-top:12px;padding:13px;border-radius:12px;border:0;background:linear-gradient(135deg,#6aa2ff,#2f6bf0 48%,#1d4fd0);color:#fff;font:700 11pt/1 var(--body);cursor:pointer}
 .ncopy.ok{background:#4fb67c}
 .mcards,.scards{display:grid;gap:10px}
 .mc,.sc{background:var(--r-panel);border:1px solid var(--r-line);border-radius:12px;padding:14px;break-inside:avoid}
@@ -288,7 +293,7 @@ ol.neg.aware li::before{color:#e48a3c}
 .wlbs.z::-webkit-scrollbar{display:none}
 .wlbs.z img{max-width:none;max-height:none;width:250%;height:auto;cursor:zoom-out}
 .wlbc{color:#f1efe9;font:500 13px/1.4 var(--body,sans-serif);text-align:center;padding:10px 60px calc(14px + env(safe-area-inset-bottom));min-height:20px}
-.wlbc b{color:#e7cb8e;font-weight:600;margin-right:6px}
+.wlbc b{color:#8db8ff;font-weight:600;margin-right:6px}
 .wlbx{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font:600 18px/1 sans-serif;z-index:2;cursor:pointer}
 .wlb .wbtn{top:calc(50% - 40px);z-index:2;width:46px;height:46px}
 @media (hover:none){.wlb .wbtn{display:none}}
@@ -315,6 +320,7 @@ ol.neg.aware li::before{color:#e48a3c}
 @media (max-width:560px){.mrow{grid-template-columns:1fr}}
 .pubm{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:50;padding:16px}
 .pubm[hidden]{display:none}
+.galpics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.galpics button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;aspect-ratio:4/3;background:#eee;cursor:pointer}.galpics button.on{border-color:#2f6bf0}.galpics img{width:100%;height:100%;object-fit:cover;display:block}#galm input,#galm textarea{width:100%;box-sizing:border-box;font:400 15px/1.4 var(--body);padding:9px 10px;border:1px solid #cfd6da;border-radius:6px}
 .pubc{background:#fff;color:#151a1e;border-radius:10px;padding:18px;max-width:440px;width:100%;display:grid;gap:10px;font:400 14px/1.45 var(--body)}
 .pubc b{font:700 18px/1.2 var(--body)}.pubc p{margin:0}
 .pubc input{font:500 13px/1 var(--mono);padding:10px;border:1px solid #ccd5d9;border-radius:6px;width:100%}
@@ -506,15 +512,19 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
 <aside class="editor">
   <div class="bar">
     <b>ONSITE REPORTS</b>
-    <button class="go" id="printBtn" type="button">Export PDF</button>
     <button class="go" id="pubBtn" type="button">Send report</button>
     <button id="histBtn" type="button">My reports</button>
-    <button id="cmpBtn" type="button" onclick="location.href='compare.html'">Compare 2 cars</button>
-    <button id="webBtn" type="button">Web file</button>
-    <button id="saveJob" type="button">Save job</button>
-    <button id="openJobBtn" type="button">Open job</button>
-    <input type="file" id="openJob" accept=".json,application/json" hidden>
-    <button id="freshBtn" class="go" type="button" title="Clears this job and loads the newest app. Keeps your settings, PIN and sent reports.">New customer</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v54</span>
+    <button id="freshBtn" type="button" title="Clears this job and loads the newest app. Keeps your settings, PIN and sent reports.">New customer</button>
+    <button id="moreBtn" type="button" aria-expanded="false">More</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v55</span>
+    <div id="barMore" hidden>
+      <button id="printBtn" type="button">Export PDF</button>
+      <button id="cmpBtn" type="button" onclick="location.href='compare.html'">Compare 2 cars</button>
+      <button id="webBtn" type="button">Web file</button>
+      <button id="saveJob" type="button">Save job</button>
+      <button id="openJobBtn" type="button">Open job</button>
+      <button id="galBtn" type="button">Add to my gallery</button>
+      <input type="file" id="openJob" accept=".json,application/json" hidden>
+    </div>
   </div>
   <nav id="flowNav" aria-label="Steps"></nav>
   <div class="panels">
@@ -527,7 +537,9 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
       <div class="g2"><input id="asking" class="big" inputmode="numeric" placeholder="$ Asking price" aria-label="Asking price"><select id="seller" class="big" aria-label="Seller"><option value="dealer">Dealer sale</option><option value="private">Private sale</option></select></div>
     </div></details>
 
-    <details class="p" id="st2" open><summary>2 · PDFs <small id="docCount"></small></summary><div class="pb">
+    <details class="p" id="st2" open><summary>2 · PDFs and tire DOT <small id="docCount"></small></summary><div class="pb">
+      <div class="drop all" id="pdfAll"><b>Add all PDFs</b><span class="st">Pick them all at once. The app sorts out which is the Carfax, paint, scan and battery.</span><input type="file" accept="application/pdf,image/*" multiple hidden></div>
+      <p class="res" id="pdfAllMsg" hidden></p>
       <div class="doc">
         <div class="drop" data-doc="carfax"><b>Carfax</b><span class="st">Vehicle history PDF</span><input type="file" accept="application/pdf,image/*" hidden></div>
         <p class="res" id="carfaxMsg"></p>
@@ -549,10 +561,8 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
         <textarea id="nBatt" class="dnote" hidden rows="2" placeholder="Your take on the battery and charging: tap the mic on your keyboard and explain what you see."></textarea>
       </div>
       <div id="vehline"></div>
-    </div></details>
-
-    <details class="p" id="st3" open><summary>3 · Tire DOT</summary><div class="pb">
-      <p class="hint">Type the last 4 digits (week + year, e.g. 1721) or the whole DOT code. Tread is filled in from the paint PDF. Age limits: 6 yrs check closely · 8 yrs replace soon · 10 yrs replace.</p>
+      <span class="grp" id="st3">Tire DOT</span>
+      <p class="hint" style="margin:0">Last 4 digits, e.g. 1721. Tread comes from the paint PDF.</p>
       <p class="warn" id="dotWarn" style="margin:0"></p>
       <label>Tire DOT<input id="dAll" maxlength="24" autocapitalize="characters" placeholder="e.g. 1721"></label>
       <label class="dsame"><input type="checkbox" id="dSame" checked> All 4 tires have the same DOT</label>
@@ -565,9 +575,10 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
       </div>
     </div></details>
 
-    <details class="p" id="st4" open><summary>4 · What to talk about</summary><div class="pb">
+    <details class="p" id="st4" open><summary>3 · What to talk about</summary><div class="pb">
       <p class="res warn" id="custAsk" hidden></p>
       <textarea id="nOverall" hidden></textarea>
+      <label class="dsame" style="margin:0 0 8px"><input type="checkbox" id="cDrive" checked> I test drove it first</label>
       <p class="hint" style="margin-top:0">One thing per box, usually 3. Tap the mic on your keyboard and say what you found, then pick how the customer should handle it. Active codes, a bad battery and repaint that isn't on the Carfax are added from the PDFs for you.</p>
       <div id="cRows">
         <div class="crow" id="cr1"><span class="cn">1</span><div><textarea id="c1" class="dnote" rows="2" placeholder="What did you find? e.g. Front brake pads at 3 mm"></textarea><input type="hidden" id="c1k"><div class="cseg" data-for="c1k"><button type="button" data-k="fix">Ask to fix</button><button type="button" data-k="money">Money off</button><button type="button" data-k="major">Serious</button><button type="button" data-k="aware">Good to know</button></div></div></div>
@@ -577,10 +588,11 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
         <div class="crow" id="cr5" hidden><span class="cn">5</span><div><textarea id="c5" class="dnote" rows="2" placeholder="Next thing, or leave blank"></textarea><input type="hidden" id="c5k"><div class="cseg" data-for="c5k"><button type="button" data-k="fix">Ask to fix</button><button type="button" data-k="money">Money off</button><button type="button" data-k="major">Serious</button><button type="button" data-k="aware">Good to know</button></div></div></div>
       </div>
       <button type="button" id="cAdd" class="alt">+ Add another</button>
-      <label style="margin-top:12px">The car overall, in one sentence <small>(optional)</small><textarea id="cOverall" class="dnote" rows="2" placeholder="e.g. Clean CX-5. The front accident on the Carfax matches the paint."></textarea></label>
+      <label style="margin-top:12px">Anything to add to the summary? One sentence <small>(optional)</small><textarea id="cOverall" class="dnote" rows="2" placeholder="e.g. Clean CX-5. The front accident on the Carfax matches the paint."></textarea></label>
       <label>The good <small>(optional)</small><textarea id="cGood" class="dnote" rows="2" placeholder="e.g. Engine runs smooth, new tires"></textarea></label>
-      <div class="ai"><button type="button" id="aiWrite">Write it with AI</button><span id="aiMsg">Optional. Rewrites your boxes and the PDF readings into clear points for the customer. Takes a few seconds, and no PDFs are uploaded again.</span></div>
       <div id="negPreview"></div>
+      <details class="sadv more"><summary>More: AI, result box, summary text</summary>
+      <div class="ai"><button type="button" id="aiWrite">Write it with AI</button><span id="aiMsg">Optional. Rewrites your boxes and the PDF readings into clear points for the customer. Takes a few seconds, and no PDFs are uploaded again.</span></div>
       <label style="margin-top:10px">Top of the report<select id="verdict"><option value="auto">Auto (from the findings)</option><option value="yes">No major concerns found</option><option value="fix">Things to negotiate</option><option value="no">Serious concerns found</option></select></label>
       <p class="hint" id="verdictWhy"></p>
       <details class="sadv"><summary>Edit the summary text yourself</summary>
@@ -599,10 +611,11 @@ CHECK:
 - None"></textarea>
       <p class="hint">This fills in from the boxes above. Edit it only if you need to. CHECK lines are only for you and never reach the customer.</p>
       </details>
+      </details>
     </div></details>
 
-    <details class="p" id="st5" open><summary>5 · Photos <small id="phCount"></small></summary><div class="pb">
-      <div class="drop" id="bulk"><b>Add all photos</b><span class="st">Pick them in this order: front, rear, left, right, 4 underbody, engine bay, VIN, odometer, 2 front seats, 2 rear seats, trunk. Anything after goes to additional.</span><input type="file" accept="image/*" multiple hidden></div>
+    <details class="p" id="st5" open><summary>4 · Photos <small id="phCount"></small></summary><div class="pb">
+      <div class="drop" id="bulk"><b>Add all photos</b><span class="st" id="bulkHint"></span><input type="file" accept="image/*" multiple hidden></div>
       <div class="slots" id="slots"></div>
       <span class="grp">Underbody</span>
       <div class="extras" id="under"></div>
@@ -660,7 +673,8 @@ CHECK:
   </div>
 </aside>
 <main class="preview"><div class="report" id="report"></div></main>
-<div class="pubm" id="pubm" hidden><div class="pubc"><b id="pubT">Publishing…</b><p id="pubP"></p><div class="pbar" id="pubBar" hidden><i></i></div><input id="pubUrl" readonly><div class="pubb"><a id="pubWa" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" id="pubShare" hidden>Share…</button><button type="button" id="pubCopy">Copy link</button><a id="pubPdf" target="_blank" rel="noopener">PDF</a><a id="pubOpen" target="_blank" rel="noopener">Open</a><button type="button" id="pubUnlock" style="display:none">Unlock (e-Transfer received)</button><button type="button" id="pubFile" style="display:none">Send as a file instead</button><button type="button" id="pubClose">Close</button></div></div></div>
+<div class="pubm" id="pubm" hidden><div class="pubc"><b id="pubT">Publishing…</b><p id="pubP"></p><div class="pbar" id="pubBar" hidden><i></i></div><input id="pubUrl" readonly><div class="pubb"><a id="pubWa" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" id="pubShare" hidden>Share…</button><button type="button" id="pubCopy">Copy link</button><a id="pubPdf" target="_blank" rel="noopener">PDF</a><a id="pubOpen" target="_blank" rel="noopener">Open</a><button type="button" id="pubUnlock" style="display:none">Unlock (e-Transfer received)</button><button type="button" id="pubFile" style="display:none">Send as a file instead</button><button type="button" id="pubGal" style="display:none">Add to my gallery</button><button type="button" id="pubClose">Close</button></div></div></div>
+<div class="pubm" id="galm" hidden><div class="pubc"><b>Add to my website gallery</b><p class="hint" style="margin:0">Goes on your website under Recent inspections. Never add the customer's name, the plate, the VIN or the dealer.</p><div class="galpics" id="galPics"></div><p class="hint" style="margin:0">Pick a photo where no plate can be read.</p><input id="galCar" placeholder="Car, e.g. 2023 Mercedes-Benz C 300"><input id="galKm" placeholder="km, e.g. 80,716 km"><input id="galArea" placeholder="Area, e.g. Toronto (optional)"><textarea id="galPts" rows="5" placeholder="Up to 4 short points, one per line"></textarea><div class="pubb"><button type="button" id="galPost" class="go">Post to my website</button><button type="button" id="galDel" hidden>Remove from website</button><button type="button" id="galClose">Close</button></div><p class="hint" id="galMsg" style="margin:0"></p></div></div>
 <div class="pubm" id="histm" hidden><div class="pubc hist"><div class="hhead"><b>My reports</b><button type="button" id="histClose">Close</button></div><input id="histQ" placeholder="Search car, customer or date" autocomplete="off"><div id="histList"></div><button type="button" id="histGh" class="hgh">Find all my sent reports</button><p class="hint" id="histMsg"></p></div></div>
 </div>
 
@@ -783,8 +797,8 @@ function parseTires(lines){
     if(header){const n=(raw.match(/\b\d{1,2}(?:[.,]\d{1,2})?\b/g)||[]).map(x=>Number(x.replace(',','.'))).filter(x=>x>0&&x<=16);
       if(n.length>=header.length){header.forEach((k,j)=>{if(t[k]==null)t[k]=n[j]});header=null;continue}header=null}
     const k=hits.length===1?tposOf(hits[0][0]):null;
-    if(k){const x=treadVal(raw.slice(hits[0].index+hits[0][0].length),sec);if(x!=null){if(t[k]==null)t[k]=x;pending=null}else pending=k;if(dot)t['DOT'+k]=dot[1];continue}
-    if(pending){const x=treadVal(raw,true);if(x!=null&&t[pending]==null)t[pending]=x;pending=null}
+    if(k){const seg=raw.slice(hits[0].index+hits[0][0].length),x=treadVal(seg,sec);if(x!=null){if(t[k]==null)t[k]=x;pending=null}else pending=/-\s*mm\b/i.test(seg)?null:k;if(dot)t['DOT'+k]=dot[1];continue}
+    if(pending&&!/[a-z]{4,}/i.test(raw.replace(/\bmm\b/gi,''))){const x=treadVal(raw,true);if(x!=null&&t[pending]==null)t[pending]=x;pending=null}
   }
   return t;
 }
@@ -837,8 +851,45 @@ function scanInfo(lines){const t=lines.join('\n');const o={};
   const sy=t.match(/systems?\s+scanned\s*\(?\s*(\d+)\s*\)?/i);if(sy)o.systems=+sy[1];
   if(/\bMIL\b[^A-Za-z\n]*(status)?[^A-Za-z\n]*\bOFF\b/i.test(t))o.mil='off';else if(/\bMIL\b[^A-Za-z\n]*(status)?[^A-Za-z\n]*\bON\b/i.test(t))o.mil='on';
   return o}
+/* Autel MaxiCOM / MaxiSys scan PDF (Nigel's MK808S, Dec 27 2026). Codes are 7 characters (B185A00 = code + failure byte).
+   Long descriptions and statuses wrap above and below the code line, centred on it, so a code takes as many lines after it as it had before it. */
+const AUTEL_CODE=/^([PBCU][0-9A-F]{4})([0-9A-F]{2})?(?:\s+(.*))?$/;
+const AUTEL_ST=/^(active|stored|pending|history|historic|permanent|intermittent|current|passive|confirmed)\b|^\(?event\b|^codes?\)/i;
+const AUTEL_ST_IN=/\b(active and stored|active|stored|pending|history|historic|permanent|intermittent|current|passive)\b/i;
+function autelStatus(t){t=t.toLowerCase();if(/permanent/.test(t))return 'permanent';if(/active|current|present/.test(t))return 'active';if(/pending/.test(t))return 'pending';if(/intermittent/.test(t))return 'intermittent';if(/history|historic|passive/.test(t))return 'history';if(/stored|confirmed/.test(t))return 'stored';return 'unknown'}
+/* split one piece into description and status, for text read from a picture where the columns run together */
+function autelSplit(p){const k=p.search(AUTEL_ST_IN);return k>0&&!AUTEL_ST.test(p)?[p.slice(0,k).trim(),p.slice(k).trim()]:[p]}
+function parseScanAutel(lines){
+  const rows=[];let mod='';
+  for(const raw of lines){const t=raw.replace(/[“”‘’]/g,m=>/[“”]/.test(m)?'"':"'").trim();
+    if(!t||/www\.?autel\.com|test time:|report id:|^page \d+/i.test(t))continue;
+    if(/^technician notes|^disclaimer|^note: please save/i.test(t))break;
+    const h=t.match(/^([A-Z0-9][A-Z0-9_\-\/ ]{0,20})\(([^)]{2,80})\)\s*\(\s*\d+\s*DTCs?\s*\)\s*$/i);
+    if(h){mod=h[2].trim();rows.push({hdr:1});continue}
+    if(/^DTC\s+Description/i.test(t)){continue}
+    const m=t.match(AUTEL_CODE);
+    if(m&&mod){rows.push({code:m[1]+(m[2]||''),mod,parts:(m[3]||'').split(/\s{2,}/).flatMap(autelSplit).filter(Boolean)});continue}
+    if(!mod)continue;
+    /* skip stray marks from a scanned page ("IE", "[ee"): a real line has a word, or is part of a status */
+    if(!/[a-z]{3,}/i.test(t.replace(/^[^A-Za-z]+/,''))&&!AUTEL_ST.test(t))continue;
+    rows.push({text:t.split(/\s{2,}/).filter(Boolean)});
+  }
+  const codes=[];
+  for(let i=0;i<rows.length;i++){const r=rows[i];if(!r.code)continue;
+    const pre=[];for(let j=i-1;j>=0&&rows[j].text&&!rows[j].used;j--)pre.unshift(rows[j]);
+    const post=[];for(let j=i+1;j<rows.length&&rows[j].text&&post.length<pre.length;j++)post.push(rows[j]);
+    [...pre,...post].forEach(x=>x.used=1);
+    const dPre=[],dMid=[],dPost=[],st=[];const put=a=>p=>(AUTEL_ST.test(p)?st:a).push(p);
+    pre.forEach(x=>x.text.forEach(put(dPre)));r.parts.forEach(put(dMid));post.forEach(x=>x.text.forEach(put(dPost)));
+    /* a description that wraps sits above and below the code line, so anything on the code line itself is noise */
+    const desc=(dPre.length&&dPost.length?[...dPre,...dPost]:[...dPre,...dMid,...dPost]).join(' ').replace(/\s+/g,' ').replace(/[\s(\[{|}]+$/,'').trim();
+    const status=autelStatus(st.join(' '));
+    codes.push({code:r.code,module:r.mod,desc,status,statusText:st.join(' ').replace(/\s+/g,' ').trim(),include:FLAG_STATUS.includes(status)&&!/\bis deactivated\b|not coded|coding/i.test(desc)})}
+  return {codes,format:'autel'};
+}
 function parseScan(lines){const r=parseScan0(lines);r.info=scanInfo(lines);return r}
 function parseScan0(lines){
+  if(lines.some(l=>/autel|maxicom|maxisys|maxidiag|maxicheck/i.test(l))&&lines.some(l=>AUTEL_CODE.test(l.trim()))){const r=parseScanAutel(lines);if(r.codes.length)return r}
   if(lines.some(l=>/bluedriver/i.test(l))||lines.filter(l=>/^\s*\d+\s+.+\s+Codes?\s*$/i.test(l)).length>=2)return parseScanBlueDriver(lines);
   const codes=[]; let mod='', sec=null;
   const milOff=lines.some(l=>/\bMIL\b[^A-Za-z]*(status)?[^A-Za-z]*\bOFF\b/i.test(l));
@@ -955,6 +1006,32 @@ function parseCarfax(lines){
   if(last){res.services.lastDate=last.date;res.services.lastKm=last.km?String(last.km):''}
   return res;
 }
+/* Car profile facts, only as the Carfax states them (Nigel, Dec 27 2026: build a good profile of the vehicle) */
+function cfProfile(lines){
+  const text=lines.join('\n'),pr={};
+  const spec=lines.slice(0,25).find(l=>(l.match(/\|/g)||[]).length>=1&&/(sedan|suv|sport utility|coupe|hatchback|wagon|truck|pickup|van|convertible|crossover|cylinder|electric|hybrid|gas|diesel)/i.test(l)&&l.length<80);
+  if(spec)pr.spec=spec.split('|').map(x=>x.trim()).filter(Boolean).map((x,i)=>i?x.toLowerCase():x).join(' · ');
+  const asm=text.match(/Country of Assembly:\s*([^\n]+)/i);if(asm)pr.built=asm[1].trim();
+  const ii=lines.findIndex(l=>/Import Record/i.test(l));
+  if(ii>=0){const f=lines.slice(ii,ii+3).join(' ').match(/From:\s*([A-Za-zÀ-ÿ .'-]+)/i),y=lines[ii].match(/\b(19|20)\d{2}\b/);pr.imported=[f?f[1].trim():'',y?y[0]:''].filter(Boolean).join(', ')||'Yes'}
+  else if(/imported into Canada from\s+([A-Za-zÀ-ÿ .'-]+)/i.test(text))pr.imported=text.match(/imported into Canada from\s+([A-Za-zÀ-ÿ .'-]+)/i)[1].trim();
+  const own=(text.match(/\b(First|New) Owner Reported\b/gi)||[]).length;if(own)pr.owners=own;
+  const use=[...new Set([...text.matchAll(/Previous Use:\s*([A-Za-z /-]+?)\s*(?:\n|$)/gi)].map(m=>m[1].trim()))];if(use.length)pr.use=use.join(', ');
+  if(/No Open Recalls Found/i.test(text))pr.recalls='None found';else{const r=text.match(/(\d+)\s+Open Recalls?\s+Found/i);if(r)pr.recalls=r[1]+' open'}
+  if(/No U\.?S\.? History Found/i.test(text))pr.us='None';else if(/U\.?S\.? History Found/i.test(text))pr.us='Yes, see the Carfax';
+  return pr}
+function profileRows(){
+  if(!docs.carfax&&!(cf.profile&&Object.keys(cf.profile).length))return [];
+  const P=cf.profile||{},km=num(v('km')),kmNow=num(v('kmNow')),R=[];const add=(k,val)=>{if(val!==undefined&&val!==null&&val!=='')R.push([k,String(val)])};
+  add('Odometer',kmNow?kmNow.toLocaleString('en-CA')+' km at the inspection':km?km.toLocaleString('en-CA')+' km, last on the Carfax':'');
+  add('Car',P.spec);add('Built in',P.built);add('Imported',P.imported?'Yes, from '+P.imported:'');
+  add('Owners on record',P.owners);add('Previous use',P.use);
+  add('Registered in',(cf.provinces||[]).join(', '));add('Title',v('cfTitle'));
+  add('Accidents on record',accidents.length?accidents.length:'None');
+  const sv=services.filter(x=>x.date).map(x=>({...x,t:dateVal(x.date)})).sort((a,b)=>a.t-b.t).pop();
+  add('Service records',services.length?services.length+(sv?', last '+sv.date:''):'None on the Carfax');
+  add('Open recalls',P.recalls);add('U.S. history',P.us);add('Stolen check',cf.stolen||(docs.carfax||P.spec?'Not declared stolen':''));
+  return R}
 function dateVal(s){const t=Date.parse(s.replace(/(\d{4})[ .](\w+)[ .](\d{1,2})/,'$2 $3 $1').replace(/\./g,'-'));return isNaN(t)?0:t}
 
 /* ---------- vehicle details ---------- */
@@ -1082,8 +1159,10 @@ function batteryStatus(b,failBelow){
   const r=(b.result||'').toLowerCase();const has=x=>x!=null&&x!==''&&!isNaN(Number(x));
   const soh=has(b.soh)?Number(b.soh):null,soc=has(b.soc)?Number(b.soc):null,cca=Number(b.cca),rated=Number(b.rated);
   const low=(soc!=null&&soc<60)||/recharge|charge (?:&|and) retest|low charge/.test(r);
-  if(soh!=null)return soh<failBelow?'fail':low?'charge':'ok';
-  if(low)return 'charge';
+  /* weak and flat (Nigel's C 300, Dec 27 2026: 58% health, 0% charge, 218 of 850 CCA, "Charge & Retest"): may be failing, not a pass */
+  const weak=(soh!=null&&soh<70)||(cca&&rated&&cca<rated*.6);
+  if(soh!=null)return soh<failBelow?'fail':low?(weak?'retest':'charge'):'ok';
+  if(low)return weak?'retest':'charge';
   if(/replace|bad cell|bad battery|fail/.test(r)||(cca&&rated&&cca<rated*.6))return 'fail';
   if(r||cca||b.voltage)return 'ok';return '';
 }
@@ -1106,10 +1185,12 @@ function expandShorthand(t){
   if(!s)return '';s=s[0].toUpperCase()+s.slice(1);if(!/[.!?]$/.test(s))s+='.';return s;
 }
 const NEG_RULES=[
+ {key:'safety',grp:'fix',re:/safety (standards? )?cert|safety standards?\b(?! system)|\bSSC\b|safetied|safety inspection|not safetied|pre-?safety/i,title:'Safety certificate',ask:'Ask the dealer to include a Safety Standards Certificate with the sale, written on the bill of sale.'},
+ {key:'tirekit',grp:'fix',re:/compressor|sealant|inflator|tire repair kit|tyre repair kit|spare (tire|tyre|wheel)|\bjack\b|missing spare/i,title:'Tire repair kit',ask:'Ask the dealer to supply the missing tire repair kit before delivery.'},
  {key:'body',grp:'aware',re:/filler|bondo|putty|repaint|refinish|resprayed|paint ?work|body ?work|not on (the )?carfax|unreported|undisclosed|accident|dent|scratch/i,title:'Bodywork / accident repair',ask:'Ask the dealer for the repair records and who did the work. Unreported repairs can affect resale value.'},
  {key:'battery',grp:'fix',re:/battery|cca/i,title:'Battery',ask:'Ask the dealer to install a new battery before delivery.'},
  {key:'charging',grp:'fix',re:/alternator|charging|undercharg|overcharg/i,title:'Charging system',ask:'Ask the dealer to diagnose and repair the charging system before delivery.'},
- {key:'tires',grp:'fix',re:/tire|tyre|tread|DOT/i,title:'Tires',ask:'Ask the dealer to install new tires before delivery.'},
+ {key:'tires',grp:'fix',re:/\b(tire|tyre)s?\b(?!\s*(compressor|inflator|sealant|repair kit|pressure))|tread|\bDOT\b/i,title:'Tires',ask:'Ask the dealer to install new tires before delivery.'},
  {key:'brakes',grp:'fix',re:/brake|pads?|rotors?|calipers?/i,title:'Brakes',ask:'Ask the dealer to service the brakes before delivery.'},
  {key:'codes',grp:'fix',re:/\b[PBCU][0-3][0-9A-F]{3}\b|\b[0-9A-F]{6}\b|check engine|code|fault|warning light/i,title:'Fault codes',ask:'Ask the dealer to diagnose and repair the fault and clear the codes before delivery.'},
  {key:'leak',grp:'fix',re:/leak|seep|drip|weep/i,title:'Leak',ask:'Ask the dealer to find the source of the leak and repair it before delivery.'},
@@ -1131,6 +1212,8 @@ function isProblem(sentence){
   return BAD_RE.test(s)||/\b[PBCU][0-3][0-9A-F]{3}\b|\b[0-9A-F]{6}\b/.test(sentence)||/\bno (history|record|service|receipts?)\b/i.test(sentence);
 }
 const SAY={
+ safety:'Please include a Safety Standards Certificate with the sale, and write it on the bill of sale.',
+ tirekit:'The tire compressor and sealant kit are missing. Please supply them before delivery.',
  battery:'Your battery tested below spec. Before I sign, I need a new battery installed and the test printout showing it passes.',
  charging:'The charging system tested out of range. Please diagnose and repair it before delivery and show me the result.',
  tires:'These tires need replacing. I want four new tires installed before I take delivery, written on the bill of sale.',
@@ -1272,13 +1355,17 @@ function itemsToLines(items){const rows=[];items.filter(i=>i.str&&i.str.trim()).
 let tessLoading=null;
 function loadTess(){if(window.Tesseract)return Promise.resolve();if(!tessLoading)tessLoading=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=res;s.onerror=()=>rej(new Error('Could not load the text reader. Check your internet connection.'));document.head.appendChild(s)});return tessLoading}
 async function ocr(src,report){await loadTess();const r=await Tesseract.recognize(src,'eng',{logger:m=>{if(m.status==='recognizing text'&&report)report('Reading text '+Math.round(m.progress*100)+'%')}});return r.data.text.split('\n').map(s=>s.trim()).filter(Boolean)}
+/* Some PDFs saved through the iPhone share sheet keep the right look but scramble the text layer (Nigel's Autel scan, Dec 27 2026).
+   Real text has mostly lowercase letters and common words; scrambled text doesn't. Then the page is read from its picture instead. */
+function garbledText(lines){const t=lines.join(' ');const L=t.match(/[A-Za-z]/g)||[];if(L.length<80)return false;const lo=(t.match(/[a-z]/g)||[]).length/L.length;
+  return lo<.3&&!/\b(the|and|vehicle|system|report|status|battery|test|code|description|information|date|page|carfax|odometer)\b/i.test(t)}
 async function readDoc(file,report){
   if(file.type.startsWith('image/')){const img=await shrink(file,1800,.85);report('Reading image…');return {pages:[img],lines:await ocr(img,report),ocr:true}}
   if(!window.pdfjsLib)throw new Error('The PDF reader did not load. Check your internet connection and reload.');
   const doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;const pages=[],lines=[];let usedOcr=false;
   for(let i=1;i<=doc.numPages;i++){report('Page '+i+' of '+doc.numPages);const page=await doc.getPage(i);const v0=page.getViewport({scale:1});const vp=page.getViewport({scale:Math.min(2.2,1500/v0.width)});
     const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);await page.render({canvasContext:ctx,viewport:vp}).promise;pages.push(c.toDataURL('image/jpeg',.85));
-    const tc=await page.getTextContent();let pl=itemsToLines(tc.items);if(pl.join('').replace(/\s/g,'').length<25){try{const sc=Math.min(5,2600/v0.width),vp2=page.getViewport({scale:sc});const c2=document.createElement('canvas');c2.width=vp2.width;c2.height=vp2.height;const x2=c2.getContext('2d');x2.fillStyle='#fff';x2.fillRect(0,0,c2.width,c2.height);await page.render({canvasContext:x2,viewport:vp2}).promise;
+    const tc=await page.getTextContent();let pl=itemsToLines(tc.items);if(pl.join('').replace(/\s/g,'').length<25||garbledText(pl)){try{const sc=Math.min(5,2600/v0.width),vp2=page.getViewport({scale:sc});const c2=document.createElement('canvas');c2.width=vp2.width;c2.height=vp2.height;const x2=c2.getContext('2d');x2.fillStyle='#fff';x2.fillRect(0,0,c2.width,c2.height);await page.render({canvasContext:x2,viewport:vp2}).promise;
       const id=x2.getImageData(0,0,c2.width,c2.height),d=id.data;let lo=255,hi=0;for(let k=0;k<d.length;k+=16){const g=.3*d[k]+.59*d[k+1]+.11*d[k+2];if(g<lo)lo=g;if(g>hi)hi=g}const rg=Math.max(1,hi-lo-20);for(let k=0;k<d.length;k+=4){let g=.3*d[k]+.59*d[k+1]+.11*d[k+2];g=Math.max(0,Math.min(255,(g-lo-10)*255/rg));d[k]=d[k+1]=d[k+2]=g}x2.putImageData(id,0,0);
       pl=await ocr(c2,report);usedOcr=true}catch(e){}}lines.push(...pl)}
   return {pages,lines,ocr:usedOcr};
@@ -1287,13 +1374,13 @@ function fillVehicle(lines,force){const vd=parseVehicle(lines);
   const set=(id,val)=>{if(val&&(force||!v(id)))$(id).value=val};
   set('vin',vd.vin);set('year',vd.year);set('make',vd.make&&MAKE_FIX(vd.make));set('model',vd.model&&titleCase(vd.model));
   if(vd.km&&vd.km>(num(v('km'))||0))$('km').value=vd.km}
-const BATT_LABEL={ok:'Pass',charge:'Pass · needs a charge',fail:'Failed'};
-const BATT_COL={ok:'#4fb67c',charge:'#4fb67c',fail:'#e2574f'};
+const BATT_LABEL={ok:'Pass',charge:'Pass · needs a charge',retest:'Weak · charge and retest',fail:'Failed'};
+const BATT_COL={ok:'#4fb67c',charge:'#4fb67c',retest:'#e0a93b',fail:'#e2574f'};
 function fillBattery(lines){const b=parseBattery(lines);batx={starter:b.starter,generator:b.generator,cranking:b.cranking,noload:b.noload,ripple:b.ripple,type:b.type,soc:b.soc};
   [['bV','voltage'],['bCCA','cca'],['bRated','rated'],['bSOH','soh'],['bChg','charging'],['bRes','result']].forEach(([id,k])=>{if(b[k]!=null&&b[k]!=='')$(id).value=b[k]});return b}
 function ingest(kind,res,name){
   docs[kind]={name,pages:res.pages,lines:res.lines};let m='';
-  if(kind==='carfax'){const c=parseCarfax(res.lines);accidents=c.accidents;services=c.records.map(r=>({date:r.date,km:r.km,source:r.source||'',desc:r.desc}));cf={odo:c.odo||[],provinces:c.provinces||[],lastOdo:c.lastOdo||null,stolen:c.stolen||''};$('cfTitle').value=c.title||'';fillVehicle(res.lines,true);
+  if(kind==='carfax'){const c=parseCarfax(res.lines);accidents=c.accidents;services=c.records.map(r=>({date:r.date,km:r.km,source:r.source||'',desc:r.desc}));cf={odo:c.odo||[],provinces:c.provinces||[],lastOdo:c.lastOdo||null,stolen:c.stolen||'',profile:cfProfile(res.lines)};$('cfTitle').value=c.title||'';fillVehicle(res.lines,true);
     m=`Title ${c.title||'not found'} · ${accidents.length} accident record${accidents.length===1?'':'s'}${accidents.length?' ('+accidents.map(a=>a.loc||'location not stated').join('; ')+')':''} · ${services.length} service record${services.length===1?'':'s'}.`}
   if(kind==='paint'){const p=parsePaint(res.lines);paint=p.panels.map(x=>({panel:x.panel,max:x.max,label:x.label||'',coating:x.coating||'',oor:!!x.oor}));const t=parseTires(res.lines);let tn=0;
     ['FL','FR','RL','RR'].forEach(k=>{if(t[k]!=null){$('t'+k).value=t[k];tn++}if(t['DOT'+k]&&!v('d'+k))$('d'+k).value=t['DOT'+k]});dotsFromBoxes();fillVehicle(res.lines);
@@ -1309,6 +1396,28 @@ document.querySelectorAll('.drop[data-doc]').forEach(z=>{const inp=z.querySelect
   const handle=async f=>{if(!f)return;rawDocs[kind]=f;try{ingest(kind,await readDoc(f,t=>st.textContent=t),f.name)}catch(e){st.textContent=e.message||'Could not read this file';console.error(e)}};
   z._handle=handle;z.addEventListener('click',e=>{if(!e.target.closest('button'))inp.click()});inp.addEventListener('change',()=>{handle(inp.files[0]);inp.value=''});dragify(z,fs=>handle(fs[0]))});
 
+
+/* one picker for all PDFs (Nigel, Dec 27 2026): read each file and put it in the right box */
+function detectDoc(lines){const t=lines.join('\n');
+  if(/carfax|vehicle history report/i.test(t)&&!/nexptg|nexdiag/i.test(t))return 'carfax';
+  if(/nexptg|nexdiag|paint (thickness|depth)|\bcoating\b/i.test(t)&&/µm|μm|\bmils?\b|\b(Al|Fe)\s+\d/i.test(t))return 'paint';
+  if(/battery (test|analy)/i.test(t)&&/\bCCA\b|cold cranking|state of health|\bSOH\b/i.test(t)&&!/system scanned|\bDTCs?\b/i.test(t))return 'battery';
+  if(/\bDTCs?\b|system scanned|diagnostic report|fault codes?|trouble codes?|autel|maxicom|maxisys|bluedriver|scan report/i.test(t))return 'scan';
+  if(/\bCCA\b|cold cranking|state of health/i.test(t))return 'battery';
+  return null}
+$('pdfAll').addEventListener('click',e=>{if(!e.target.closest('button'))$('pdfAll').querySelector('input').click()});
+async function addAllPdfs(files){const m=$('pdfAllMsg'),st=$('pdfAll').querySelector('.st'),orig=st.textContent;m.hidden=false;m.className='res';const got=[],miss=[];
+  for(let n=0;n<files.length;n++){const f=files[n];
+    try{const res=await readDoc(f,t=>st.textContent=`File ${n+1} of ${files.length}: ${t}`);const kind=detectDoc(res.lines);
+      if(!kind){miss.push(f.name);continue}
+      rawDocs[kind]=f;ingest(kind,res,f.name);got.push(({carfax:'Carfax',paint:'paint + tires',scan:'system scan',battery:'battery test'})[kind])}
+    catch(e){miss.push(f.name+' ('+(e.message||'could not read')+')')}}
+  st.textContent=orig;
+  m.textContent=(got.length?'Added: '+got.join(', ')+'.':'')+(miss.length?` Couldn't tell what ${miss.length>1?'these are':'this is'}: ${miss.join(', ')}. Tap the right box below to add it.`:'');
+  if(miss.length)m.className='res warn';updateFlow()}
+$('pdfAll').querySelector('input').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)addAllPdfs(fs)});
+dragify($('pdfAll'),fs=>addAllPdfs(fs));
+$('moreBtn').onclick=()=>{const m=$('barMore');m.hidden=!m.hidden;$('moreBtn').setAttribute('aria-expanded',String(!m.hidden));barH()};
 /* ---------- check tables ---------- */
 function table(el,arr,cols,onEdit){
   el.innerHTML=arr.length?'<thead><tr>'+cols.map(c=>`<th>${c.h}</th>`).join('')+'<th></th></tr></thead>':'';const tb=document.createElement('tbody');
@@ -1341,8 +1450,10 @@ $('addSvc').onclick=()=>{services.push({date:'',km:null,desc:''});drawDocs()};
 $('addCode').onclick=()=>{codes.push({code:'',desc:'',status:'active',include:true});drawDocs()};
 
 /* ---------- photos ---------- */
-const SLOTS=[['exF','Exterior','Front'],['exR','Exterior','Rear'],['exL','Exterior','Left side'],['exRt','Exterior','Right side'],
- ['eng','Engine bay, VIN, odometer, seats, trunk','Engine bay'],['vin','Engine bay, VIN, odometer, seats, trunk','VIN'],['odo','Engine bay, VIN, odometer, seats, trunk','Odometer'],['seatF','Engine bay, VIN, odometer, seats, trunk','Front seats'],['seatR','Engine bay, VIN, odometer, seats, trunk','Rear seats'],['trunk','Engine bay, VIN, odometer, seats, trunk','Trunk']];
+const SLOTS=[['exF','Outside','Front'],['exR','Outside','Rear'],['exL','Outside','Left side'],['exRt','Outside','Right side'],
+ ['tLF','Tires','Front left tire'],['tRF','Tires','Front right tire'],['tLR','Tires','Rear left tire'],['tRR','Tires','Rear right tire'],
+ ['dash','Inside','Dash lights, engine on'],['odo','Inside','Odometer'],['vin','Inside','VIN'],['seatF','Inside','Front seats'],['seatR','Inside','Rear seats'],
+ ['eng','Engine bay and trunk','Engine bay'],['trunk','Engine bay and trunk','Trunk'],['kit','Engine bay and trunk','Spare or tire kit']];
 const PRE_UNDER=4; /* bulk add: 4 exterior, then up to 4 underbody, then the rest of the slots */
 function buildSlots(){
   const w=$('slots');w.innerHTML='';let g='';
@@ -1361,7 +1472,8 @@ function drawList(el,arr,ph){el.innerHTML='';arr.forEach((x,i)=>{const d=documen
 function paintSlots(){
   document.querySelectorAll('.slot').forEach(d=>{const p=photos[d.dataset.id];d.classList.toggle('has',!!p);d.style.backgroundImage=p?'url('+p+')':''});
   drawList($('under'),under,'');drawList($('extras'),extras,'Caption, e.g. Oil seepage at oil pan');
-  const n=SLOTS.filter(s=>photos[s[0]]).length+under.length+extras.length;$('phCount').textContent=n?n+' photos':'';
+  const k=SLOTS.filter(s=>photos[s[0]]).length,n=k+under.length+extras.length;$('phCount').textContent=n?`${k} of ${SLOTS.length} shots${n>k?' + '+(n-k)+' more':''}`:'';
+  const bh=$('bulkHint');if(bh&&!bh.textContent)bh.textContent='Pick them in this order: '+SLOTS.slice(0,4).map(x=>x[2].toLowerCase()).join(', ')+', 4 underbody, then '+SLOTS.slice(4).map(x=>x[2].toLowerCase()).join(', ')+'. Anything after goes to additional.';
 }
 const imgs=fs=>fs.filter(f=>f.type.startsWith('image/')).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
 function dropZone(id,fn){const z=$(id),inp=z.querySelector('input');z.addEventListener('click',()=>inp.click());inp.addEventListener('change',()=>{fn([...inp.files]);inp.value=''});dragify(z,fn)}
@@ -1448,19 +1560,21 @@ function buildNegotiation(x,active,sa,bat,bst,tr,minT,oldest,km,noCF){
   const chg=num(bat.charging);
   if(bst==='fail')add({key:'battery',grp:'fix',title:'Battery failed',why:`Battery health (SOH) is ${bat.soh!=null&&bat.soh!==''?bat.soh+'%':'below spec'}${bat.cca?', '+bat.cca+(bat.rated?' of '+bat.rated:'')+' CCA':''}. A battery this worn won't hold up, especially in winter.`,ask:'Ask the dealer to install a new battery before delivery.',say:SAY.battery});
   if(bst==='charge')add({key:'battery',grp:'fix',title:'Battery needs a full charge',why:`The battery passed: health is ${bat.soh!=null&&bat.soh!==''?bat.soh+'%':'good'}. It was only at ${batx.soc??'a low'}% charge, which usually means the car has been sitting.${chg&&chg>=13.2&&chg<=14.9?' The alternator charges normally.':''}`,ask:'Ask the dealer to fully charge the battery before delivery. It does not need replacing.',say:'The battery is healthy but flat. Please fully charge it before I pick the car up.'});
+  if(bst==='retest')add({key:'battery',grp:'fix',title:'Battery may be failing',why:`The battery tested weak: ${bat.soh!=null&&bat.soh!==''?bat.soh+'% health':'low'}${bat.cca?', '+bat.cca+(bat.rated?' of '+bat.rated:'')+' CCA':''}. It was also flat${batx.soc!=null&&batx.soc!==''?' ('+batx.soc+'% charge)':''}, so the tester asks for a full charge and a retest. A battery this weak often needs replacing.`,ask:'Ask the dealer to replace the battery, or charge and retest it, before delivery.',say:'The battery tested weak and flat. Please replace it, or charge it, retest it and show me a passing printout, before I sign.'});
   if(chg&&(chg<13.2||chg>14.9))add({key:'charging',grp:'fix',title:'Charging system',why:`Charging voltage measured ${bat.charging} V (normal is about 13.5 to 14.8 V).`,ask:'Ask the dealer to diagnose and repair the charging system before delivery.',say:SAY.charging});
   const low=tr.filter(t=>t.mm!=null&&t.mm<3),old8=tr.filter(t=>t.age!=null&&t.age>=8),old6=tr.filter(t=>t.age!=null&&t.age>=6&&t.age<8);
   if(low.length||old8.length){const why=[low.length?`${low.map(t=>t.name).join(', ')} at ${Math.min(...low.map(t=>t.mm))} mm of tread.`:'',old8.length?`${old8.map(t=>t.name).join(', ')} ${old8.length>1?'are':'is'} ${Math.floor(Math.max(...old8.map(t=>t.age)))} years old (DOT ${[...new Set(old8.map(t=>dotCode(t.dot).code))].join(', ')}). Rubber hardens and cracks with age even when the tread looks good${old8.some(t=>t.age>=10)?', and 10 years is the limit most tire makers set':''}.`:''].filter(Boolean).join(' ');
     add({key:'tires',grp:'fix',title:old8.some(t=>t.age>=10)?'Tires past the 10-year limit':'Tires',why,ask:`Ask the dealer to install ${low.length+old8.length>=3?'four':'new'} tires before delivery.`,say:old8.length?`These tires are from ${Math.min(...old8.map(t=>dotCode(t.dot).yr))}. That's ${Math.floor(Math.max(...old8.map(t=>t.age)))} years old. I need new tires installed before I take delivery, written on the bill of sale.`:SAY.tires})}
   else if(old6.length)add({key:'tires',grp:'aware',title:'Tires are getting old',why:`${old6.map(t=>t.name).join(', ')} ${old6.length>1?'are':'is'} ${Math.floor(Math.max(...old6.map(t=>t.age)))} years old. Tread is fine for now, but plan on new tires within about ${Math.max(1,Math.round(10-Math.max(...old6.map(t=>t.age))))} years.`,ask:'Tires are a normal wear item. Ask whether the seller will put on newer tires.',say:'The tires are already '+Math.floor(Math.max(...old6.map(t=>t.age)))+' years old. Can you include new tires, or adjust the price for them?'});
   active.filter(c=>!new RegExp('\\b'+c.code.replace(/[-:]/g,'.')+'\\b','i').test(sumBody())).forEach(c=>items.push({src:'auto',grp:'fix',key:'code:'+c.code,title:codePlain(c).title+' ('+c.code+')',why:`${codePlain(c).what} ${c.status==='permanent'?'A permanent code stays until the car proves the repair worked. It can\'t be cleared with a scanner.':'This fault is active right now.'}`,ask:'Ask the dealer to diagnose and repair the fault and show you a clean scan before delivery.',say:`Your scan shows ${c.code} (${codePlain(c).title.toLowerCase()}). Please diagnose and repair it and show me a clean scan before I sign.`}));
-  const major=sa.issues.find(i=>i.type==='major');if(major)add({key:'service',grp:'aware',title:'Maintenance not on record',why:major.text.replace(/\s*Ask for receipts.*$/,'')+' Intervals vary by make, so check the owner\'s manual schedule and ask for receipts.',ask:'Ask for service records. If there are none, ask the dealer to complete these services before delivery.',say:SAY.service});
+  const major=sa.issues.find(i=>i.type==='major');if(major)add({key:'service',grp:'aware',title:'Maintenance not on record',why:major.text.replace(/\s*Ask for receipts.*$/,'')+' If a service is not on the Carfax, assume it was not done. Trust what is on paper.',ask:'Ask for service records. If there are none, ask the dealer to complete these services before delivery.',say:SAY.service});
   (sa.repairs||[]).forEach(r=>add({key:'repair:'+r.date,grp:'aware',title:'Major repair on record',why:`${r.what.join(', ')} on ${r.date}${r.km!=null?' at '+r.km.toLocaleString()+' km':''}${r.source?' by '+r.source:''}. A big repair done at a dealer is normal; what matters is that it was done right and is covered.`,ask:'Ask for the repair invoice and whether the parts and labour warranty transfers to you.',say:`The Carfax shows ${r.what[0].toLowerCase()} on ${r.date}. Can I see the invoice, and does the repair warranty transfer to me?`}));
   if(/rebuilt|salvage|irreparable|non-repairable|flood|total|junk|stolen/i.test(v('cfTitle')))add({key:'title',grp:'aware',title:'Branded title',why:`The Carfax shows the title as ${v('cfTitle')}.`,ask:'A branded title affects insurance and resale value. Make sure it is written on the bill of sale.',say:''});
   sa.issues.filter(i=>i.type==='odo').forEach(i=>add({key:'odo',grp:'aware',title:'Odometer reading went down',why:i.text,ask:'Ask the dealer to explain the odometer history in writing.',say:'The Carfax shows the odometer going down. Can you explain that in writing?'}));
   if(noCF){const f=x.rows.filter(r=>r.status!=='ok');const ff=f.filter(r=>r.status==='filler');
     if(f.length)add({key:'body',grp:ff.length?'walk':'aware',title:ff.length?'Body filler, no history report':'Refinished panels',why:`${lst(f)}.${ff.length?' Body filler means the panel was damaged and reshaped, and with no Carfax there is no record of it.':''}`,ask:'Ask what repairs were done and when, and get the Carfax before you pay.',say:'The paint readings show body work. What happened, and can I see the Carfax and the repair invoice?'});
     add({key:'nocarfax',grp:'aware',title:'No vehicle history report',why:'A Carfax was not available for this inspection, so accidents, liens, registration and service history could not be checked.',ask:'Ask the dealer for the Carfax, or buy one with the VIN at carfax.ca before you pay.',say:'Can you send me the Carfax for this VIN before we go any further?'});}
+  {const bi=items.find(i=>i.key.split(':')[0]==='battery');if(bi)for(let j=items.length-1;j>=0;j--){const it=items[j];if(!/^code:/.test(it.key))continue;const cd=active.find(a=>'code:'+a.code===it.key);if(cd&&codeFamily(cd)[0]==='Battery'){bi.why=String(bi.why).replace(/\s*$/,'')+` The scan also shows a battery fault code (${cd.code}).`;items.splice(j,1)}}}
   items.forEach(i=>{if(i.say==null)i.say=SAY[i.key.split(':')[0]]||''});
   const um=r=>r.max>=9999?'off scale':r.max.toLocaleString()+' µm';
   items.forEach(i=>{const k=i.key.split(':')[0];let c=[];
@@ -1478,7 +1592,7 @@ function buildNegotiation(x,active,sa,bat,bst,tr,minT,oldest,km,noCF){
   const gAdd=(re,title,text)=>{if(!good.some(g=>re.test((g.title||'')+' '+g.text)))good.push({title,text})};
   if(docs.carfax&&!accidents.length)gAdd(/accident|carfax/i,'Accident history','No accidents or damage reported on the Carfax.');
   if(docs.carfax&&v('cfTitle')&&/^normal$/i.test(v('cfTitle')))gAdd(/title|branding/i,'Title','Normal (clean) title'+(cf.provinces&&cf.provinces.length?' in '+cf.provinces.join(' and ').replace(' in Canada',''):'')+'.');
-  if(x.rows.length&&!x.rows.some(r=>r.status!=='ok'))gAdd(/paint/i,'Paint','All '+x.rows.length+' panels measured in the factory range (typical '+x.median+' µm). No sign of bodywork, and it matches the Carfax.');
+  if(x.rows.length&&!x.rows.some(r=>r.status!=='ok'))gAdd(/paint/i,'Paint','All '+x.rows.length+' panels measured in the factory range (typical '+x.median+' µm). No sign of bodywork'+(noCF?'.':', and it matches the Carfax.'));
   if((docs.scan||codes.length)&&!active.length)gAdd(/code|scan/i,'System scan','No active or permanent fault codes.');
   if(bst==='ok'||bst==='charge')gAdd(/battery/i,'Battery','Battery passed'+(bat.soh?' at '+bat.soh+'% health':'')+'.');
   if(batx.generator&&/normal|good|ok/i.test(batx.generator)||(chg&&chg>=13.2&&chg<=14.9))gAdd(/charg|alternator/i,'Charging system','Alternator charging normally'+(bat.charging?' at '+bat.charging+' V':'')+'.');
@@ -1560,6 +1674,8 @@ const CRASH_RE=/crash|collision|deploy|impact|pretension|squib|occupant classifi
 const CRASH_HARD_RE=/crash (data|record|event|recorded|stored)|collision (data|detected|event)|deployment (event|commanded|occurred|recorded)|\bdeployed\b|event data/i;
 function codeFamily(c){const k=String(c.code||'').toUpperCase(),m=(c.module||'')+' '+(c.desc||'');
   if(CRASH_RE.test(m)||/^B00[0-9A-F]{2}/.test(k))return ['Airbag system','A code from the airbag and seatbelt system.'];
+  if(/starter battery|battery (is )?(weak|discharged|low|faulty)|battery has a (fault|malfunction)/i.test(m))return ['Battery','The car\'s computer says the battery is weak or failing. Have it tested, and replaced if needed.'];
+  if(/camera|radar|distronic|lane keep|blind spot|driving assist|ultrasonic/i.test(m))return ['Driver-assist camera or radar','A code from the driver-assist cameras or radar (lane keeping, emergency braking, blind spot). It often needs a check or a calibration.'];
   if(/^P07|^P08|^P09|^P17|trans|gear|shift|clutch|TCM/i.test(k+' '+m))return ['Transmission','A code from the transmission.'];
   if(/^P04[4-5]/.test(k))return ['Fuel vapour system','A code from the fuel vapour system. Usually not a safety issue.'];
   if(/^P013|^P014|^P015|^P016|oxygen|O2 sensor|A\/F sensor/i.test(k+' '+m))return ['Oxygen sensor','A code from an oxygen sensor, which helps fuel economy and emissions. Usually a sensor replacement.'];
@@ -1574,8 +1690,9 @@ function codeFamily(c){const k=String(c.code||'').toUpperCase(),m=(c.module||'')
 }
 function plainDesc(d){let s=String(d||'').replace(/\s+/g,' ').trim();if(!s)return '';
   s=s.replace(/\bcircuit\s*\/?\s*open\b/gi,'wiring open').replace(/\bcircuit low( input)?\b/gi,'signal too low').replace(/\bcircuit high( input)?\b/gi,'signal too high').replace(/\brange\s*\/\s*performance\b/gi,'reading out of range').replace(/\bmalfunction\b/gi,'fault').replace(/\bbank 1\b/gi,'(side 1)').replace(/\bbank 2\b/gi,'(side 2)').replace(/\bECM\/PCM\b/g,'engine computer').replace(/\bECM\b/g,'engine computer').replace(/\bTCM\b/g,'transmission computer').replace(/\bBCM\b/g,'body computer');
+  s=s.split(/(?<=[a-z)]\.)\s+(?=[A-Z])/)[0].replace(/\.$/,'');
   if(s===s.toUpperCase())s=s.toLowerCase();else s=s.replace(/\b([A-Z])([a-z]+)\b/g,(m,a,b)=>a.toLowerCase()+b);return s.charAt(0).toUpperCase()+s.slice(1)}
-function codePlain(c){const k=String(c.code||'').toUpperCase().split(/[-:]/)[0];const ex=CODE_PLAIN[k];const fam=codeFamily(c);
+function codePlain(c){let k=String(c.code||'').toUpperCase().split(/[-:]/)[0];if(/^[PBCU][0-9A-F]{6}$/.test(k))k=k.slice(0,5);const ex=CODE_PLAIN[k];const fam=codeFamily(c);
   const crash=CRASH_RE.test((c.module||'')+' '+(c.desc||''))||/^B00[0-9A-F]{2}/.test(k),hard=CRASH_HARD_RE.test(c.desc||'');
   let title=ex?ex[0]:(fam[0].startsWith('Engine misfire')?fam[0]:plainDesc(c.desc)||fam[0]);let what=ex?ex[1]:fam[1];
   if(!ex&&crash&&/stage|deploy|squib|initiator|pretension/i.test(c.desc||''))what='A code from an airbag or seatbelt circuit. These are often left behind after a crash or airbag work.';
@@ -1632,12 +1749,12 @@ function matchHTML(m){return `<div class="mcards">${m.map(c=>`<div class="mc k-$
 /* ---------- battery + scan together, in plain words ---------- */
 function scanPlainHTML(codesAll,bat,bst,anyAcc,scanLoaded,noCF){
   const L={now:['Fix before you buy','bad'],watch:['Keep an eye on','warn'],old:['Old, not active','ok']};
-  const weak=bst==='fail'||bst==='charge'||(num(bat.soc)!=null&&num(bat.soc)<60);
+  const weak=bst==='fail'||bst==='charge'||bst==='retest'||(num(bat.soc)!=null&&num(bat.soc)<60);
   const cs=codesAll.filter(c=>c.code).map(c=>({c,p:codePlain(c),lv:codeLevel(c)}));
   const rank={now:0,watch:1,old:2};cs.sort((a,b)=>(rank[a.lv]-rank[b.lv])||((b.p.crash?1:0)-(a.p.crash?1:0)));
   let h='';
   if(bst){const chg=num(bat.charging);const chgOK=chg&&chg>=13.2&&chg<=14.9;
-    h+=`<div class="sc k-${bst==='fail'?'bad':'ok'}"><div class="shd"><span class="sco">Battery test</span><span class="mp ${bst==='fail'?'bad':'ok'}">${bst==='fail'?'Replace':'Good'}</span></div><b>${bst==='fail'?'Battery is worn out':bst==='charge'?'Battery is healthy but low on charge':'Battery is healthy'}</b><p>${bat.soh!=null&&bat.soh!==''?`It has ${esc(bat.soh)}% of its original strength left. `:''}${bst==='fail'?'It may not start the car on a cold morning.':bst==='charge'?'It just needs a full charge, not a new battery.':''}${chg?` The alternator charges at ${esc(bat.charging)} V${chgOK?', which is normal.':', which is outside the normal 13.5 to 14.8 V.'}`:''}</p></div>`}
+    const bk=bst==='fail'?'bad':bst==='retest'?'warn':'ok';h+=`<div class="sc k-${bk}"><div class="shd"><span class="sco">Battery test</span><span class="mp ${bk}">${bst==='fail'?'Replace':bst==='retest'?'Weak':'Good'}</span></div><b>${bst==='fail'?'Battery is worn out':bst==='retest'?'Battery is weak and flat':bst==='charge'?'Battery is healthy but low on charge':'Battery is healthy'}</b><p>${bat.soh!=null&&bat.soh!==''?`It has ${esc(bat.soh)}% of its original strength left. `:''}${bst==='fail'?'It may not start the car on a cold morning.':bst==='retest'?'The tester asks for a full charge and a retest. A battery this weak often needs replacing.':bst==='charge'?'It just needs a full charge, not a new battery.':''}${chg?` The alternator charges at ${esc(bat.charging)} V${chgOK?', which is normal.':', which is outside the normal 13.5 to 14.8 V.'}`:''}</p></div>`}
   if(!cs.length)h+=`<div class="sc k-ok"><div class="shd"><span class="sco">Computer scan</span><span class="mp ok">Clean</span></div><b>${scanLoaded?'No fault codes':'Scan not loaded'}</b><p>${scanLoaded?'None of the car\'s computers reported a problem.':''}</p></div>`;
   cs.forEach(({c,p,lv})=>{let pill=L[lv],note='';
     if(p.crash){if(anyAcc){pill=['Likely from the accident','warn'];note='Matches the accident on the Carfax. See "Does the Carfax match?".'}else if(noCF){pill=lv==='now'?L.now:['Ask about this','bad'];note='There was no Carfax to check it against. Ask if the car has been in an accident.'}else{pill=lv==='now'?L.now:['Ask about this','bad'];note='Nothing on the Carfax explains it. Ask if the car has been in an accident.'}}
@@ -1686,7 +1803,7 @@ function dotsFromBoxes(){const key=x=>(dotCode(x)||{}).code||x;const f=['FL','FR
   if(u.length>1||(u.length===1&&all&&key(all)!==u[0]))$('dSame').checked=false;else{$('dSame').checked=true;if(!all&&f.length)$('dAll').value=f[0]}syncDots()}
 /* step strip under the top bar: shows what's done and jumps to a step (Dec 15, 2026) */
 function updateFlow(){try{cSync()}catch(e){}const el=$('flowNav');if(!el)return;const nd=Object.keys(docs).length,ph=SLOTS.filter(x=>photos[x[0]]).length+under.length+extras.length;
-  const st=[['st1','Booking',v('client')&&v('clientPhone')?'ok':v('client')||v('clientPhone')?'part':''],['st2','PDFs '+nd+'/4',nd>=4?'ok':nd?'part':''],['st3','Tires',dotFor('FL')?'ok':''],['st4','Talk about',v('summary').trim()?'ok':''],['st5','Photos'+(ph?' '+ph:''),ph>=8?'ok':ph?'part':'']];
+  const st=[['st1','Booking',v('client')&&v('clientPhone')?'ok':v('client')||v('clientPhone')?'part':''],['st2','PDFs '+nd+'/4',nd>=4&&dotFor('FL')?'ok':nd?'part':''],['st4','Talk about',v('summary').trim()?'ok':''],['st5','Photos'+(ph?' '+ph:''),ph>=8?'ok':ph?'part':'']];
   el.innerHTML=st.map(([id,l,c],i)=>`<a data-go="${id}" class="${c}"><i>${c==='ok'?'✓':i+1}</i>${l}</a>`).join('')+`<a data-go="send" class="send${pub.url?' ok':''}">${pub.url?'Sent ✓':'Then: Send report'}</a>`;
   el.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>{const id=a.dataset.go;if(id==='send'){$('pubBtn').scrollIntoView({behavior:'smooth'});$('pubBtn').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:500});return}const d=$(id);d.open=true;const y=d.getBoundingClientRect().top+scrollY-(document.querySelector('.bar').offsetHeight+el.offsetHeight+8);scrollTo({top:y,behavior:'smooth'})})}
 function barH(){const b=document.querySelector('.bar');if(b)document.documentElement.style.setProperty('--barH',b.offsetHeight+'px')}addEventListener('resize',barH);setTimeout(barH,0);
@@ -1719,7 +1836,7 @@ function render(){try{updateFlow()}catch(e){}
   const rec=recommend(x,neg,sa,noCF);
   $('verdictWhy').textContent=`Auto: ${VERDICT_LABEL[rec.auto]}.`+(v('verdict')&&v('verdict')!=='auto'&&v('verdict')!==rec.auto?' You have changed it.':'')+' The report never tells the customer to buy or not buy.';
   const lowCodes=codes.filter(c=>c.code&&!c.include);
-  $('negPreview').innerHTML=(neg.checks.length?`<p class="res warn"><b>Please confirm (not shown to the customer):</b><br>${neg.checks.map(c=>'• '+esc(c)).join('<br>')}<br><small>These don't go in the report. Fix the summary, then delete the CHECK lines.</small></p>`:'')+(listItems(neg).length||neg.good.length?`<div class="hint" style="margin-top:4px"><b>Negotiation list the customer will see:</b>${listItems(neg).length?`<ol style="margin:4px 0 6px 18px;padding:0">${listItems(neg).map(({i,t})=>`<li>${esc(i.title)} <small>(${esc(t[0])})</small></li>`).join('')}</ol>`:' nothing to negotiate.<br>'}<b>The good:</b> ${neg.good.map(g=>esc(g.title||g.text)).join(' · ')||'none'}</div>`:'');
+  $('negPreview').innerHTML=`<div class="hint" style="margin:4px 0 8px"><b>Summary the customer will see:</b><br>${esc(inspPara(neg))}</div>`+(neg.checks.length?`<p class="res warn"><b>Please confirm (not shown to the customer):</b><br>${neg.checks.map(c=>'• '+esc(c)).join('<br>')}<br><small>These don't go in the report. Fix the summary, then delete the CHECK lines.</small></p>`:'')+(listItems(neg).length||neg.good.length?`<div class="hint" style="margin-top:4px"><b>Negotiation list the customer will see:</b>${listItems(neg).length?`<ol style="margin:4px 0 6px 18px;padding:0">${listItems(neg).map(({i,t})=>`<li>${esc(i.title)} <small>(${esc(t[0])})</small></li>`).join('')}</ol>`:' nothing to negotiate.<br>'}<b>The good:</b> ${neg.good.map(g=>esc(g.title||g.text)).join(' · ')||'none'}</div>`:'');
   $('vehline').innerHTML=veh||v('vin')?`<p class="vehline">${esc(veh||'Vehicle')}<small>${v('vin')?'VIN '+esc(v('vin').toUpperCase()):''}${km?' · '+km.toLocaleString()+' km':''}</small></p>`:'<p class="hint">The year, make, model, VIN and km fill in from the Carfax.</p>';
   if(noCF&&!v('vin'))$('vehline').innerHTML+='<p class="res warn">No Carfax loaded. Add the VIN and km under "Check what the PDFs gave me".</p>';
 
@@ -1735,12 +1852,13 @@ function render(){try{updateFlow()}catch(e){}
     ${noCF?tile('Paint (no Carfax)',paint.length?(flagged.length?`${flagged.length} refinished panel${flagged.length>1?'s':''}`:'Paint factory'):'—',flagged.length?'y':paint.length?'g':'','No Carfax provided'):  tile('Accidents vs. paint',paint.length||accidents.length?(undis.length?`${undis.length} unreported repair${undis.length>1?'s':''}`:accidents.length?`${accidents.length} reported${flagged.length?', paint matches':''}`:'No accidents, paint factory'):'—',undis.length?'r':flagged.length||accidents.length?'y':paint.length?'g':'',paint.length?`${x.rows.length} panels measured`:'')}
     ${tile('Service history',docs.carfax||services.length?(svcN?`${svcN} concern${svcN>1?'s':''}`:'Regular, no gaps'):'—',svcFlags?'r':svcN?'y':services.length?'g':'',services.length?`${services.length} records on the Carfax`:'')}
     ${tile('Fault codes',docs.scan||codes.length?(active.length?`${active.length} active`:'None active'):'—',active.length?'o':docs.scan||codes.length?'g':'',[active.map(c=>c.code).join(', '),lowCodes.length?lowCodes.length+' stored/history (low priority)':'',scx.systems?scx.systems+' systems scanned':''].filter(Boolean).join(' · '))}
-    ${tile('Battery',bst?BATT_LABEL[bst]:'—',{ok:'g',charge:'g',fail:'r'}[bst]||'',[bat.soh!=null&&bat.soh!==''&&bat.soh+'% health',batx.soc!=null&&batx.soc!==''&&batx.soc+'% charge',bat.cca&&bat.cca+(bat.rated?' / '+bat.rated:'')+' CCA'].filter(Boolean).join(' · '))}
+    ${tile('Battery',bst?BATT_LABEL[bst]:'—',{ok:'g',charge:'g',retest:'y',fail:'r'}[bst]||'',[bat.soh!=null&&bat.soh!==''&&bat.soh+'% health',batx.soc!=null&&batx.soc!==''&&batx.soc+'% charge',bat.cca&&bat.cca+(bat.rated?' / '+bat.rated:'')+' CCA'].filter(Boolean).join(' · '))}
     ${tile('Tires',minT!=null||oldest!=null?[minT!=null?`Lowest ${minT.toFixed(1)} mm`:'',oldest!=null?`oldest ${ageText(oldest)}`:''].filter(Boolean).join(', '):'—',minT==null&&oldest==null?'':(minT!=null&&minT<3)||(oldest||0)>=8?'r':(minT!=null&&minT<5)||(oldest||0)>=6?'y':'g',oldest!=null?'Limit: 10 years from the DOT date':'')}
     ${tile('Title',noCF?'No Carfax':titleV?esc(titleV):'—',noCF?'o':brandBad?'r':titleV?'g':'',noCF?'Ask the seller for one':brandBad?'Branded title':'')}
   </div></div>
-  <div class="sec"><h2 class="rs">Inspector's summary</h2>${neg.notes.length?`<div class="summary">${notesHTML(neg.notes)}</div>`:'<p class="empty">Write your summary in step 4.</p>'}</div>
-  <div class="sec" id="s-list"><h2 class="rs">What to talk about</h2><p class="legend" style="margin:-4px 0 10px">${listItems(neg).length?`Bring this to the ${who}. Go top to bottom, and get every answer in writing before you sign.`:''}</p>${listHTML(neg,who)}</div>
+  <div class="sec"><h2 class="rs">Inspector's summary</h2><div class="summary"><p class="para">${esc(inspPara(neg))}</p></div></div>
+  <div class="sec" id="s-list"><h2 class="rs">What to talk about</h2><p class="legend" style="margin:-4px 0 10px">${listItems(neg).length?`Bring this to the ${who}. Go top to bottom, and get every answer in writing before you sign.`:''} With any used car, get a Safety Standards Certificate and an aftermarket warranty in writing before you sign.</p>${listHTML(neg,who)}</div>
+  ${(()=>{const pr=profileRows();return pr.length?`<div class="sec" id="s-profile"><h2 class="rs">Car profile</h2><p class="legend" style="margin:-4px 0 10px">From the Carfax. If it's not on paper, assume it didn't happen.</p><dl class="prof">${pr.map(([k,x])=>`<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl></div>`:''})()}
   ${docs.carfax||accidents.length||paint.length?`<div class="sec" id="s-match"><h2 class="rs">Does the Carfax match?</h2><p class="legend" style="margin:-4px 0 10px">We checked the Carfax against the paint readings, the computer scan and the odometer.</p>${matchHTML(carfaxMatch(x,codes,noCF,km,kmNow,sa))}</div>`:''}
   ${bst||docs.scan||codes.length?`<div class="sec" id="s-scan"><h2 class="rs">Battery and computer scan, in plain words</h2><p class="legend" style="margin:-4px 0 10px">What the battery test and the car's computers told us, and whether it matters.${scx.systems?` ${scx.systems} systems scanned.`:''}${scx.mil?` Check engine light ${esc(scx.mil)}.`:''}</p>${scanPlainHTML(codes,{...bat,soc:batx.soc},bst,accidents.length>0,!!(docs.scan||codes.length),noCF)}</div>`:''}
   </section>`;
@@ -1793,7 +1911,7 @@ function render(){try{updateFlow()}catch(e){}
   ${docs.scan||codes.length?`<div class="cexp"><div><b>Active</b>Failing right now.</div><div><b>Permanent</b>Emissions fault the car clears itself only after the repair is proven. Can't be erased with a scanner.</div><div><b>Stored / history / intermittent</b>Happened before, or comes and goes. Not failing now.</div></div>`:''}</div>
 
   ${bst?`<div class="sec" id="s-batt"><h2 class="rs">Battery and charging</h2><div class="batt">
-    <div><span class="k">Result</span><b style="color:${BATT_COL[bst]}">${bst==='fail'?'Failed':'Pass'}</b>${bst==='charge'?'<small>Healthy, needs a charge</small>':bat.result?`<small>${esc(bat.result)}</small>`:''}</div>
+    <div><span class="k">Result</span><b style="color:${BATT_COL[bst]}">${bst==='fail'?'Failed':bst==='retest'?'Weak':'Pass'}</b>${bst==='charge'?'<small>Healthy, needs a charge</small>':bat.result?`<small>${esc(bat.result)}</small>`:''}</div>
     <div><span class="k">Health (SOH)</span><b>${bat.soh!=null&&bat.soh!==''?bat.soh+'%':'—'}</b><small>Fails below ${FAIL_SOH()}%</small></div>
     <div><span class="k">Charge (SOC)</span><b>${batx.soc!=null&&batx.soc!==''?batx.soc+'%':'—'}</b>${bat.voltage?`<small>${esc(bat.voltage)} V resting</small>`:''}</div>
     <div><span class="k">Cold cranking amps</span><b>${bat.cca?bat.cca:'—'}</b>${bat.rated?`<small>Rated ${bat.rated}</small>`:''}</div>
@@ -1810,7 +1928,7 @@ function render(){try{updateFlow()}catch(e){}
 
   const pics=[];const P=(id)=>{if(photos[id])pics.push({src:photos[id],cap:SLOTS.find(x=>x[0]===id)[2].replace(/ \d$/,'')})};
   ['exF','exR','exL','exRt'].forEach(P);under.forEach(u=>pics.push({src:u.src,cap:'Underbody'}));if(photos.seat&&!photos.seatF){photos.seatF=photos.seat;delete photos.seat}if(photos.seatF1&&!photos.seatF){photos.seatF=photos.seatF1;delete photos.seatF1}if(photos.seatR1&&!photos.seatR){photos.seatR=photos.seatR1;delete photos.seatR1}['seatF2','seatR2'].forEach(k=>{if(photos[k]){extras.push({src:photos[k],cap:k==='seatF2'?'Front seats':'Rear seats'});delete photos[k]}});
-  ['eng','vin','odo','seatF','seatR','trunk'].forEach(P);extras.forEach(e=>pics.push({src:e.src,cap:e.cap||'Additional photo'}));
+  SLOTS.slice(4).map(x=>x[0]).forEach(P);extras.forEach(e=>pics.push({src:e.src,cap:e.cap||'Additional photo'}));
   if(pics.length)h+=`<section class="rp" id="s-photos"><h2 class="rs">Photos <span class="k">${pics.length} photos<span class="wnote"> · swipe or use the arrows</span></span></h2>
     <div class="wheel"><div class="wtrack">${pics.map((p,i)=>`<figure data-i="${i}"><img src="${p.src}" alt="${esc(p.cap)}" loading="lazy"><figcaption><b>${i+1}/${pics.length}</b> ${esc(p.cap)}</figcaption></figure>`).join('')}</div>
     <button class="wbtn wprev" type="button" aria-label="Previous photo">‹</button><button class="wbtn wnext" type="button" aria-label="Next photo">›</button>
@@ -1825,7 +1943,7 @@ function render(){try{updateFlow()}catch(e){}
   h+=`<section class="rp brk" id="s-limits"><h2 class="rs">What this report covers</h2>
   <div class="lim-top"><b>The purpose of this inspection</b>To help you avoid scam cars, misrepresented history and unreported damage, and to show you the issues to raise before you buy. It is not a promise that nothing will go wrong with the car.</div>
   <div class="lim">
-    <div><b>Safety certificate and warranty</b>A Safety Standards Certificate and an extended warranty are separate from this inspection. If you get a warranty, read what it covers before you sign.</div>
+    <div><b>Safety certificate and warranty</b>With any used car, get a Safety Standards Certificate and an aftermarket warranty before you sign. Both are separate from this inspection. Read what the warranty covers.</div>
     <div><b>A snapshot in time</b>This report describes the car as we found it on ${esc(date||'the inspection date')}. Its condition can change after the inspection, through use, weather, or the seller's actions.</div>
     <div><b>What we can't see</b>We don't remove parts, panels, wheels or interior trim, and we don't open the engine or transmission. Hidden, internal or intermittent problems may not show up during an inspection.</div>
     <div><b>Not a guarantee</b>This is not a warranty, a Safety Standards Certificate, an appraisal or a promise of future reliability. Only a licensed Motor Vehicle Inspection Station can issue a safety certificate.</div>
@@ -1889,7 +2007,7 @@ const WEB_CSS=`/* story mode (Dec 21 2026): tap-through quick version */
 html.sy-lock,html.sy-lock body{overflow:hidden}
 .sy{position:fixed;inset:0;z-index:1000;background:#08090b;color:#f1efe9;font-family:Inter,system-ui,-apple-system,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .sy[hidden]{display:none}
-.sy::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 50% at 85% 0%,rgba(201,163,91,.18),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(80,100,135,.16),transparent 70%);pointer-events:none}
+.sy::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 50% at 85% 0%,rgba(61,123,250,.18),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(80,100,135,.16),transparent 70%);pointer-events:none}
 .sy-bars{position:absolute;top:calc(12px + env(safe-area-inset-top));left:14px;right:14px;display:flex;gap:4px;z-index:3}
 .sy-bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}.sy-bars b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
 .sy-top{position:absolute;top:calc(24px + env(safe-area-inset-top));left:16px;right:8px;display:flex;justify-content:space-between;align-items:center;z-index:3}
@@ -1903,13 +2021,13 @@ html.sy-lock,html.sy-lock body{overflow:hidden}
 @keyframes syIn{to{opacity:1;transform:none}}
 .sy-k{font:600 11px/1.3 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .sy-h{font:600 40px/1.02 "Inter Tight",Inter,sans-serif;letter-spacing:-.04em;margin:8px 0 0}.sy-h.sm{font-size:32px;line-height:1.08}
-.sy-h em,.sy-res b span{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:transparent;background:var(--gold,linear-gradient(135deg,#ecd49c,#cfa961 48%,#a88140));-webkit-background-clip:text;background-clip:text;padding-right:.08em}
+.sy-h em,.sy-res b span{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:transparent;background:linear-gradient(135deg,#cfe0ff,#8db8ff 45%,#5b93ff);-webkit-background-clip:text;background-clip:text;padding-right:.08em}
 .sy-res b span{font-family:"Inter Tight",Inter,sans-serif;font-style:normal;font-weight:600;letter-spacing:-.03em}
-.sy-hero{height:38vh;max-height:300px;margin:calc(-78px - env(safe-area-inset-top)) -24px 22px;display:flex;align-items:flex-end;justify-content:center;font-size:110px;padding-bottom:18px;background:radial-gradient(120% 80% at 70% 20%,rgba(201,163,91,.32),transparent 60%),linear-gradient(180deg,#2a2d33,#08090b);position:relative}
+.sy-hero{height:38vh;max-height:300px;margin:calc(-78px - env(safe-area-inset-top)) -24px 22px;display:flex;align-items:flex-end;justify-content:center;font-size:110px;padding-bottom:18px;background:radial-gradient(120% 80% at 70% 20%,rgba(61,123,250,.32),transparent 60%),linear-gradient(180deg,#2a2d33,#08090b);position:relative}
 .sy-hero.img{padding:0}.sy-hero img{width:100%;height:100%;object-fit:cover;display:block}.sy-hero.img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,11,.55),transparent 35%,transparent 55%,#08090b)}
 .sy-res{margin-top:18px;padding:16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
 .sy-res b{display:flex;align-items:center;gap:10px;font:600 24px/1.1 "Inter Tight",Inter,sans-serif}
-.sy-res b i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold,#cfa961);color:#16110a;font:700 16px Inter,sans-serif}
+.sy-res b i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold,#3d7bfa);color:#ffffff;font:700 16px Inter,sans-serif}
 .sy-res.bad b i{background:#e5484d;color:#fff}.sy-res.ok b i{background:#3fb871;color:#06120b}
 .sy-res p{margin:8px 0 0;font-size:15px;line-height:1.5;color:rgba(241,239,233,.82)}
 .sy-card>.sy-num{position:absolute;right:20px;top:calc(206px + env(safe-area-inset-top));font:600 96px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.06em;opacity:0;transform:none;animation:none;pointer-events:none}
@@ -1918,11 +2036,12 @@ html.sy-lock,html.sy-lock body{overflow:hidden}
 .sy-tag{align-self:flex-start;font:700 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:8px;margin:14px 0 10px;border:1px solid}
 .sy-tag.fix{background:rgba(240,178,50,.14);color:#f0b232;border-color:rgba(240,178,50,.4)}.sy-tag.off{background:rgba(111,179,224,.14);color:#6fb3e0;border-color:rgba(111,179,224,.4)}.sy-tag.wr{background:rgba(176,140,240,.14);color:#c0a4f5;border-color:rgba(176,140,240,.4)}.sy-tag.bad{background:rgba(229,72,77,.16);color:#ff7a7e;border-color:rgba(229,72,77,.5)}.sy-tag.info{background:rgba(255,255,255,.07);color:rgba(241,239,233,.75);border-color:rgba(255,255,255,.2)}
 .sy-why{font-size:17px;line-height:1.5;color:rgba(241,239,233,.88);margin:0}
-.sy-say{margin-top:auto;padding:16px;border-left:3px solid #cfa961;background:rgba(255,255,255,.05);border-radius:0 16px 16px 0}.sy-say .sy-k{display:block;margin-bottom:8px}.sy-say p{margin:0;font-size:17px;line-height:1.45;font-style:italic}
+.sy-say{margin-top:auto;padding:16px;border-left:3px solid #3d7bfa;background:rgba(255,255,255,.05);border-radius:0 16px 16px 0}.sy-say .sy-k{display:block;margin-bottom:8px}.sy-say p{margin:0;font-size:17px;line-height:1.45;font-style:italic}
+.sy-prof{margin:18px 0 0;display:grid;gap:8px}.sy-prof>div{display:flex;justify-content:space-between;gap:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}.sy-prof dt{font-size:13px;color:rgba(255,255,255,.6)}.sy-prof dd{margin:0;font-size:15px;font-weight:600;text-align:right}
 .sy-ok{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}.sy-ok li{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:14px;background:rgba(79,182,124,.08);border:1px solid rgba(79,182,124,.25);font-size:15px;line-height:1.4}.sy-ok li i{font-style:normal;color:#7ee0a3;font-weight:700}.sy-ok b{font-weight:600}
 .sy-btns{margin-top:auto;display:grid;gap:10px}
 .sy-b{display:block;width:100%;text-align:center;padding:16px;border-radius:999px;font:600 16px Inter,sans-serif;border:0;cursor:pointer;text-decoration:none}
-.sy-b.b1{background:var(--gold,#cfa961);color:#16110a}.sy-b.b2{background:#1f8f55;color:#fff}.sy-b.b3{background:none;border:1px solid rgba(255,255,255,.25);color:#f1efe9}
+.sy-b.b1{background:var(--gold,#3d7bfa);color:#ffffff}.sy-b.b2{background:#1f8f55;color:#fff}.sy-b.b3{background:none;border:1px solid rgba(255,255,255,.25);color:#f1efe9}
 .sy-hint{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:11px;color:rgba(255,255,255,.42);transition:opacity .4s;pointer-events:none}.sy-hint.gone{opacity:0}
 .sy-quick{position:fixed;z-index:60;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(20,21,24,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#f1efe9;font:600 13px Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer}
 .sy-quick[hidden]{display:none}
@@ -1943,12 +2062,12 @@ body.web .wonly{display:block}
 .verdict.in .vl i{animation:pop .6s ease}
 @keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 .abar i{transition:left 1s ease}
-body.web details.appd{margin-top:8px}body.web details.appd summary{cursor:pointer;font:600 13px/1.2 Inter,sans-serif;color:#f0b232;padding:8px 0}
+body.web details.appd{margin-top:8px}body.web details.appd summary{cursor:pointer;font:600 13px/1.2 Inter,sans-serif;color:#8db8ff;padding:8px 0}
 .wcta{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;justify-content:center;padding:10px;background:rgba(15,20,23,.94);border-top:1px solid #2a363d}
-.wcta a{font:600 13px/1 Inter,sans-serif;text-decoration:none;padding:11px 16px;border-radius:999px;color:#111;background:#f0b232}
+.wcta a{font:600 13px/1 Inter,sans-serif;text-decoration:none;padding:11px 16px;border-radius:999px;color:#111;background:#8db8ff}
 .wcta a.wa{background:#25d366}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
-.wcta button{font:600 13px/1 Inter,sans-serif;padding:11px 16px;border-radius:999px;border:1px solid #f0b232;background:transparent;color:#f0b232;cursor:pointer}
+.wcta button{font:600 13px/1 Inter,sans-serif;padding:11px 16px;border-radius:999px;border:1px solid #8db8ff;background:transparent;color:#8db8ff;cursor:pointer}
 @media print{.wnav,.wcta{display:none!important}.rv{opacity:1!important;transform:none!important}body.web{background:var(--r-bg)}}
 @media (max-width:640px){body.web .rhead{flex-direction:column;gap:8px}body.web .rhead .meta{text-align:left}body.web .rhead .bn{font-size:20pt}body.web .rp{padding:22px 16px}body.web .dash{grid-template-columns:1fr 1fr}body.web .vtitle{font-size:24pt}body.web .diag{grid-template-columns:1fr}body.web .batt{grid-template-columns:1fr 1fr!important}}
 /* minimal web layout */
@@ -1956,6 +2075,7 @@ body.web .report{font-size:11.5pt;line-height:1.6}
 body.web .rp{padding:34px 22px}
 body.web h2.rs{font-size:17pt;margin-bottom:6px}
 body.web .sec{margin-top:40px}
+body.web .prof{border-radius:18px;border-color:rgba(255,255,255,.09);background:rgba(255,255,255,.07)}body.web .prof>div{background:#0e1013;padding:14px 16px}@media(max-width:340px){body.web .prof{grid-template-columns:1fr}}
 body.web .vline{font-size:8.5pt;opacity:.8}
 body.web .heroimg{border-radius:14px}
 body.web .verdict{border-radius:14px;border-left-width:0;border-top:4px solid var(--r-accent);padding:20px}
@@ -1992,23 +2112,23 @@ body.web .fc .fh b{font-size:13pt}
 @media print{.wprog{display:none}.wtech details.tsec>summary::after{display:none}}
 /* PREMIUM v1: matches onsite310s.ca (night, champagne gold, glass cards, soft scroll reveals) */
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body.web{--r-bg:#08090b;--r-panel:rgba(255,255,255,.045);--r-panel2:rgba(255,255,255,.07);--r-line:rgba(255,255,255,.09);--r-ink:#f1efe9;--r-muted:rgba(241,239,233,.6);--r-accent:#e7cb8e;--gold:linear-gradient(135deg,#ecd49c 0%,#cfa961 48%,#a88140 100%);--display:"Inter Tight","Inter",system-ui,-apple-system,sans-serif;--serif:"Instrument Serif",Georgia,serif;--ease:cubic-bezier(.16,1,.3,1);background:#08090b;-webkit-font-smoothing:antialiased}
-body.web .report{background:radial-gradient(90% 38% at 85% 0%,rgba(201,163,91,.2),transparent 70%),radial-gradient(70% 30% at 0% 22%,rgba(80,100,135,.14),transparent 70%),#08090b;max-width:760px;font-size:12pt;line-height:1.65}
+body.web{--r-bg:#08090b;--r-panel:rgba(255,255,255,.045);--r-panel2:rgba(255,255,255,.07);--r-line:rgba(255,255,255,.09);--r-ink:#f1efe9;--r-muted:rgba(241,239,233,.6);--r-accent:#8db8ff;--gold:linear-gradient(135deg,#6aa2ff 0%,#2f6bf0 48%,#1d4fd0 100%);--display:"Inter Tight","Inter",system-ui,-apple-system,sans-serif;--serif:"Instrument Serif",Georgia,serif;--ease:cubic-bezier(.16,1,.3,1);background:#08090b;-webkit-font-smoothing:antialiased}
+body.web .report{background:radial-gradient(90% 38% at 85% 0%,rgba(61,123,250,.2),transparent 70%),radial-gradient(70% 30% at 0% 22%,rgba(80,100,135,.14),transparent 70%),#08090b;max-width:760px;font-size:12pt;line-height:1.65}
 body.web .rp{padding:40px 22px}
 body.web .rp+.rp{border-top:0}
 /* headings: sentence case, tight, one serif gold word */
 body.web h2.rs,body.web .vtitle,body.web .verdict .vl,body.web .fc .fh b,body.web .bands b,body.web .bands6 b,body.web .t2 .th b,body.web .verdict h3{font-family:var(--display);text-transform:none;letter-spacing:-.025em;font-weight:600}
 body.web h2.rs{font-size:25pt;line-height:1.08;letter-spacing:-.035em;margin-bottom:10px}
-body.web h2.rs em,body.web .vtitle em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:transparent;background:var(--gold);-webkit-background-clip:text;background-clip:text;padding-right:.08em}
+body.web h2.rs em,body.web .vtitle em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:transparent;background:linear-gradient(135deg,#cfe0ff,#8db8ff 45%,#5b93ff);-webkit-background-clip:text;background-clip:text;padding-right:.08em}
 body.web .wlead{font-size:11.5pt;line-height:1.7}
 /* header */
 body.web .rhead{border-bottom:0;padding-bottom:22px;margin-bottom:26px;position:relative}
-body.web .rhead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,#e7cb8e,rgba(231,203,142,.15) 60%,transparent);transform-origin:0 50%;animation:wline 1.6s var(--ease) .3s both}
+body.web .rhead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,#8db8ff,rgba(141,184,255,.15) 60%,transparent);transform-origin:0 50%;animation:wline 1.6s var(--ease) .3s both}
 @keyframes wline{from{transform:scaleX(0)}to{transform:none}}
 body.web .rhead .bn{font:700 22pt/1 var(--display);letter-spacing:-.02em}
-body.web .rhead .bn small{font:500 10pt/1 var(--mono);letter-spacing:.14em;color:#e7cb8e}
+body.web .rhead .bn small{font:500 10pt/1 var(--mono);letter-spacing:.14em;color:#8db8ff}
 body.web .rhead .sub,body.web .verdict .vk{letter-spacing:.14em}body.web .rhead .meta{letter-spacing:0}
-body.web .rhead .sub{color:#e7cb8e;opacity:.85}
+body.web .rhead .sub{color:#8db8ff;opacity:.85}
 body.web .vtitle{font-size:34pt;line-height:1;letter-spacing:-.045em;margin:8px 0 10px}
 body.web .rhead,body.web .vtitle,body.web .vline{animation:wup 1.1s var(--ease) both}
 body.web .vtitle{animation-delay:.12s}body.web .vline{animation-delay:.22s}
@@ -2017,13 +2137,13 @@ body.web .vtitle{animation-delay:.12s}body.web .vline{animation-delay:.22s}
 body.web .verdict,body.web .fc,body.web .wsteps li,body.web .t2,body.web .bands6>div,body.web .flow div,body.web .whow{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);border-radius:24px;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 40px 70px -45px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08)}
 body.web .fc,body.web .t2,body.web .bands6>div{border-left:1px solid rgba(255,255,255,.09)!important;border-radius:20px}
 body.web .verdict{border-top:1px solid rgba(255,255,255,.1);padding:26px 22px;overflow:hidden}
-body.web .verdict::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,var(--vc,#e7cb8e),transparent 40%,transparent 70%,rgba(231,203,142,.25));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-body.web .verdict::after{content:"";position:absolute;right:-30%;top:-50%;width:80%;height:110%;background:radial-gradient(closest-side,var(--vg,rgba(201,163,91,.22)),transparent);pointer-events:none}
+body.web .verdict::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,var(--vc,#8db8ff),transparent 40%,transparent 70%,rgba(141,184,255,.25));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+body.web .verdict::after{content:"";position:absolute;right:-30%;top:-50%;width:80%;height:110%;background:radial-gradient(closest-side,var(--vg,rgba(61,123,250,.22)),transparent);pointer-events:none}
 body.web .verdict.yes{--vc:#7ee0a3;--vg:rgba(79,182,124,.2)}body.web .verdict.no{--vc:#ff7a70;--vg:rgba(226,87,79,.2)}
 body.web .verdict .vl{font-size:22pt;line-height:1.05;letter-spacing:-.035em}
 body.web .verdict .vl i{width:40px;height:40px;font-size:17pt;animation:none}
-body.web .verdict.fix .vl{color:transparent;background:var(--gold);-webkit-background-clip:text;background-clip:text}
-body.web .verdict.fix .vl i{background:var(--gold);color:#16110a}
+body.web .verdict.fix .vl{color:transparent;background:linear-gradient(135deg,#cfe0ff,#8db8ff 45%,#5b93ff);-webkit-background-clip:text;background-clip:text}
+body.web .verdict.fix .vl i{background:var(--gold);color:#ffffff}
 body.web .verdict.in .vl i{animation:wpop .9s var(--ease) .15s both}
 @keyframes wpop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
 body.web .verdict p,body.web .verdict .vnote{font-size:11pt;line-height:1.7}
@@ -2034,9 +2154,9 @@ body.web .fc .fs,body.web .pill,body.web .bands6 .bn{border-radius:999px;padding
 body.web .fc p{font-size:11pt;line-height:1.65;color:rgba(241,239,233,.82)}
 body.web .heroimg{border-radius:24px;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
 body.web .wsteps li{border-radius:20px;padding:18px}
-body.web .wsteps li::before{background:var(--gold);color:#16110a;font:600 12pt/1 var(--display);box-shadow:0 10px 24px -8px rgba(201,163,91,.75)}
-body.web .whow{border-color:rgba(231,203,142,.35)}
-body.web .whow b{color:#e7cb8e}
+body.web .wsteps li::before{background:var(--gold);color:#ffffff;font:600 12pt/1 var(--display);box-shadow:0 10px 24px -8px rgba(61,123,250,.75)}
+body.web .whow{border-color:rgba(141,184,255,.35)}
+body.web .whow b{color:#8db8ff}
 body.web .dash,body.web .bands{border-radius:20px;border-color:rgba(255,255,255,.09);background:rgba(255,255,255,.06)}
 body.web .dash>div,body.web .bands div{background:#0e1013}
 body.web table.ft th{letter-spacing:.14em}
@@ -2052,34 +2172,34 @@ body.web h3,body.web .grp{letter-spacing:.14em}
 /* folded technical details */
 body.web .wtech details.tsec{border-color:rgba(255,255,255,.08)}
 body.web .wtech details.tsec>summary{padding:20px 38px 20px 0}
-body.web .wtech details.tsec>summary::after{border-color:#e7cb8e;transition:transform .5s var(--ease)}
+body.web .wtech details.tsec>summary::after{border-color:#8db8ff;transition:transform .5s var(--ease)}
 body.web .wtech .tt{font:600 14pt/1.2 var(--display);letter-spacing:-.02em}
 body.web .wtech details[open]>.tbody{animation:tfade .7s var(--ease)}
 /* top nav: glass with gold active pill */
 .wnav{background:rgba(8,9,11,.6);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.07);padding:10px 16px;gap:8px}
 .wnav a{font:500 13px/1 var(--body,Inter),sans-serif;color:rgba(241,239,233,.72);border-color:rgba(255,255,255,.12);padding:9px 14px;transition:background-color .4s var(--ease),color .4s,border-color .4s}
-.wnav a.on{background:var(--gold);color:#16110a;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.wnav a.on{background:var(--gold);color:#ffffff;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
 .wnav a.v-no,.wnav a.v-fix,.wnav a.v-yes{border-color:rgba(255,255,255,.12)}
-.wnav a.v-no::before,.wnav a.v-fix::before,.wnav a.v-yes::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px;background:#e7cb8e}
+.wnav a.v-no::before,.wnav a.v-fix::before,.wnav a.v-yes::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px;background:#8db8ff}
 .wnav a.v-no::before{background:#ff7a70}.wnav a.v-yes::before{background:#7ee0a3}
 .wprog{height:2px;background:var(--gold);z-index:9}
 /* bottom bar: compact glass */
 .wcta{background:rgba(8,9,11,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(255,255,255,.07);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));gap:8px}
 .wcta a,.wcta button{flex:0 1 auto;min-width:0;font:600 13px/1.15 var(--body,Inter),sans-serif;padding:12px 16px;border-radius:999px;white-space:nowrap;transition:transform .4s var(--ease)}
 .wcta a:active,.wcta button:active{transform:scale(.96)}
-.wcta a{background:var(--gold);color:#16110a;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.wcta a{background:var(--gold);color:#ffffff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
 .wcta a.wa{background:rgba(37,211,102,.14);color:#7ee0a3;border:1px solid rgba(37,211,102,.35)}
 .wcta button{border-color:rgba(255,255,255,.2);color:#f1efe9}
 /* thank-you cards */
 body.web .thx>div{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-left:1px solid rgba(255,255,255,.09);border-radius:24px;padding:24px 22px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));gap:10px}
-body.web .thx .k{letter-spacing:.14em;color:#e7cb8e}
+body.web .thx .k{letter-spacing:.14em;color:#8db8ff}
 body.web .thx b{font-family:var(--display);text-transform:none;letter-spacing:-.035em;font-weight:600}
-body.web .thx-code{background:radial-gradient(80% 90% at 100% 0%,rgba(201,163,91,.28),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02))!important;border-color:rgba(231,203,142,.4)!important}
+body.web .thx-code{background:radial-gradient(80% 90% at 100% 0%,rgba(61,123,250,.28),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02))!important;border-color:rgba(141,184,255,.4)!important}
 body.web .thx-code b{font-size:30pt;color:transparent;background:var(--gold);-webkit-background-clip:text;background-clip:text}
 body.web .thx-rev b{font-size:16pt;color:#f1efe9}
-body.web .codebox .cv{border-radius:16px;border:1px dashed rgba(231,203,142,.7);color:#f1efe9;background:rgba(231,203,142,.06)}
+body.web .codebox .cv{border-radius:16px;border:1px dashed rgba(141,184,255,.7);color:#f1efe9;background:rgba(141,184,255,.06)}
 body.web .codebox .cp,body.web .revbtn{border-radius:999px!important}
-body.web .revbtn{background:var(--gold)!important;color:#16110a!important;border:0!important}
+body.web .revbtn{background:var(--gold)!important;color:#ffffff!important;border:0!important}
 /* reveal: rise, unblur, staggered by JS */
 .rv{opacity:0;transform:translateY(30px);filter:blur(4px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:var(--rd,0s)}
 .rv.in{opacity:1;transform:none;filter:none}
@@ -2126,12 +2246,13 @@ function webSimplify(r,private_){
 /* Story mode (Nigel, Dec 21 2026): a short tap-through version at the top of the web report, like a phone story.
    One card per thing to talk about, then the good, then the next step. Plain HTML and CSS built from the report data: no video, no AI. */
 function storyIcon(i){const t=(i.title||'')+' '+(i.why||''),k=String(i.key||'');
-  const T=[[/seat|interior|upholster|carpet|headliner/i,'💺'],[/\bkey|fob/i,'🔑'],[/light|lamp|bulb/i,'💡'],[/paper|title|lien|ownership|registration/i,'📄'],[/body|paint|bumper|filler|dent|scratch|panel/i,'🎨'],[/windshield|glass|window/i,'🪟']];
+  const T=[[/safety|certificate|\bSSC\b/i,'📋'],[/compressor|sealant|repair kit|spare/i,'🧰'],[/seat|interior|upholster|carpet|headliner/i,'💺'],[/\bkey|fob/i,'🔑'],[/light|lamp|bulb/i,'💡'],[/paper|title|lien|ownership|registration/i,'📄'],[/body|paint|bumper|filler|dent|scratch|panel/i,'🎨'],[/windshield|glass|window/i,'🪟']];
   for(const [re,ic] of T)if(re.test(i.title||''))return ic;
   const K=[[/^battery/,'🔋'],[/^charg/,'⚡'],[/^tire/,'🛞'],[/^brake/,'🛑'],[/^codes?\b|^code:/,'⚙️'],[/^leak/,'💧'],[/^susp|^steer/,'🔧'],[/^service|^maint/,'🧾'],[/^rust/,'🟤'],[/^glass/,'🪟'],[/^ac\b|^a\/c|^hvac/,'❄️'],[/^engine|^trans/,'⚙️'],[/^body|^paint|^accident|^repaint/,'🎨'],[/^title|^lien|^odo/,'📄']];
   for(const [re,ic] of K)if(re.test(k))return ic;
   for(const [re,ic] of T)if(re.test(t))return ic;
   return '🔎'}
+function storyWhy(t){const ss=String(t).split(/(?<=[.!?])\s+/);let out='';for(const x of ss){if(out&&(out+' '+x).length>200)break;out=(out?out+' ':'')+x;if(out.length>140)break}return out}
 function storyHTML(neg,o){
   const L=listItems(neg||{walk:[],fix:[],aware:[],good:[]}),n=L.length,bad=L.some(x=>x.t[1]==='bad'),good=((neg&&neg.good)||[]).slice(0,5);
   const words=String(o.veh||'Your car').trim().split(/\s+/),last=words.pop(),vh=(words.length?esc(words.join(' '))+' ':'')+`<em>${esc(last)}</em>`;
@@ -2139,10 +2260,12 @@ function storyHTML(neg,o){
   const cards=[];
   cards.push([5500,'ONSITE 310S',`<div class="sy-hero${o.img?' img':''}">${o.img?`<img src="${o.img}" alt="">`:'<span>🚙</span>'}</div>${meta?`<span class="sy-k">${meta}</span>`:''}<h1 class="sy-h">${vh}</h1>
     <div class="sy-res${bad?' bad':n?'':' ok'}"><b><i>${n?'!':'✓'}</i><span>${n?`${n} thing${n>1?'s':''} to talk about`:'Nothing major to talk about'}</span></b><p>${n?`${bad?'Including a serious concern. ':''}Tap through. Each card shows what we found and what to say to the ${o.who}.`:`We didn't find anything that needs fixing. Tap to see what checked out.`}</p></div>`]);
+  {const keep=/^(Owners on record|Previous use|Imported|Accidents on record|Service records|Title|Open recalls)$/,pr=(o.prof||[]).filter(([k])=>keep.test(k)).slice(0,6);
+   if(pr.length>=3)cards.push([7000,'THE CAR',`<span class="sy-k">From the Carfax</span><h1 class="sy-h">Car <em>profile</em></h1><dl class="sy-prof">${pr.map(([k,x])=>`<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>`])}
   L.forEach(({i,t},k)=>{const len=String(i.why||'').length+String(i.say||'').length;
-    cards.push([Math.min(11000,5000+len*30),`${k+1} OF ${n}`,`<div class="sy-num">${k+1}</div><div class="sy-ic">${storyIcon(i)}</div><span class="sy-k">Talk about</span><h1 class="sy-h sm">${esc(i.title)}</h1><span class="sy-tag ${t[1]}">${esc(t[0])}</span>${i.why?`<p class="sy-why">${esc(i.why)}</p>`:''}${i.say?`<div class="sy-say"><span class="sy-k">Say this</span><p>"${esc(i.say)}"</p></div>`:''}`])});
+    cards.push([Math.min(11000,5000+len*30),`${k+1} OF ${n}`,`<div class="sy-num">${k+1}</div><div class="sy-ic">${storyIcon(i)}</div><span class="sy-k">Talk about</span><h1 class="sy-h sm">${esc(i.title)}</h1><span class="sy-tag ${t[1]}">${esc(t[0])}</span>${i.why?`<p class="sy-why">${esc(storyWhy(i.why))}</p>`:''}${i.say?`<div class="sy-say"><span class="sy-k">Say this</span><p>"${esc(i.say)}"</p></div>`:''}`])});
   if(good.length)cards.push([6000,'THE GOOD',`<span class="sy-k">What checked out</span><h1 class="sy-h">The <em>good</em></h1><ul class="sy-ok">${good.map(g=>{const t=String(g.title||''),x=String(g.text||''),dup=t&&x.toLowerCase().startsWith(t.toLowerCase());return `<li><i>✓</i><span>${t&&!dup?`<b>${esc(t)}</b> `:''}${esc(x)}</span></li>`}).join('')}</ul>`]);
-  cards.push([60000,'NEXT',`<span class="sy-k">You're ready</span><h1 class="sy-h">Bring this to the <em>${o.who}</em></h1><p class="sy-why">${n?`Go through the ${n>1?n+' points':'point'}, and get every answer in writing before you sign.`:'Get every promise in writing before you sign.'} The decision is yours.</p>
+  cards.push([60000,'NEXT',`<span class="sy-k">You're ready</span><h1 class="sy-h">Bring this to the <em>${o.who}</em></h1><p class="sy-why">${n?`Go through the ${n>1?n+' points':'point'}, and get every answer in writing before you sign.`:'Get every promise in writing before you sign.'} The decision is yours.</p><p class="sy-why" style="margin-top:14px"><b>With any used car:</b> get a Safety Standards Certificate and an aftermarket warranty, in writing, before you sign.</p>
     <div class="sy-btns"><button type="button" class="sy-b b1" data-sy="close">See the full report</button>${o.waN?`<a class="sy-b b2" href="https://wa.me/${o.waN}?text=${encodeURIComponent('Hi Nigel, I have a question about my inspection report'+(o.veh?' for the '+o.veh:''))}">Questions? WhatsApp Nigel</a>`:''}<button type="button" class="sy-b b3" data-sy="again">↻ Watch again</button></div>`]);
   return `<div id="story" class="sy" hidden role="dialog" aria-modal="true" aria-label="Quick version of your report"><div class="sy-bars">${cards.map(()=>'<i><b></b></i>').join('')}</div><div class="sy-top"><span class="sy-lab">ONSITE 310S</span><button type="button" class="sy-x" data-sy="close" aria-label="Close">✕</button></div>${cards.map(([ms,lab,h])=>`<section class="sy-card" data-t="${ms}" data-lab="${esc(lab)}">${h}</section>`).join('')}<div class="sy-hint">Tap to continue · hold to pause</div></div><button type="button" class="sy-quick" hidden>▶ Quick version</button>`}
 /* runs inside the customer's page (stringified into the web report) */
@@ -2178,7 +2301,7 @@ async function buildWebHTML(){
   const nav=`<nav class="wnav">${links.map(([id,l,c])=>`<a href="#${id}"${c?` class="${c}"`:''}>${l}</a>`).join('')}</nav>`;
   const wa=String(v('bizPhone')).replace(/\D/g,'');const waN=wa.length===10?'1'+wa:wa;
   const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
-  const himg=r.querySelector('img.heroimg');const story=storyHTML(window._neg,{veh,date:v('date')?new Date(v('date')+'T12:00').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'}):'',km:num(v('kmNow'))||num(v('km')),img:himg?himg.getAttribute('src'):'',who:v('seller')==='private'?'seller':'dealer',waN});
+  const himg=r.querySelector('img.heroimg');const story=storyHTML(window._neg,{prof:profileRows(),veh,date:v('date')?new Date(v('date')+'T12:00').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'}):'',km:num(v('kmNow')),img:himg?himg.getAttribute('src'):'',who:v('seller')==='private'?'seller':'dealer',waN});
   const html=`<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)}</title><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="Pre-purchase inspection report by OnSite 310S Inc."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap"><style>${css}\n${WEB_CSS}</style></head><body class="web">${story}${nav}${r.outerHTML}<div class="wcta">${waN?`<a class="wa" href="https://wa.me/${waN}?text=${encodeURIComponent('Hi Nigel, I have a question about my inspection report for the '+veh)}">WhatsApp me</a>`:''}<button type="button" id="wPdf">Save PDF</button><a href="https://${esc(v('bizWeb'))}">Book again</a></div><script>${initWheels.toString()};${initWeb.toString()};${initStory.toString()};var R=document.querySelector('.report');initWheels(R);initWeb(document.body);initStory(document);function prep(){document.querySelectorAll('details').forEach(function(d){d.open=true});document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})}window.addEventListener('beforeprint',prep);document.getElementById('wPdf').onclick=function(){prep();setTimeout(function(){window.print()},300)};if(/[?&]print=1/.test(location.search)){var go=function(){prep();setTimeout(function(){window.print()},700)};if(document.readyState==='complete')go();else window.addEventListener('load',go)}<\/script></body></html>`;
   return {html,title,veh};
 }
@@ -2199,7 +2322,7 @@ function histGet(){try{return JSON.parse(localStorage.getItem('onsite310s-report
 function histPut(e){const h=histGet().filter(x=>x.slug!==e.slug);h.unshift(e);try{localStorage.setItem('onsite310s-reports',JSON.stringify(h.slice(0,500)))}catch(err){}}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function ghFetch(url,opt,tries=3){let last;for(let i=0;i<tries;i++){try{const r=await fetch(url,opt);if(r.status>=500&&i<tries-1){await sleep(1500*(i+1));continue}return r}catch(e){last=e;await sleep(2000*(i+1))}}throw new Error('No connection to GitHub. Check your signal and tap Send report again. ('+((last&&last.message)||'network')+')')}
-function pubShow(t,p,url,live){$('pubm').hidden=false;pubFallback(false);$('pubT').textContent=t;$('pubP').textContent=p||'';$('pubUrl').hidden=!url;$('pubUrl').value=url||'';
+function pubShow(t,p,url,live){$('pubm').hidden=false;pubFallback(false);{const g=$('pubGal');if(g)g.style.display=live?'':'none'}$('pubT').textContent=t;$('pubP').textContent=p||'';$('pubUrl').hidden=!url;$('pubUrl').value=url||'';
   const show=!!url&&live!==false;document.querySelector('.pubb').style.display='flex';['pubWa','pubCopy','pubPdf','pubOpen','pubShare'].forEach(id=>{const el=$(id);if(el)el.style.display=show?'':'none'});
   if(show){const veh=vehName();$('pubWa').href=waHref(url,veh,v('client'),v('clientPhone'));$('pubWa').textContent=waNum(v('clientPhone'))?'Send to '+(String(v('client')).trim().split(/\s+/)[0]||'customer')+' on WhatsApp':'Send on WhatsApp';$('pubOpen').href=url;$('pubPdf').href=pdfHref(url);$('pubShare').hidden=!navigator.share;$('pubUnlock').style.display=pub.locked&&!pub.paid&&pub.url===url?'':'none';$('pubUnlock').textContent='Unlock (e-Transfer received)';$('pubUnlock').onclick=async()=>{const b=$('pubUnlock');b.textContent='Unlocking…';try{await srvUnlock(pub.slug);pub.paid=true;saveLocal();b.textContent='Unlocked ✓';$('pubP').textContent='Unlocked ✓ The customer can open the full report on the same link now.'}catch(e){b.textContent='Unlock (e-Transfer received)';$('pubP').textContent=e.message}};$('pubShare').onclick=()=>navigator.share({title:'Inspection report'+(veh?': '+veh:''),text:sendText(url,veh,v('client')).replace(url,'').trim(),url}).catch(()=>{})}}
 function pubBar(f){const b=$('pubBar');if(f==null){b.hidden=true;return}b.hidden=false;b.firstElementChild.style.width=Math.round(f*100)+'%'}
@@ -2211,6 +2334,8 @@ async function srvFetch(url,opt,tries=3){let last;for(let i=0;i<tries;i++){try{c
 async function srvUnlock(slug){let pin=srvPin();if(!pin){pin=(prompt('Enter your report PIN')||'').trim();if(!pin)throw new Error('PIN needed to unlock.');srvPinSet(pin)}
   const r=await srvFetch(srvBase()+'/api/unlock/'+slug,{method:'POST',headers:{'X-PIN':pin}});if(r.status===401){srvPinSet('');throw new Error('Wrong PIN. Try again.')}if(!r.ok)throw new Error('Could not unlock (server error '+r.status+'). Try again.');
   const h=histGet().map(e=>e.slug===slug?{...e,paid:true}:e);try{localStorage.setItem('onsite310s-reports',JSON.stringify(h))}catch(e){}return true}
+let retryT=null,retryN=0;const RETRY_MAX=40,RETRY_MS=15000;
+addEventListener('online',()=>{if(retryT){clearTimeout(retryT);retryT=null;if(!publishing)publishSrv()}});
 async function publishSrv(){
   const base=srvBase();let pin=srvPin();
   if(!pin){pin=(prompt('Enter your report PIN (asked once on this phone)')||'').trim();if(!pin){pubShow('PIN needed','Tap Send report and enter your PIN, or tap Send as a file.');pubBar(null);pubFallback(true);return}srvPinSet(pin)}
@@ -2228,8 +2353,13 @@ async function publishSrv(){
     if(!r.ok||!d.url)throw new Error((d.error||('Server error '+r.status+'.'))+' Tap Send report to try again.');
     pub.url=d.url;pub.sent=new Date().toISOString();pub.locked=!!d.locked;pub.paid=!!d.paid;saveLocal();try{bookingSent(d.url)}catch(e){}
     histPut({slug:pub.slug,url:pub.url,veh,client:v('client'),phone:v('clientPhone'),date:v('date'),ts:Date.now(),locked:pub.locked,paid:pub.paid});
-    pubBar(1);pubShow(wasUpdate?'Updated and live ✓':'Live ✓ Ready to send',(wasUpdate?'Same link as before, now with your changes. ':'')+(pub.locked&&!pub.paid?'Locked until paid: card payments unlock it by themselves. When an e-Transfer comes in, tap Unlock. ':'')+'Send it on WhatsApp, or copy it.',pub.url);
-  }catch(e){pubBar(null);setTimeout(()=>pubFallback(true),0);pubShow('Could not send yet',(e.message||String(e))+' Your report is still saved here.')}
+    clearTimeout(retryT);retryT=null;retryN=0;
+    pubBar(1);pubShow(wasUpdate?'Updated and live ✓':'Live ✓ Ready to send',(wasUpdate?'Same link as before, now with your changes. ':'')+(pub.locked&&!pub.paid?'Locked until paid: card payments unlock it by themselves. When an e-Transfer comes in, tap Unlock. ':'')+'Saved on the server. Send it on WhatsApp, or copy it.',pub.url);setTimeout(()=>pubFallback(true,true),0);
+  }catch(e){pubBar(null);setTimeout(()=>pubFallback(true),0);const msg=e.message||String(e);
+    /* no signal or a server hiccup: keep trying by itself (Dec 27 2026) */
+    if(/No connection|Server error 5|Failed to fetch|network/i.test(msg)&&retryN<RETRY_MAX){retryN++;clearTimeout(retryT);retryT=setTimeout(()=>{retryT=null;if(!publishing)publishSrv()},RETRY_MS);
+      pubShow('No signal right now','It will send by itself as soon as you have signal (try '+retryN+' of '+RETRY_MAX+'). Keep the app open. Your report is saved on this phone.')}
+    else pubShow('Could not send yet',msg+' Your report is still saved here.')}
   finally{publishing=false;$('pubBtn').disabled=false}
 }
 async function publishWeb(){
@@ -2288,7 +2418,7 @@ $('histGh').onclick=async()=>{if(srvBase()){let pin=srvPin();if(!pin){pin=(promp
     dirs.reverse().forEach(d=>{if(have.has(d.name))return;const veh=d.name.replace(/-[a-z0-9]{6}$/,'').replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());const h=histGet();h.push({slug:d.name,url:`${base}/${d.name}/`,veh,gh:true,ts:0});try{localStorage.setItem('onsite310s-reports',JSON.stringify(h))}catch(e){}n++});
     $('histMsg').textContent=n?`Added ${n} older report${n>1?'s':''} from GitHub.`:'Everything on GitHub is already in your list.';histRender()}
   catch(e){$('histMsg').textContent=e.message||String(e)}};
-$('pubBtn').onclick=publishWeb;
+$('pubBtn').onclick=()=>{clearTimeout(retryT);retryT=null;retryN=0;publishWeb()};
 /* ---------- Claude (through the report server) ---------- */
 const AI_MODEL='claude-opus-5-5',AI_BETA='server-side-fallback-2026-07-01';
 const fileB64=f=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=rej;fr.readAsDataURL(f)});
@@ -2340,6 +2470,7 @@ function cSync(){document.querySelectorAll('.cseg').forEach(seg=>{const k=v(seg.
   const ca=v('nOverall').trim();$('custAsk').hidden=!ca;$('custAsk').textContent=ca}
 document.querySelectorAll('.cseg button').forEach(b=>b.onclick=()=>{$(b.parentNode.dataset.for).value=b.dataset.k;cSync();cBuild();schedule()});
 ['c1','c2','c3','c4','c5','cOverall','cGood'].forEach(id=>$(id).addEventListener('input',()=>{cBuild();schedule()}));
+$('cDrive').addEventListener('change',()=>schedule());
 /* Optional AI write-up (Dec 21 2026): sends only the boxes and what the app already read from the PDFs (text, no files). The report server picks the AI and keeps the instructions private. */
 function aiFacts(){const neg=window._neg||{},KIND={fix:'Ask to fix',money:'Money off',major:'Serious',aware:'Good to know'};
   const L=neg.items?listItems(neg).filter(({i})=>i.src!=='you'):[];const mine=[];
@@ -2370,7 +2501,7 @@ $('cAdd').onclick=()=>{for(let i=4;i<=C_N;i++){const r=$('cr'+i);if(r.hidden){r.
 $('pubClose').onclick=()=>$('pubm').hidden=true;
 $('pubCopy').onclick=()=>{const u=$('pubUrl').value;try{navigator.clipboard.writeText(u).then(()=>$('pubCopy').textContent='Copied',()=>{$('pubUrl').select()})}catch(e){$('pubUrl').select()}setTimeout(()=>$('pubCopy').textContent='Copy link',1600)};
 
-function pubFallback(on){const b=$('pubFile');if(b)b.style.display=on?'':'none'}
+function pubFallback(on,backup){const b=$('pubFile');if(!b)return;b.style.display=on?'':'none';b.textContent=backup?'Backup: send as a file':'Send as a file instead'}
 async function sendAsFile(){const b=$('pubFile');const old=b.textContent;b.disabled=true;b.textContent='Building…';
   try{const built=await buildWebHTML();const veh=built.veh||'';const name=(slugify(veh||'report')||'report')+'-inspection-report.html';
     const file=new File([built.html],name,{type:'text/html'});const who=String(v('client')||'').trim().split(/\s+/)[0];
@@ -2409,6 +2540,30 @@ function dealHTML(ask,mkt,deal){
   ${deal?`<div class="dbar">${bands.map(([c,l])=>`<span class="${c}${deal.cls===c?' on':''}">${l}</span>`).join('')}<i style="left:${pos}%"></i></div><p class="legend">Price rating compares the asking price with the market value of comparable listings: 10%+ below is a great deal, 5–10% below good, within 5% fair, 5–10% above high, 10%+ above overpriced. It does not account for the issues in this report.</p>`:''}`;
 }
 const labelled=t=>{const m=String(t).match(/^([^:]{2,45}):\s+(.+)$/);return m?`<b>${esc(m[1])}</b> ${esc(m[2])}`:esc(t)};
+/* One-paragraph summary (Nigel, Dec 27 2026): what was checked on this car, what we found, what checked out. Built from the boxes and the PDFs, no AI.
+   Only checks that were actually done on this car are named (from the PDFs loaded and the test drive tick). */
+function inspPara(neg){
+  const lc=t=>String(t||'').replace(/\s*\([PBCU][0-9A-F]{4,6}[^)]*\)\s*/g,' ').replace(/[.\s]+$/,'').trim().replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase());
+  const own=(neg.notes||[]).map(n=>n.text.replace(/^[-*•·–>]\s*/,'').trim()).filter(Boolean).map(t=>/[.!?]$/.test(t)?t:t+'.').join(' ');
+  const did=[];const drove=!$('cDrive')||$('cDrive').checked;
+  if(docs.scan)did.push('a full system scan (body and safety systems too)');
+  if(docs.battery)did.push('a battery and charging system test');
+  if(docs.paint)did.push('a paint check on every metal panel');
+  if(docs.carfax)did.push('a Carfax review for accidents and missing service');
+  if(v('vin')&&num(v('kmNow')))did.push('a VIN and odometer check');
+  const join=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+  let p=own?own+' ':'';
+  if(drove)p+='We test drove the car first so every module was running. ';
+  if(did.length)p+=(drove?'Then we did ':'We did ')+join(did)+'. ';
+  const L=listItems(neg);
+  const names=L.map(({i})=>{const w=String(i.why||'').split(/(?<=\.)\s/)[0];return lc(String(i.src==='you'&&w&&w.length<70?w:i.title).split(/,\s|;\s|\.\s/)[0])});
+  if(L.length){const show=names.slice(0,4);if(names.length>4)show.push(`${names.length-4} more`);
+    p+=`We found ${L.length===1?'one thing':L.length+' things'} to talk about with the ${v('seller')==='private'?'seller':'dealer'}: ${join(show)}. `}
+  else p+='We didn\'t find anything that needs fixing at the time of the inspection. ';
+  const G=neg.good||[],g=G.filter(x=>x.title).map(x=>lc(x.title)).slice(0,4),gt=G.filter(x=>!x.title&&x.text).map(x=>String(x.text).trim().replace(/([^.!?])$/,'$1.')).slice(0,2);
+  if(gt.length)p+=gt.join(' ')+' ';
+  if(g.length)p+=`${join(g).replace(/^./,c=>c.toUpperCase())} checked out fine.`;
+  return p.trim()}
 function notesHTML(notes){let h='',list=[];const flush=()=>{if(list.length){h+='<ul class="nlist">'+list.map(t=>`<li>${labelled(t)}</li>`).join('')+'</ul>';list=[]}};
   notes.forEach(n=>{if(n.bullet)list.push(n.text);else{flush();h+=`<p>${esc(n.text)}</p>`}});flush();return h}
 
@@ -2428,6 +2583,33 @@ $('webBtn').onclick=async()=>{const {html,title}=await buildWebHTML();
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=(title.replace(/[^\w -]+/g,'').replace(/\s+/g,'-')||'OnSite-report')+'.html';document.body.appendChild(a);a.click();a.remove();
 };
 $('printBtn').onclick=()=>{const standalone=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(standalone&&pub.url){window.open(pdfHref(pub.url),'_blank');return}const veh=[v('year'),v('make'),v('model')].filter(Boolean).join(' ');const old=document.title;document.title=('OnSite 310S Inc. Inspection - '+veh+(v('client')?' - '+v('client'):'')).trim();window.print();setTimeout(()=>document.title=old,500)};
+/* Gallery (Nigel, Dec 27 2026): post a clean card of this car to the website's Recent inspections. Report server /api/showcase (PIN). */
+let galPick='';
+const galClean=t=>String(t||'').replace(/\$\s?[\d,.]+/g,'').replace(/\b[A-HJ-NPR-Z0-9]{17}\b/g,'').replace(/\s{2,}/g,' ').trim();
+function galOpen(){render();const neg=window._neg||{walk:[],fix:[],aware:[],good:[]};
+  const ids=['exL','exRt','exR','exF'].filter(id=>photos[id]);galPick=pub.galPic&&photos[pub.galPic]?pub.galPic:ids[0]||'';
+  $('galPics').innerHTML=ids.map(id=>`<button type="button" data-id="${id}" class="${id===galPick?'on':''}"><img src="${photos[id]}" alt="${esc(SLOTS.find(x=>x[0]===id)[2])}"></button>`).join('')||'<p class="hint" style="grid-column:1/-1;margin:0">No outside photos yet. The card will post without a photo.</p>';
+  $('galPics').querySelectorAll('button').forEach(b=>b.onclick=()=>{galPick=b.dataset.id;$('galPics').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+  const km=num(v('kmNow'))||num(v('km'));
+  $('galCar').value=pub.galCar||[v('year'),v('make'),v('model')].filter(Boolean).join(' ');$('galKm').value=pub.galKm||(km?km.toLocaleString('en-CA')+' km':'');$('galArea').value=pub.galArea||'';
+  const pts=listItems(neg).map(({i})=>{const w=String(i.why||'').split(/(?<=\.)\s/)[0];return galClean(String(i.src==='you'&&w&&w.length<70?w:i.title).replace(/\s*\([PBCU][0-9A-F]{4,6}[^)]*\)\s*/g,' ').replace(/[.\s]+$/,''))}).filter(Boolean).slice(0,4);
+  (neg.good||[]).forEach(g=>{if(pts.length<4&&g.title)pts.push(galClean(g.title)+' checked out')});
+  $('galPts').value=pub.galPts||pts.join('\n');
+  $('galDel').hidden=!pub.gal;$('galPost').textContent=pub.gal?'Update on my website':'Post to my website';$('galMsg').textContent='';$('galm').hidden=false}
+$('galBtn').onclick=()=>{$('barMore').hidden=true;galOpen()};$('pubGal').onclick=()=>{$('pubm').hidden=true;galOpen()};$('galClose').onclick=()=>{$('galm').hidden=true};
+$('galPost').onclick=async()=>{const car=galClean($('galCar').value);if(!car){$('galMsg').textContent='Add the car first.';return}
+  const vl=$('report').querySelector('#s-verdict .vl'),d=v('date')?new Date(v('date')+'T12:00'):new Date();
+  const card={car,km:galClean($('galKm').value),area:galClean($('galArea').value),when:d.toLocaleDateString('en-CA',{month:'short',year:'numeric'}),result:vl?vl.textContent.replace(/^[^A-Za-z]+/,'').trim():'',points:$('galPts').value.split('\n').map(galClean).filter(Boolean).slice(0,4)};
+  const id=pub.gal||('c'+Date.now().toString(36));$('galPost').disabled=true;$('galMsg').textContent='Posting…';
+  try{const img=galPick&&photos[galPick]?await shrink(photos[galPick],1200,.8):'';
+    const r=await bkApi('/api/showcase',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,card,img})});
+    if(r.status===404)throw new Error('The gallery isn\'t switched on on the report server yet.');const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Server error '+r.status+'. Try again.');
+    Object.assign(pub,{gal:id,galPic:galPick,galCar:$('galCar').value,galKm:$('galKm').value,galArea:$('galArea').value,galPts:$('galPts').value});schedule();
+    $('galMsg').textContent='Posted. It shows on your website within about 5 minutes.';$('galDel').hidden=false;$('galPost').textContent='Update on my website'}
+  catch(e){$('galMsg').textContent=e.message||'Could not post. Try again.'}finally{$('galPost').disabled=false}};
+$('galDel').onclick=async()=>{if(!pub.gal)return;$('galMsg').textContent='Removing…';
+  try{const r=await bkApi('/api/showcase/'+pub.gal,{method:'DELETE'});if(!r.ok)throw new Error('Server error '+r.status+'. Try again.');delete pub.gal;schedule();$('galDel').hidden=true;$('galPost').textContent='Post to my website';$('galMsg').textContent='Removed from your website.'}
+  catch(e){$('galMsg').textContent=e.message||'Could not remove. Try again.'}};
 /* New bookings from the website (report server /api/bookings) */
 const bkTime=ts=>{try{return new Date(ts).toLocaleString('en-CA',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return ''}};
 async function bkApi(path,opt={}){const base=srvBase();if(!base)throw new Error('Add the report server address in Settings first.');let pin=srvPin();if(!pin){pin=(prompt('Enter your report PIN')||'').trim();if(!pin)throw new Error('PIN needed.');srvPinSet(pin)}
@@ -2474,7 +2656,7 @@ if(!v('date'))$('date').value=new Date().toLocaleDateString('en-CA');
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{});
 /* Fresh start: newest app + empty job. Keeps settings (KEEP fields), PIN and sent-report history. */
-const APP_VER='v54';let freshArmed=false;
+const APP_VER='v55';let freshArmed=false;
 $('freshBtn').onclick=async()=>{const b=$('freshBtn');
   if(!freshArmed){freshArmed=true;b.textContent='Tap again to start fresh';setTimeout(()=>{freshArmed=false;if(b.textContent!=='Starting fresh…')b.textContent='New customer'},3000);return}
   freshArmed=false;b.textContent='Starting fresh…';b.disabled=true;
