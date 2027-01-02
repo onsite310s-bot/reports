@@ -536,7 +536,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
       <textarea id="bkTxt" rows="4" hidden placeholder="Paste the booking alert here"></textarea>
       <div id="bkList" hidden></div>
       <div class="g2"><input id="client" placeholder="Customer name" aria-label="Customer name" autocomplete="off"><input id="clientPhone" type="tel" inputmode="tel" placeholder="Customer WhatsApp number" aria-label="Customer WhatsApp number" autocomplete="off"></div>
-      <div class="g2"><input id="asking" class="big" inputmode="numeric" placeholder="$ Asking price" aria-label="Asking price"><select id="seller" class="big" aria-label="Seller"><option value="dealer">Dealer sale</option><option value="private">Private sale</option></select></div>
+      <div class="g2"><input id="asking" class="big" inputmode="numeric" placeholder="$ Asking price" aria-label="Asking price"><select id="seller" class="big" aria-label="Seller"><option value="dealer">Dealer sale</option><option value="asis">Dealer sale, as-is</option><option value="private">Private sale</option></select></div>
     </div></details>
 
     <details class="p" id="st2" open><summary>2 · PDFs and tire DOT <small id="docCount"></small></summary><div class="pb">
@@ -579,7 +579,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
 
     <details class="p" id="st4" open><summary>3 · What to talk about</summary><div class="pb">
       <p class="res warn" id="custAsk" hidden></p>
-      <span class="cg" style="margin-top:0">Verdict at the top of the report</span><input type="hidden" id="verdict" value="auto"><div class="vseg" id="vSeg"><button type="button" data-k="auto">Auto</button><button type="button" data-k="yes">Recommended</button><button type="button" data-k="fix">Not recommended</button><button type="button" data-k="no">Walk away</button></div><p class="hint" id="verdictWhy" style="margin-top:2px"></p>
+      <span class="cg" style="margin-top:0">Verdict at the top of the report</span><input type="hidden" id="verdict" value=""><div class="vseg" id="vSeg"><button type="button" data-k="yes">Good condition</button><button type="button" data-k="fix">Negotiate</button><button type="button" data-k="no">Walk away</button></div><p class="hint" id="verdictWhy" style="margin-top:2px"></p>
       <textarea id="nOverall" hidden></textarea>
       <label class="dsame" style="margin:0 0 8px"><input type="checkbox" id="cDrive" checked> I test drove it first</label>
       <p class="hint" style="margin-top:0">Tap what you found. Each one goes on the list as "ask the dealer to fix it". Tap it again to take it off. You can still type in a box or add detail, e.g. "at 3 mm". Active codes, a bad battery and repaint that isn't on the Carfax are added from the PDFs for you.</p>
@@ -1606,7 +1606,7 @@ function buildNegotiation(x,active,sa,bat,bst,tr,minT,oldest,km,noCF){
 }
 /* Top-of-report overview. No buy / don't-buy advice (Nigel, Dec 16 2026): the report is a negotiation tool and the customer decides.
    no = serious concern (unreported body filler or accident repair, branded title, odometer rollback, inspector's MAJOR FINDINGS); fix = things to negotiate; yes = nothing major. */
-const VERDICT_LABEL={yes:'Recommended',fix:'Not recommended',no:'Walk away'};
+const VERDICT_LABEL={yes:'Good condition',fix:'Negotiate',no:'Walk away'};
 /* the website gallery keeps the neutral wording (Jan 2 2027: verdict only changed on customer reports) */
 const VERDICT_NEUTRAL={yes:'No major concerns found',fix:'Things to negotiate',no:'Serious concerns found'};
 function recommend(x,neg,sa,noCF){
@@ -1618,13 +1618,16 @@ function recommend(x,neg,sa,noCF){
   if(nFill.length)no.push(`Body filler on the ${lst(nFill)} with no Carfax to show what happened.`);
   neg.walk.filter(i=>i.src==='you').forEach(i=>no.push(`${i.title}: ${i.why}`));
   const auto=no.length?'no':neg.fix.length?'fix':'yes';
-  const k=v('verdict')&&v('verdict')!=='auto'?v('verdict'):auto;
+  /* a car sold as-is never reads Good condition (Nigel, Jan 2 2027: "I am not recommending cars as is") */
+  /* Nigel picks the verdict himself (Jan 2 2027): nothing is chosen from the findings */
+  const asis=v('seller')==='asis';let k=['yes','fix','no'].includes(v('verdict'))?v('verdict'):'none';if(asis&&k==='yes')k='fix';
   const who=v('seller')==='private'?'seller':'dealer';
   const nf=listItems(neg).length||neg.fix.length;
   const T={yes:{icon:'✓',text:`Nothing serious came up in this inspection.${neg.aware.length?' Go through the list below before you sign.':''}`},
-    fix:{icon:'!',text:`Not recommended as it is. Ask the ${who} to deal with ${nf>1?'the '+nf+' things':'the one thing'} in the list below, starting with any safety items, or to lower the price.`},
+    fix:{icon:'!',text:nf?`We found issues to negotiate. Ask the ${who} to deal with ${nf>1?'the '+nf+' things':'the one thing'} in the list below, starting with any safety items, or to lower the price.`:`Nothing serious came up, but the car is sold as-is, so there is still something to negotiate.`},
+    none:{icon:'?',text:'Pick a verdict in step 3 before you send the report.'},
     no:{icon:'✕',text:`We found something serious. Our advice is to walk away unless the ${who} can explain it and back it up in writing. It's marked Serious concern in the list below.`}};
-  T[k].label=VERDICT_LABEL[k];
+  T[k].label=VERDICT_LABEL[k]||'Pick a verdict';if(asis&&k!=='none')T[k].text+=` This car is listed as-is, which means it comes without a Safety Standards Certificate. This inspection is not a recommendation to buy a car as-is.`;
   return {k,auto,...T[k],reasons:k==='no'?(no.length?no:[]):k==='fix'?neg.fix.map(i=>i.title):[]};
 }
 /* ---------- plain-language fault codes (Dec 15, 2026) ---------- */
@@ -1845,7 +1848,7 @@ function render(){try{updateFlow()}catch(e){}
   const svcFlags=sa.issues.filter(i=>i.sev==='flag').length,svcN=sa.issues.filter(i=>i.sev!=='info').length;
   const neg=buildNegotiation(x,active,sa,bat,bst,tr,minT,oldest,km,noCF);window._neg=neg;const ask=num(v('asking'));
   const rec=recommend(x,neg,sa,noCF);
-  $('verdictWhy').textContent=`Auto picks: ${VERDICT_LABEL[rec.auto]}.`+(v('verdict')&&v('verdict')!=='auto'&&v('verdict')!==rec.auto?' You have changed it.':'');vSync();
+  $('verdictWhy').textContent=(rec.k==='none'?'Tap one. You choose it, not the app.':'You picked '+rec.label+'.')+(v('seller')==='asis'?' As-is cars never show Good condition.':'');vSync();
   const lowCodes=codes.filter(c=>c.code&&!c.include);
   $('negPreview').innerHTML=`<div class="hint" style="margin:4px 0 8px"><b>Summary the customer will see:</b><br>${esc(inspPara(neg))}</div>`+(neg.checks.length?`<p class="res warn"><b>Please confirm (not shown to the customer):</b><br>${neg.checks.map(c=>'• '+esc(c)).join('<br>')}<br><small>These don't go in the report. Fix the summary, then delete the CHECK lines.</small></p>`:'')+(listItems(neg).length||neg.good.length?`<div class="hint" style="margin-top:4px"><b>Negotiation list the customer will see:</b>${listItems(neg).length?`<ol style="margin:4px 0 6px 18px;padding:0">${listItems(neg).map(({i,t,safe})=>`<li>${esc(i.title)} <small>(${safe?'Safety item, ':''}${esc(t[0])})</small></li>`).join('')}</ol>`:' nothing to negotiate.<br>'}<b>The good:</b> ${neg.good.map(g=>esc(g.title||g.text)).join(' · ')||'none'}</div>`:'');
   $('vehline').innerHTML=veh||v('vin')?`<p class="vehline">${esc(veh||'Vehicle')}<small>${v('vin')?'VIN '+esc(v('vin').toUpperCase()):''}${km?' · '+km.toLocaleString()+' km':''}</small></p>`:'<p class="hint">The year, make, model, VIN and km fill in from the Carfax.</p>';
@@ -2429,7 +2432,8 @@ $('histGh').onclick=async()=>{if(srvBase()){let pin=srvPin();if(!pin){pin=(promp
     dirs.reverse().forEach(d=>{if(have.has(d.name))return;const veh=d.name.replace(/-[a-z0-9]{6}$/,'').replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());const h=histGet();h.push({slug:d.name,url:`${base}/${d.name}/`,veh,gh:true,ts:0});try{localStorage.setItem('onsite310s-reports',JSON.stringify(h))}catch(e){}n++});
     $('histMsg').textContent=n?`Added ${n} older report${n>1?'s':''} from GitHub.`:'Everything on GitHub is already in your list.';histRender()}
   catch(e){$('histMsg').textContent=e.message||String(e)}};
-$('pubBtn').onclick=()=>{clearTimeout(retryT);retryT=null;retryN=0;publishWeb()};
+function verdictMissing(){if(['yes','fix','no'].includes(v('verdict')))return false;pubShow('Pick a verdict first','In step 3, tap Good condition, Negotiate or Walk away, then tap Send report again.');const d=$('st4');if(d)d.open=true;$('vSeg').scrollIntoView({behavior:'smooth',block:'center'});return true}
+$('pubBtn').onclick=()=>{if(verdictMissing())return;clearTimeout(retryT);retryT=null;retryN=0;publishWeb()};
 /* ---------- Claude (through the report server) ---------- */
 const AI_MODEL='claude-opus-5-5',AI_BETA='server-side-fallback-2026-07-01';
 const fileB64=f=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=rej;fr.readAsDataURL(f)});
@@ -2505,7 +2509,7 @@ function chipPaint(){if(!$('cChips'))return;chipBuild();const rows=cRowsGet().ma
   $('cChips').querySelectorAll('button').forEach(b=>b.classList.toggle('on',rows.some(x=>x.startsWith(cLow(b.dataset.t)))));
   $('cChipsGood').querySelectorAll('button').forEach(b=>b.classList.toggle('on',good.includes(cLow(b.dataset.t))));
   $('cChipsOv').querySelectorAll('button').forEach(b=>b.classList.toggle('on',ov.includes(b.dataset.t)))}
-function vSync(){const k=v('verdict')||'auto';document.querySelectorAll('#vSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
+function vSync(){const k=v('verdict');document.querySelectorAll('#vSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
 document.querySelectorAll('#vSeg button').forEach(b=>b.onclick=()=>{$('verdict').value=b.dataset.k;vSync();saveLocal();schedule()});
 document.querySelectorAll('.cseg button').forEach(b=>b.onclick=()=>{$(b.parentNode.dataset.for).value=b.dataset.k;cSync();cBuild();schedule()});
 ['c1','c2','c3','c4','c5','cOverall','cGood'].forEach(id=>$(id).addEventListener('input',()=>{cBuild();schedule()}));
@@ -2620,7 +2624,7 @@ let armed=false;
 function resetJob(){const keep=KEEP.map(k=>[k,v(k)]);pub={};
   FIELDS.forEach(f=>{const el=$(f);el.value=el.tagName==='SELECT'?el.options[0].value:''});keep.forEach(([k,x])=>$(k).value=x);$('dSame').checked=true;syncDots();$('date').value=new Date().toLocaleDateString('en-CA');
   photos={};under=[];extras=[];paintSlots();docs={};rawDocs={};msgs={};paint=[];codes=[];accidents=[];services=[];costs={};cf={odo:[],provinces:[],lastOdo:null,stolen:''};batx={};scx={};drawDocs();render()};
-$('webBtn').onclick=async()=>{const {html,title}=await buildWebHTML();
+$('webBtn').onclick=async()=>{if(verdictMissing())return;const {html,title}=await buildWebHTML();
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=(title.replace(/[^\w -]+/g,'').replace(/\s+/g,'-')||'OnSite-report')+'.html';document.body.appendChild(a);a.click();a.remove();
 };
 $('printBtn').onclick=()=>{const standalone=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(standalone&&pub.url){window.open(pdfHref(pub.url),'_blank');return}const veh=[v('year'),v('make'),v('model')].filter(Boolean).join(' ');const old=document.title;document.title=('OnSite 310S Inc. Inspection - '+veh+(v('client')?' - '+v('client'):'')).trim();window.print();setTimeout(()=>document.title=old,500)};
@@ -2640,7 +2644,7 @@ function galOpen(){render();const neg=window._neg||{walk:[],fix:[],aware:[],good
 $('galBtn').onclick=()=>{$('barMore').hidden=true;galOpen()};$('pubGal').onclick=()=>{$('pubm').hidden=true;galOpen()};$('galClose').onclick=()=>{$('galm').hidden=true};
 $('galPost').onclick=async()=>{const car=galClean($('galCar').value);if(!car){$('galMsg').textContent='Add the car first.';return}
   const vl=$('report').querySelector('#s-verdict .vl'),d=v('date')?new Date(v('date')+'T12:00'):new Date();
-  const card={car,km:galClean($('galKm').value),area:galClean($('galArea').value),when:d.toLocaleDateString('en-CA',{month:'short',year:'numeric'}),result:(()=>{const vd=$('report').querySelector('#s-verdict');const k=vd&&(vd.className.match(/\b(yes|fix|no)\b/)||[])[1];return k?VERDICT_NEUTRAL[k]:vl?vl.textContent.replace(/^[^A-Za-z]+/,'').trim():''})(),points:$('galPts').value.split('\n').map(galClean).filter(Boolean).slice(0,4)};
+  const card={car,km:galClean($('galKm').value),area:galClean($('galArea').value),when:d.toLocaleDateString('en-CA',{month:'short',year:'numeric'}),result:(()=>{const vd=$('report').querySelector('#s-verdict');const k=vd&&(vd.className.match(/\b(yes|fix|no)\b/)||[])[1];return k?VERDICT_NEUTRAL[k]:''})(),points:$('galPts').value.split('\n').map(galClean).filter(Boolean).slice(0,4)};
   const id=pub.gal||('c'+Date.now().toString(36));$('galPost').disabled=true;$('galMsg').textContent='Posting…';
   try{const img=galPick&&photos[galPick]?await shrink(photos[galPick],1200,.8):'';
     const r=await bkApi('/api/showcase',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,card,img})});
