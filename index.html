@@ -128,8 +128,7 @@ h2.rs{font:800 18pt/1 var(--display);text-transform:uppercase;letter-spacing:.02
 .hgrp{font:700 12pt/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 4px;color:var(--r-accent)}.hgrp.mong{color:#7fc4e8}
 .fc.money .fs{background:#7fc4e8!important;color:#111!important}
 .vseg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.vseg button{flex:1 1 auto;padding:11px 10px;border-radius:999px;border:1px solid #cfd6da;background:#fff;color:#33424a;font:700 14px/1 var(--body);cursor:pointer}.vseg button.on{background:#1d2a31;border-color:#1d2a31;color:#fff}.vseg button.on[data-k=yes]{background:#2e8b57;border-color:#2e8b57}.vseg button.on[data-k=fix]{background:#c98a0c;border-color:#c98a0c}.vseg button.on[data-k=no]{background:#c0392b;border-color:#c0392b}
-#costEd .cst{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;margin-top:10px}#costEd .cst b{grid-column:1/-1;font:600 13px/1.3 var(--body);color:#1d2a31}#costEd .cst input{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #cfd6da;border-radius:6px;font:400 14px/1.2 var(--body)}#costEd .cst label{margin:0;font:500 11px/1.3 var(--body);color:#6b7780}
-.ncost{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ncost span{font:600 9.5pt/1.2 var(--body);padding:6px 9px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid var(--r-line)}.ncost span i{font-style:normal;color:var(--r-muted);font-weight:500;margin-right:4px}.ntot{margin:0 0 12px;padding:10px 14px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--r-line);font-size:10pt}.ntot b{font-size:12pt}
+.ntag.saf{background:rgba(226,87,79,.16);color:#ff7a70;border:1px solid rgba(226,87,79,.45)}.ni.safe{border-left:3px solid #e2574f;padding-left:8px}.nsafe-note{margin:0 0 12px;padding:10px 14px;border-radius:8px;background:rgba(226,87,79,.08);border:1px solid rgba(226,87,79,.35);font-size:10pt}
 .hmuch{margin:16px 0 0;padding:12px 14px;border:1px dashed var(--r-line);border-radius:8px;font-size:9.5pt;color:var(--r-muted)}.hmuch b{color:var(--r-ink)}
 /* negotiation list, Carfax match, battery + scan (Dec 15, 2026) */
 .nlist2{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -518,7 +517,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
     <button class="go" id="pubBtn" type="button">Send report</button>
     <button id="histBtn" type="button">My reports</button>
     <button id="freshBtn" type="button" title="Clears this job and loads the newest app. Keeps your settings, PIN and sent reports.">New customer</button>
-    <button id="moreBtn" type="button" aria-expanded="false">More</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v57</span>
+    <button id="moreBtn" type="button" aria-expanded="false">More</button><span id="appVer" style="font-size:11px;color:#8a949a;align-self:center">v58</span>
     <div id="barMore" hidden>
       <button id="printBtn" type="button">Export PDF</button>
       <button id="cmpBtn" type="button" onclick="location.href='compare.html'">Compare 2 cars</button>
@@ -537,7 +536,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
       <textarea id="bkTxt" rows="4" hidden placeholder="Paste the booking alert here"></textarea>
       <div id="bkList" hidden></div>
       <div class="g2"><input id="client" placeholder="Customer name" aria-label="Customer name" autocomplete="off"><input id="clientPhone" type="tel" inputmode="tel" placeholder="Customer WhatsApp number" aria-label="Customer WhatsApp number" autocomplete="off"></div>
-      <div class="g2"><input id="asking" class="big" inputmode="numeric" placeholder="$ Asking price" aria-label="Asking price"><select id="seller" class="big" aria-label="Seller"><option value="dealer">Dealer sale</option><option value="private">Private sale</option></select></div>
+      <div class="g2"><input id="asking" class="big" inputmode="numeric" placeholder="$ Asking price" aria-label="Asking price"><select id="seller" class="big" aria-label="Seller"><option value="dealer">Dealer sale</option><option value="asis">Dealer sale, as-is</option><option value="private">Private sale</option></select></div>
     </div></details>
 
     <details class="p" id="st2" open><summary>2 · PDFs and tire DOT <small id="docCount"></small></summary><div class="pb">
@@ -580,7 +579,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
 
     <details class="p" id="st4" open><summary>3 · What to talk about</summary><div class="pb">
       <p class="res warn" id="custAsk" hidden></p>
-      <span class="cg" style="margin-top:0">Verdict at the top of the report</span><input type="hidden" id="verdict" value="auto"><div class="vseg" id="vSeg"><button type="button" data-k="auto">Auto</button><button type="button" data-k="yes">Buy</button><button type="button" data-k="fix">Negotiate</button><button type="button" data-k="no">Walk away</button></div><p class="hint" id="verdictWhy" style="margin-top:2px"></p>
+      <span class="cg" style="margin-top:0">Verdict at the top of the report</span><input type="hidden" id="verdict" value=""><div class="vseg" id="vSeg"><button type="button" data-k="yes">Good condition</button><button type="button" data-k="fix">Negotiate</button><button type="button" data-k="no">Walk away</button></div><p class="hint" id="verdictWhy" style="margin-top:2px"></p>
       <textarea id="nOverall" hidden></textarea>
       <label class="dsame" style="margin:0 0 8px"><input type="checkbox" id="cDrive" checked> I test drove it first</label>
       <p class="hint" style="margin-top:0">Tap what you found. Each one goes on the list as "ask the dealer to fix it". Tap it again to take it off. You can still type in a box or add detail, e.g. "at 3 mm". Active codes, a bad battery and repaint that isn't on the Carfax are added from the PDFs for you.</p>
@@ -595,7 +594,7 @@ ul.good li b{font:700 11pt/1 var(--display);text-transform:uppercase;letter-spac
       <button type="button" id="cAdd" class="alt">+ Add another</button>
       <label style="margin-top:12px">Anything to add to the summary? One sentence <small>(optional)</small><textarea id="cOverall" class="dnote" rows="2" placeholder="e.g. Clean CX-5. The front accident on the Carfax matches the paint."></textarea></label><div class="chips" id="cChipsOv"></div>
       <label>The good <small>(optional)</small><textarea id="cGood" class="dnote" rows="2" placeholder="e.g. Engine runs smooth, new tires"></textarea></label><div class="chips" id="cChipsGood"></div>
-      <div id="negPreview"></div><div id="costEd"></div>
+      <div id="negPreview"></div>
       <details class="sadv more"><summary>More: AI, result box, summary text</summary>
       <div class="ai"><button type="button" id="aiWrite">Write it with AI</button><span id="aiMsg">Optional. Rewrites your boxes and the PDF readings into clear points for the customer. Takes a few seconds, and no PDFs are uploaded again.</span></div>
       <details class="sadv"><summary>Edit the summary text yourself</summary>
@@ -1607,7 +1606,7 @@ function buildNegotiation(x,active,sa,bat,bst,tr,minT,oldest,km,noCF){
 }
 /* Top-of-report overview. No buy / don't-buy advice (Nigel, Dec 16 2026): the report is a negotiation tool and the customer decides.
    no = serious concern (unreported body filler or accident repair, branded title, odometer rollback, inspector's MAJOR FINDINGS); fix = things to negotiate; yes = nothing major. */
-const VERDICT_LABEL={yes:'Buy',fix:'Negotiate',no:'Walk away'};
+const VERDICT_LABEL={yes:'Good condition',fix:'Negotiate',no:'Walk away'};
 /* the website gallery keeps the neutral wording (Jan 2 2027: verdict only changed on customer reports) */
 const VERDICT_NEUTRAL={yes:'No major concerns found',fix:'Things to negotiate',no:'Serious concerns found'};
 function recommend(x,neg,sa,noCF){
@@ -1619,13 +1618,16 @@ function recommend(x,neg,sa,noCF){
   if(nFill.length)no.push(`Body filler on the ${lst(nFill)} with no Carfax to show what happened.`);
   neg.walk.filter(i=>i.src==='you').forEach(i=>no.push(`${i.title}: ${i.why}`));
   const auto=no.length?'no':neg.fix.length?'fix':'yes';
-  const k=v('verdict')&&v('verdict')!=='auto'?v('verdict'):auto;
+  /* a car sold as-is never reads Good condition (Nigel, Jan 2 2027: "I am not recommending cars as is") */
+  /* Nigel picks the verdict himself (Jan 2 2027): nothing is chosen from the findings */
+  const asis=v('seller')==='asis';let k=['yes','fix','no'].includes(v('verdict'))?v('verdict'):'none';if(asis&&k==='yes')k='fix';
   const who=v('seller')==='private'?'seller':'dealer';
   const nf=listItems(neg).length||neg.fix.length;
-  const T={yes:{icon:'✓',text:`Nothing serious came up in this inspection. It's a good car to buy.${neg.aware.length?' Go through the list below before you sign.':''}`},
-    fix:{icon:'!',text:`Worth buying once the ${who} deals with ${nf>1?'the '+nf+' things':'the one thing'} in the list below. Use them to negotiate a fix or a lower price.`},
-    no:{icon:'✕',text:`We found something serious. Our advice is to walk away unless the ${who} can explain it and back it up in writing. It's at the top of the list below.`}};
-  T[k].label=VERDICT_LABEL[k];
+  const T={yes:{icon:'✓',text:`Nothing serious came up in this inspection.${neg.aware.length?' Go through the list below before you sign.':''}`},
+    fix:{icon:'!',text:nf?`We found issues to negotiate. Ask the ${who} to deal with ${nf>1?'the '+nf+' things':'the one thing'} in the list below, starting with any safety items, or to lower the price.`:`Nothing serious came up, but the car is sold as-is, so there is still something to negotiate.`},
+    none:{icon:'?',text:'Pick a verdict in step 3 before you send the report.'},
+    no:{icon:'✕',text:`We found something serious. Our advice is to walk away unless the ${who} can explain it and back it up in writing. It's marked Serious concern in the list below.`}};
+  T[k].label=VERDICT_LABEL[k]||'Pick a verdict';if(asis&&k!=='none')T[k].text+=` This car is listed as-is, which means it comes without a Safety Standards Certificate. This inspection is not a recommendation to buy a car as-is.`;
   return {k,auto,...T[k],reasons:k==='no'?(no.length?no:[]):k==='fix'?neg.fix.map(i=>i.title):[]};
 }
 /* ---------- plain-language fault codes (Dec 15, 2026) ---------- */
@@ -1771,27 +1773,19 @@ function scanPlainHTML(codesAll,bat,bst,anyAcc,scanLoaded,noCF){
   return `<div class="scards">${h}</div>`}
 
 /* ---------- one numbered negotiation list ---------- */
+/* Safety items first (Nigel, Jan 2 2027: buyers care most about "the ones that affect safety, certificate standards") */
+const SAFE_KEYS=['brakes','susp','safety'];
+const SAFE_RE=/\b(brakes?|rotors?|calipers?|pads? (at|worn)|headlights?|taillights?|tail lights?|brake lights?|turn signals?|lights? (out|not working)|bulb out|windshield crack|crack(ed)? (in the )?windshield|airbag|\bsrs\b|\babs\b|steering|tie rods?|ball joints?|control arms?|wheel bearings?|seat ?belts?|wipers? (not working|worn|torn)|horn (not working|doesn.t work)|exhaust leak|frame (rust|damage)|rust(ed)? through|perforat)/i;
+function isSafe(i,g){const k=String(i.key||'').split(':')[0];if(k==='tires')return g==='fix'||g==='walk';if(SAFE_KEYS.includes(k))return true;if(k==='glass')return /crack/i.test(i.title+' '+i.why);if(k==='rust')return /through|perforat|frame/i.test(i.title+' '+i.why);if(['service','battery','charging','interior','ac','keys','tirekit','engine','leak','body','title','odo','nocarfax','repair'].includes(k))return false;return SAFE_RE.test(String(i.title||''))}
 function listItems(neg){
   const tag=(i,g)=>g==='walk'?['Serious concern','bad']:g==='fix'?(i.how==='money'?['Ask for money off','off']:['Ask to fix','fix']):(i.say?['Get it in writing','wr']:['Good to know','info']);
   const mo=i=>({...i,say:`I noticed this: ${String(i.why).replace(/\.$/,'').replace(/^\w/,c=>c.toLowerCase())}. It can't really be undone, so I'd like it reflected in the price.`});
-  return [...neg.walk.map(i=>[i,'walk']),...neg.fix.filter(i=>i.how!=='money').map(i=>[i,'fix']),...neg.fix.filter(i=>i.how==='money').map(i=>[mo(i),'fix']),...neg.aware.map(i=>[i,'aware'])].map(([i,g])=>({i,g,t:tag(i,g)}))}
-/* Diagnostic and repair costs (Nigel, Jan 2 2027: "We should include diagnostic and repair costs"). Optional, typed per item in step 3. */
-const cKey=i=>String(i.title||'').trim().toLowerCase();
-const cMoney=t=>{t=String(t||'').trim();if(!t)return '';const n=(t.match(/\d[\d,]*(?:\.\d+)?/g)||[]).map(x=>Math.round(Number(x.replace(/,/g,'')))).filter(x=>x>0);
-  if(!n.length)return t;const f=x=>'$'+x.toLocaleString('en-CA');return n.length>1&&n[1]!==n[0]?f(Math.min(n[0],n[1]))+' to '+f(Math.max(n[0],n[1])):'about '+f(n[0])};
-const cRange=t=>{const n=(String(t||'').match(/\d[\d,]*(?:\.\d+)?/g)||[]).map(x=>Math.round(Number(x.replace(/,/g,'')))).filter(x=>x>0);return n.length?[Math.min(...n.slice(0,2)),Math.max(...n.slice(0,2))]:null};
-function costOf(i){const c=costs[cKey(i)]||{};return {d:cMoney(c.d),r:cMoney(c.r),rawd:c.d||'',rawr:c.r||''}}
-function costLine(i){const c=costOf(i);return [c.d&&'Diagnostic: '+c.d,c.r&&'Repair: '+c.r].filter(Boolean).join(' · ')}
-function costTotal(L){let lo=0,hi=0,n=0;L.forEach(({i})=>{const c=costs[cKey(i)]||{};[c.d,c.r].forEach(x=>{const r=cRange(x);if(r){lo+=r[0];hi+=r[1];n++}})});return n?{lo,hi,n}:null}
-function costEdit(L){const el=$('costEd');if(!el)return;const sig=L.map(({i})=>cKey(i)).join('|');if(el.dataset.sig===sig)return;el.dataset.sig=sig;
-  if(!L.length){el.innerHTML='';return}
-  el.innerHTML=`<span class="cg">Costs on the report <small style="text-transform:none;letter-spacing:0;font-weight:500">(optional, shop price before tax, e.g. 350-600)</small></span>`+L.map(({i},n)=>{const c=costs[cKey(i)]||{};return `<div class="cst" data-ck="${esc(cKey(i))}"><b>${n+1}. ${esc(i.title)}</b><label>Diagnostic $<input data-f="d" inputmode="text" value="${esc(c.d||'')}" placeholder="e.g. 150"></label><label>Repair $<input data-f="r" inputmode="text" value="${esc(c.r||'')}" placeholder="e.g. 350-600"></label></div>`}).join('');
-  el.querySelectorAll('.cst input').forEach(inp=>inp.oninput=()=>{const k=inp.closest('.cst').dataset.ck;const c=costs[k]||(costs[k]={});c[inp.dataset.f]=inp.value;if(!c.d&&!c.r)delete costs[k];saveLocal();schedule()})}
+  return [...neg.walk.map(i=>[i,'walk']),...neg.fix.filter(i=>i.how!=='money').map(i=>[i,'fix']),...neg.fix.filter(i=>i.how==='money').map(i=>[mo(i),'fix']),...neg.aware.map(i=>[i,'aware'])].map(([i,g])=>({i,g,t:tag(i,g),safe:isSafe(i,g)})).map((x,n)=>({...x,n})).sort((a,b)=>(b.safe-a.safe)||(a.n-b.n))}
 function listHTML(neg,who){const L=listItems(neg);
   if(!L.length)return `<p class="empty">Nothing to negotiate. We didn't find anything that needs fixing.</p>`;
-  const tot=costTotal(L),anyC=L.some(({i})=>costLine(i));
-  return `${tot&&L.filter(({i})=>costLine(i)).length>1?`<p class="ntot">Estimated cost of the items below: <b>${tot.lo===tot.hi?'about $'+tot.lo.toLocaleString('en-CA'):'$'+tot.lo.toLocaleString('en-CA')+' to $'+tot.hi.toLocaleString('en-CA')}</b> before tax</p>`:''}<ol class="nlist2">${L.map(({i,t},n)=>{const c=costOf(i);return `<li class="ni ${t[1]}"><span class="nn">${n+1}</span><div><b class="nt">${esc(i.title)}</b><p class="nw">${esc(i.why)}</p><span class="ntag ${t[1]}">${esc(t[0])}</span>${c.d||c.r?`<div class="ncost">${c.d?`<span><i>Diagnostic</i>${esc(c.d)}</span>`:''}${c.r?`<span><i>Repair</i>${esc(c.r)}</span>`:''}</div>`:''}${i.say?`<div class="nsay"><i>Say this</i><span>"${esc(i.say)}"</span></div>`:''}</div></li>`}).join('')}</ol>
-  ${anyC?`<p class="hmuch"><b>About the costs</b> These are typical independent-shop prices in the GTA, before tax, to help you negotiate. They are estimates, not quotes. Prices vary by shop and by car, so get a written quote before you agree to a number.</p>`:L.some(({t})=>t[1]==='off')?`<p class="hmuch"><b>How much off?</b> We don't quote amounts. Repair and market prices vary by shop and by car. For a number, get a written repair quote from a shop you trust.</p>`:''}
+  const nS=L.filter(x=>x.safe).length;
+  return `${nS?`<p class="nsafe-note"><b>⚠ Safety items first.</b> ${nS>1?'The first '+nS+' items are':'The first item is'} the kind of thing that usually has to be fixed for a car to pass an Ontario Safety Standards Certificate.</p>`:''}<ol class="nlist2">${L.map(({i,t,safe},n)=>{return `<li class="ni ${t[1]}${safe?' safe':''}"><span class="nn">${n+1}</span><div><b class="nt">${esc(i.title)}</b><p class="nw">${esc(i.why)}</p>${safe?'<span class="ntag saf">Safety item</span> ':''}<span class="ntag ${t[1]}">${esc(t[0])}</span>${i.say?`<div class="nsay"><i>Say this</i><span>"${esc(i.say)}"</span></div>`:''}</div></li>`}).join('')}</ol>
+  ${L.some(({t})=>t[1]==='off')?`<p class="hmuch"><b>How much off?</b> We don't quote amounts. Repair and market prices vary by shop and by car. For a number, get a written repair quote from a shop you trust.</p>`:''}
   <button type="button" class="ncopy wonly" data-nlist>Copy this list to send to the ${who}</button>`}
 function dealRating(price,market){
   if(!price||!market)return null;const d=(price-market)/market;
@@ -1854,9 +1848,9 @@ function render(){try{updateFlow()}catch(e){}
   const svcFlags=sa.issues.filter(i=>i.sev==='flag').length,svcN=sa.issues.filter(i=>i.sev!=='info').length;
   const neg=buildNegotiation(x,active,sa,bat,bst,tr,minT,oldest,km,noCF);window._neg=neg;const ask=num(v('asking'));
   const rec=recommend(x,neg,sa,noCF);
-  $('verdictWhy').textContent=`Auto picks: ${VERDICT_LABEL[rec.auto]}.`+(v('verdict')&&v('verdict')!=='auto'&&v('verdict')!==rec.auto?' You have changed it.':'');vSync();costEdit(listItems(neg));
+  $('verdictWhy').textContent=(rec.k==='none'?'Tap one. You choose it, not the app.':'You picked '+rec.label+'.')+(v('seller')==='asis'?' As-is cars never show Good condition.':'');vSync();
   const lowCodes=codes.filter(c=>c.code&&!c.include);
-  $('negPreview').innerHTML=`<div class="hint" style="margin:4px 0 8px"><b>Summary the customer will see:</b><br>${esc(inspPara(neg))}</div>`+(neg.checks.length?`<p class="res warn"><b>Please confirm (not shown to the customer):</b><br>${neg.checks.map(c=>'• '+esc(c)).join('<br>')}<br><small>These don't go in the report. Fix the summary, then delete the CHECK lines.</small></p>`:'')+(listItems(neg).length||neg.good.length?`<div class="hint" style="margin-top:4px"><b>Negotiation list the customer will see:</b>${listItems(neg).length?`<ol style="margin:4px 0 6px 18px;padding:0">${listItems(neg).map(({i,t})=>`<li>${esc(i.title)} <small>(${esc(t[0])})</small></li>`).join('')}</ol>`:' nothing to negotiate.<br>'}<b>The good:</b> ${neg.good.map(g=>esc(g.title||g.text)).join(' · ')||'none'}</div>`:'');
+  $('negPreview').innerHTML=`<div class="hint" style="margin:4px 0 8px"><b>Summary the customer will see:</b><br>${esc(inspPara(neg))}</div>`+(neg.checks.length?`<p class="res warn"><b>Please confirm (not shown to the customer):</b><br>${neg.checks.map(c=>'• '+esc(c)).join('<br>')}<br><small>These don't go in the report. Fix the summary, then delete the CHECK lines.</small></p>`:'')+(listItems(neg).length||neg.good.length?`<div class="hint" style="margin-top:4px"><b>Negotiation list the customer will see:</b>${listItems(neg).length?`<ol style="margin:4px 0 6px 18px;padding:0">${listItems(neg).map(({i,t,safe})=>`<li>${esc(i.title)} <small>(${safe?'Safety item, ':''}${esc(t[0])})</small></li>`).join('')}</ol>`:' nothing to negotiate.<br>'}<b>The good:</b> ${neg.good.map(g=>esc(g.title||g.text)).join(' · ')||'none'}</div>`:'');
   $('vehline').innerHTML=veh||v('vin')?`<p class="vehline">${esc(veh||'Vehicle')}<small>${v('vin')?'VIN '+esc(v('vin').toUpperCase()):''}${km?' · '+km.toLocaleString()+' km':''}</small></p>`:'<p class="hint">The year, make, model, VIN and km fill in from the Carfax.</p>';
   if(noCF&&!v('vin'))$('vehline').innerHTML+='<p class="res warn">No Carfax loaded. Add the VIN and km under "Check what the PDFs gave me".</p>';
 
@@ -2016,7 +2010,7 @@ function initWheels(root){
 /* interactive bits for the web report (also used in the app preview) */
 function initWeb(root){
   const doc=root.ownerDocument||document;
-  root.querySelectorAll('[data-nlist]').forEach(b=>b.onclick=()=>{const it=[...root.querySelectorAll('.nlist2 .ni')].map((li,n)=>{const t=li.querySelector('.nt'),w=li.querySelector('.nw'),g=li.querySelector('.ntag'),y=li.querySelector('.nsay span'),cc=[...li.querySelectorAll('.ncost span')].map(s=>s.textContent.replace(/^(Diagnostic|Repair)/,'$1: ')).join(' · ');return (n+1)+'. '+(t?t.textContent:'')+(g?' ('+g.textContent+')':'')+'\n   '+(w?w.textContent:'')+(cc?'\n   Estimated '+cc:'')+(y?'\n   '+y.textContent:'')});const tx='Items from my pre-purchase inspection:\n\n'+it.join('\n\n');const lab=b.textContent;const done=()=>{b.textContent='Copied. Paste it in a text or email.';b.classList.add('ok');setTimeout(()=>{b.textContent=lab;b.classList.remove('ok')},2200)};try{navigator.clipboard.writeText(tx).then(done,done)}catch(e){done()}});
+  root.querySelectorAll('[data-nlist]').forEach(b=>b.onclick=()=>{const it=[...root.querySelectorAll('.nlist2 .ni')].map((li,n)=>{const t=li.querySelector('.nt'),w=li.querySelector('.nw'),g=li.querySelector('.ntag'),y=li.querySelector('.nsay span'),sf=li.classList.contains('safe');return (n+1)+'. '+(t?t.textContent:'')+(sf?' (Safety item)':'')+(g?' ('+g.textContent+')':'')+'\n   '+(w?w.textContent:'')+(y?'\n   '+y.textContent:'')});const tx='Items from my pre-purchase inspection:\n\n'+it.join('\n\n');const lab=b.textContent;const done=()=>{b.textContent='Copied. Paste it in a text or email.';b.classList.add('ok');setTimeout(()=>{b.textContent=lab;b.classList.remove('ok')},2200)};try{navigator.clipboard.writeText(tx).then(done,done)}catch(e){done()}});
   root.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const t=b.previousElementSibling.textContent;const done=()=>{b.textContent='Copied';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1600)};try{navigator.clipboard.writeText(t).then(done,done)}catch(e){done()}});
   const tap=root.querySelector('#ptap');root.querySelectorAll('rect[data-p]').forEach(r=>{r.style.cursor='pointer';r.addEventListener('click',()=>{if(tap)tap.textContent=r.getAttribute('data-p');root.querySelectorAll('rect[data-p]').forEach(o=>o.style.opacity=o===r?1:.55)})});
   const nav=root.querySelector('.wnav');if(nav&&'IntersectionObserver' in window){const links=[...nav.querySelectorAll('a')];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const on=nav.querySelector('.on');if(on)nav.scrollTo({left:on.offsetLeft-20,behavior:'smooth'})}}),{rootMargin:'-45% 0px -50% 0px'});links.forEach(a=>{const t=root.querySelector(a.getAttribute('href'));if(t)io.observe(t)})}
@@ -2282,8 +2276,8 @@ function storyHTML(neg,o){
     <div class="sy-res${bad?' bad':n?'':' ok'}"><b><i>${n?'!':'✓'}</i><span>${n?`${n} thing${n>1?'s':''} to talk about`:'Nothing major to talk about'}</span></b><p>${n?`${bad?'Including a serious concern. ':''}Tap through. Each card shows what we found and what to say to the ${o.who}.`:`We didn't find anything that needs fixing. Tap to see what checked out.`}</p></div>`]);
   {const keep=/^(Owners on record|Previous use|Imported|Accidents on record|Service records|Title|Open recalls)$/,pr=(o.prof||[]).filter(([k])=>keep.test(k)).slice(0,6);
    if(pr.length>=3)cards.push([7000,'THE CAR',`<span class="sy-k">From the Carfax</span><h1 class="sy-h">Car <em>profile</em></h1><dl class="sy-prof">${pr.map(([k,x])=>`<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>`])}
-  L.forEach(({i,t},k)=>{const len=String(i.why||'').length+String(i.say||'').length;
-    cards.push([Math.min(11000,5000+len*30),`${k+1} OF ${n}`,`<div class="sy-num">${k+1}</div><div class="sy-ic">${storyIcon(i)}</div><span class="sy-k">Talk about</span><h1 class="sy-h sm">${esc(i.title)}</h1><span class="sy-tag ${t[1]}">${esc(t[0])}</span>${i.why?`<p class="sy-why">${esc(storyWhy(i.why))}</p>`:''}${costLine(i)?`<p class="sy-why"><b>Estimated ${esc(costLine(i))}</b></p>`:''}${i.say?`<div class="sy-say"><span class="sy-k">Say this</span><p>"${esc(i.say)}"</p></div>`:''}`])});
+  L.forEach(({i,t,safe},k)=>{const len=String(i.why||'').length+String(i.say||'').length;
+    cards.push([Math.min(11000,5000+len*30),`${k+1} OF ${n}`,`<div class="sy-num">${k+1}</div><div class="sy-ic">${storyIcon(i)}</div><span class="sy-k">Talk about</span><h1 class="sy-h sm">${esc(i.title)}</h1>${safe?'<span class="sy-tag bad">Safety item</span> ':''}<span class="sy-tag ${t[1]}">${esc(t[0])}</span>${i.why?`<p class="sy-why">${esc(storyWhy(i.why))}</p>`:''}${i.say?`<div class="sy-say"><span class="sy-k">Say this</span><p>"${esc(i.say)}"</p></div>`:''}`])});
   if(good.length)cards.push([6000,'THE GOOD',`<span class="sy-k">What checked out</span><h1 class="sy-h">The <em>good</em></h1><ul class="sy-ok">${good.map(g=>{const t=String(g.title||''),x=String(g.text||''),dup=t&&x.toLowerCase().startsWith(t.toLowerCase());return `<li><i>✓</i><span>${t&&!dup?`<b>${esc(t)}</b> `:''}${esc(x)}</span></li>`}).join('')}</ul>`]);
   cards.push([60000,'NEXT',`<span class="sy-k">You're ready</span><h1 class="sy-h">Bring this to the <em>${o.who}</em></h1><p class="sy-why">${n?`Go through the ${n>1?n+' points':'point'}, and get every answer in writing before you sign.`:'Get every promise in writing before you sign.'} The decision is yours.</p><p class="sy-why" style="margin-top:14px"><b>With any used car:</b> get a Safety Standards Certificate and an aftermarket warranty, in writing, before you sign.</p>
     <div class="sy-btns"><button type="button" class="sy-b b1" data-sy="close">See the full report</button>${o.waN?`<a class="sy-b b2" href="https://wa.me/${o.waN}?text=${encodeURIComponent('Hi Nigel, I have a question about my inspection report'+(o.veh?' for the '+o.veh:''))}">Questions? WhatsApp Nigel</a>`:''}<button type="button" class="sy-b b3" data-sy="again">↻ Watch again</button></div>`]);
@@ -2438,7 +2432,8 @@ $('histGh').onclick=async()=>{if(srvBase()){let pin=srvPin();if(!pin){pin=(promp
     dirs.reverse().forEach(d=>{if(have.has(d.name))return;const veh=d.name.replace(/-[a-z0-9]{6}$/,'').replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());const h=histGet();h.push({slug:d.name,url:`${base}/${d.name}/`,veh,gh:true,ts:0});try{localStorage.setItem('onsite310s-reports',JSON.stringify(h))}catch(e){}n++});
     $('histMsg').textContent=n?`Added ${n} older report${n>1?'s':''} from GitHub.`:'Everything on GitHub is already in your list.';histRender()}
   catch(e){$('histMsg').textContent=e.message||String(e)}};
-$('pubBtn').onclick=()=>{clearTimeout(retryT);retryT=null;retryN=0;publishWeb()};
+function verdictMissing(){if(['yes','fix','no'].includes(v('verdict')))return false;pubShow('Pick a verdict first','In step 3, tap Good condition, Negotiate or Walk away, then tap Send report again.');const d=$('st4');if(d)d.open=true;$('vSeg').scrollIntoView({behavior:'smooth',block:'center'});return true}
+$('pubBtn').onclick=()=>{if(verdictMissing())return;clearTimeout(retryT);retryT=null;retryN=0;publishWeb()};
 /* ---------- Claude (through the report server) ---------- */
 const AI_MODEL='claude-opus-5-5',AI_BETA='server-side-fallback-2026-07-01';
 const fileB64=f=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=rej;fr.readAsDataURL(f)});
@@ -2514,7 +2509,7 @@ function chipPaint(){if(!$('cChips'))return;chipBuild();const rows=cRowsGet().ma
   $('cChips').querySelectorAll('button').forEach(b=>b.classList.toggle('on',rows.some(x=>x.startsWith(cLow(b.dataset.t)))));
   $('cChipsGood').querySelectorAll('button').forEach(b=>b.classList.toggle('on',good.includes(cLow(b.dataset.t))));
   $('cChipsOv').querySelectorAll('button').forEach(b=>b.classList.toggle('on',ov.includes(b.dataset.t)))}
-function vSync(){const k=v('verdict')||'auto';document.querySelectorAll('#vSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
+function vSync(){const k=v('verdict');document.querySelectorAll('#vSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
 document.querySelectorAll('#vSeg button').forEach(b=>b.onclick=()=>{$('verdict').value=b.dataset.k;vSync();saveLocal();schedule()});
 document.querySelectorAll('.cseg button').forEach(b=>b.onclick=()=>{$(b.parentNode.dataset.for).value=b.dataset.k;cSync();cBuild();schedule()});
 ['c1','c2','c3','c4','c5','cOverall','cGood'].forEach(id=>$(id).addEventListener('input',()=>{cBuild();schedule()}));
@@ -2618,8 +2613,8 @@ function notesHTML(notes){let h='',list=[];const flush=()=>{if(list.length){h+='
   notes.forEach(n=>{if(n.bullet)list.push(n.text);else{flush();h+=`<p>${esc(n.text)}</p>`}});flush();return h}
 
 /* ---------- save / load ---------- */
-function snapshot(media){const o={v:7,fields:{},paint,codes,accidents,services,costs,cf,batx,pub,scx};FIELDS.forEach(f=>o.fields[f]=v(f));if(media){o.docs=docs;o.msgs=msgs;o.photos=photos;o.under=under;o.extras=extras}return o}
-function load(o){FIELDS.forEach(f=>{if(o.fields&&f in o.fields)$(f).value=o.fields[f]});paint=o.paint||[];codes=o.codes||[];accidents=o.accidents||[];services=o.services||[];costs=o.costs||{};$('costEd').dataset.sig='';cf=o.cf||cf;batx=o.batx||{};scx=o.scx||{};pub=o.pub||{};dotsFromBoxes();if((o.v||0)<7){if(v('tRepaint')==='220')$('tRepaint').value='200';if(v('tFiller')==='600')$('tFiller').value='350'}if(o.v<6&&!o.fields.verdict)$('verdict').value='auto';if(o.photos)photos=o.photos;if(o.under)under=o.under;if(o.extras)extras=o.extras;paintSlots();if(o.docs)docs=o.docs;if(o.msgs)msgs=o.msgs;drawDocs();render()}
+function snapshot(media){const o={v:7,fields:{},paint,codes,accidents,services,cf,batx,pub,scx};FIELDS.forEach(f=>o.fields[f]=v(f));if(media){o.docs=docs;o.msgs=msgs;o.photos=photos;o.under=under;o.extras=extras}return o}
+function load(o){FIELDS.forEach(f=>{if(o.fields&&f in o.fields)$(f).value=o.fields[f]});paint=o.paint||[];codes=o.codes||[];accidents=o.accidents||[];services=o.services||[];costs=o.costs||{};cf=o.cf||cf;batx=o.batx||{};scx=o.scx||{};pub=o.pub||{};dotsFromBoxes();if((o.v||0)<7){if(v('tRepaint')==='220')$('tRepaint').value='200';if(v('tFiller')==='600')$('tFiller').value='350'}if(o.v<6&&!o.fields.verdict)$('verdict').value='auto';if(o.photos)photos=o.photos;if(o.under)under=o.under;if(o.extras)extras=o.extras;paintSlots();if(o.docs)docs=o.docs;if(o.msgs)msgs=o.msgs;drawDocs();render()}
 function saveLocal(){try{localStorage.setItem('onsite310s-draft-v4',JSON.stringify(snapshot(false)))}catch(e){}}
 $('saveJob').onclick=()=>{const name=(['OnSite',v('year'),v('make'),v('model'),v('date')].filter(Boolean).join('-')||'OnSite-job').replace(/\s+/g,'-');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot(true))],{type:'application/json'}));a.download=name+'.json';a.click()};
 $('openJobBtn').onclick=()=>$('openJob').click();
@@ -2628,8 +2623,8 @@ let armed=false;
 
 function resetJob(){const keep=KEEP.map(k=>[k,v(k)]);pub={};
   FIELDS.forEach(f=>{const el=$(f);el.value=el.tagName==='SELECT'?el.options[0].value:''});keep.forEach(([k,x])=>$(k).value=x);$('dSame').checked=true;syncDots();$('date').value=new Date().toLocaleDateString('en-CA');
-  photos={};under=[];extras=[];paintSlots();docs={};rawDocs={};msgs={};paint=[];codes=[];accidents=[];services=[];costs={};$('costEd').dataset.sig='';cf={odo:[],provinces:[],lastOdo:null,stolen:''};batx={};scx={};drawDocs();render()};
-$('webBtn').onclick=async()=>{const {html,title}=await buildWebHTML();
+  photos={};under=[];extras=[];paintSlots();docs={};rawDocs={};msgs={};paint=[];codes=[];accidents=[];services=[];costs={};cf={odo:[],provinces:[],lastOdo:null,stolen:''};batx={};scx={};drawDocs();render()};
+$('webBtn').onclick=async()=>{if(verdictMissing())return;const {html,title}=await buildWebHTML();
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=(title.replace(/[^\w -]+/g,'').replace(/\s+/g,'-')||'OnSite-report')+'.html';document.body.appendChild(a);a.click();a.remove();
 };
 $('printBtn').onclick=()=>{const standalone=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(standalone&&pub.url){window.open(pdfHref(pub.url),'_blank');return}const veh=[v('year'),v('make'),v('model')].filter(Boolean).join(' ');const old=document.title;document.title=('OnSite 310S Inc. Inspection - '+veh+(v('client')?' - '+v('client'):'')).trim();window.print();setTimeout(()=>document.title=old,500)};
@@ -2649,7 +2644,7 @@ function galOpen(){render();const neg=window._neg||{walk:[],fix:[],aware:[],good
 $('galBtn').onclick=()=>{$('barMore').hidden=true;galOpen()};$('pubGal').onclick=()=>{$('pubm').hidden=true;galOpen()};$('galClose').onclick=()=>{$('galm').hidden=true};
 $('galPost').onclick=async()=>{const car=galClean($('galCar').value);if(!car){$('galMsg').textContent='Add the car first.';return}
   const vl=$('report').querySelector('#s-verdict .vl'),d=v('date')?new Date(v('date')+'T12:00'):new Date();
-  const card={car,km:galClean($('galKm').value),area:galClean($('galArea').value),when:d.toLocaleDateString('en-CA',{month:'short',year:'numeric'}),result:(()=>{const vd=$('report').querySelector('#s-verdict');const k=vd&&(vd.className.match(/\b(yes|fix|no)\b/)||[])[1];return k?VERDICT_NEUTRAL[k]:vl?vl.textContent.replace(/^[^A-Za-z]+/,'').trim():''})(),points:$('galPts').value.split('\n').map(galClean).filter(Boolean).slice(0,4)};
+  const card={car,km:galClean($('galKm').value),area:galClean($('galArea').value),when:d.toLocaleDateString('en-CA',{month:'short',year:'numeric'}),result:(()=>{const vd=$('report').querySelector('#s-verdict');const k=vd&&(vd.className.match(/\b(yes|fix|no)\b/)||[])[1];return k?VERDICT_NEUTRAL[k]:''})(),points:$('galPts').value.split('\n').map(galClean).filter(Boolean).slice(0,4)};
   const id=pub.gal||('c'+Date.now().toString(36));$('galPost').disabled=true;$('galMsg').textContent='Posting…';
   try{const img=galPick&&photos[galPick]?await shrink(photos[galPick],1200,.8):'';
     const r=await bkApi('/api/showcase',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,card,img})});
@@ -2706,7 +2701,7 @@ if(!v('date'))$('date').value=new Date().toLocaleDateString('en-CA');
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{});
 /* Fresh start: newest app + empty job. Keeps settings (KEEP fields), PIN and sent-report history. */
-const APP_VER='v57';let freshArmed=false;
+const APP_VER='v58';let freshArmed=false;
 $('freshBtn').onclick=async()=>{const b=$('freshBtn');
   if(!freshArmed){freshArmed=true;b.textContent='Tap again to start fresh';setTimeout(()=>{freshArmed=false;if(b.textContent!=='Starting fresh…')b.textContent='New customer'},3000);return}
   freshArmed=false;b.textContent='Starting fresh…';b.disabled=true;
